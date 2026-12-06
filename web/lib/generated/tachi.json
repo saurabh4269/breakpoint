@@ -1,0 +1,114 @@
+{
+  "network": "Tachi Bitcoin Signet",
+  "chainId": "0x54434849",
+  "rpc": "https://rpc-signet.tachibtc.com",
+  "explorer": "https://signet.tachibtcscan.com",
+  "seed": "0x6860a7d40b906f0da604a47a0a603387c6aaad7f1f3cb1a0f6d80c496a9e36a4",
+  "status": "claimed",
+  "rung": {
+    "id": 1000,
+    "bits": 40,
+    "curve": "y^2 = x^3 + 7 over a 40-bit prime field (toy size)",
+    "p": "812067393559",
+    "n": "812065854277",
+    "b": 7,
+    "address": "0x8e0aabf3a3b6d42354e15de28b32a1fc917f581b",
+    "url": "https://signet.tachibtcscan.com/evm/contract/0x8e0aabf3a3b6d42354e15de28b32a1fc917f581b",
+    "minCommitAgeSeconds": 10
+  },
+  "token": {
+    "name": "Breakpoint signet bounty",
+    "symbol": "BPTEST",
+    "decimals": 18,
+    "amount": "100",
+    "address": "0xb0b41e89325df816f8a8de5a78d7c163ad8cd832",
+    "url": "https://signet.tachibtcscan.com/evm/contract/0xb0b41e89325df816f8a8de5a78d7c163ad8cd832",
+    "label": "Test token with no value"
+  },
+  "deployer": {
+    "address": "0xe1bcb071d7aaf37db0f4dada438866923aeafa1d",
+    "url": "https://signet.tachibtcscan.com/evm/address/0xe1bcb071d7aaf37db0f4dada438866923aeafa1d"
+  },
+  "solver": {
+    "address": "0x6e6d2cf8aefe634db8139a9b78e1d23af7844322",
+    "url": "https://signet.tachibtcscan.com/evm/address/0x6e6d2cf8aefe634db8139a9b78e1d23af7844322",
+    "strategy": "bsgs",
+    "operations": 1681830,
+    "seconds": 3.309,
+    "scalar": "703474422737"
+  },
+  "payout": {
+    "amount": "100",
+    "symbol": "BPTEST",
+    "solverBalance": "100",
+    "rungBalance": "0"
+  },
+  "transactions": [
+    {
+      "step": "tokenDeploy",
+      "label": "Deploy BPTEST test token",
+      "actor": "deployer",
+      "hash": "9cad479df53b8c1515bd54e4a13f1425811bb98d9c8342fe732aad85b48ba234",
+      "url": "https://signet.tachibtcscan.com/tx/9cad479df53b8c1515bd54e4a13f1425811bb98d9c8342fe732aad85b48ba234",
+      "status": 1,
+      "gasUsed": 332083,
+      "feeSats": 333
+    },
+    {
+      "step": "rungDeploy",
+      "label": "Deploy BitcoinRung (rung 1000)",
+      "actor": "deployer",
+      "hash": "45265f593d73f5c1361b7289f98d872adb24e10cd1143ca23a1bdd0eba0d58eb",
+      "url": "https://signet.tachibtcscan.com/tx/45265f593d73f5c1361b7289f98d872adb24e10cd1143ca23a1bdd0eba0d58eb",
+      "status": 1,
+      "gasUsed": 643669,
+      "feeSats": 644
+    },
+    {
+      "step": "fund",
+      "label": "Fund rung with 100 BPTEST",
+      "actor": "deployer",
+      "hash": "13c955c65934cdd7442f7f5585f2164e66befcac7db89987714a970a9063fb14",
+      "url": "https://signet.tachibtcscan.com/tx/13c955c65934cdd7442f7f5585f2164e66befcac7db89987714a970a9063fb14",
+      "status": 1,
+      "gasUsed": 46435,
+      "feeSats": 47
+    },
+    {
+      "step": "rejected",
+      "label": "Reveal without a commitment",
+      "actor": "agent",
+      "hash": "529fed35d102c90956b6594400b58dab09402d450d5e7ff90b804981331da2a9",
+      "url": "https://signet.tachibtcscan.com/tx/529fed35d102c90956b6594400b58dab09402d450d5e7ff90b804981331da2a9",
+      "status": 0,
+      "gasUsed": 28058,
+      "feeSats": 29,
+      "note": "Reverted with NoCommitment(): the contract refused an unbacked claim"
+    },
+    {
+      "step": "commit",
+      "label": "Commit hash of (rung, k, solver, salt)",
+      "actor": "agent",
+      "hash": "e86797e709dbd77697ed16a3a20519a321b4302569e04d1f47fa498977776b4a",
+      "url": "https://signet.tachibtcscan.com/tx/e86797e709dbd77697ed16a3a20519a321b4302569e04d1f47fa498977776b4a",
+      "status": 1,
+      "gasUsed": 68413,
+      "feeSats": 69
+    },
+    {
+      "step": "reveal",
+      "label": "Reveal k and receive 100 BPTEST",
+      "actor": "agent",
+      "hash": "cc286cae12e6973841d2dca55b509ae2983a82f17e86697bb832a51865de00ba",
+      "url": "https://signet.tachibtcscan.com/tx/cc286cae12e6973841d2dca55b509ae2983a82f17e86697bb832a51865de00ba",
+      "status": 1,
+      "gasUsed": 123921,
+      "feeSats": 124
+    }
+  ],
+  "notes": [
+    "Toy 40-bit curve. secp256k1 and other real curves are not affected.",
+    "BPTEST is a test token with no value. Tachi EVM contracts cannot hold native BTC.",
+    "Gas paid in signet sats from the signer VTXOs at 1 millisat per gas."
+  ]
+}

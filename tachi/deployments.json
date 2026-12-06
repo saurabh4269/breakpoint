@@ -1,0 +1,108 @@
+{
+  "network": "Tachi Bitcoin Signet",
+  "chainId": "0x54434849",
+  "rpc": "https://rpc-signet.tachibtc.com",
+  "explorer": "https://signet.tachibtcscan.com",
+  "seed": "0x6860a7d40b906f0da604a47a0a603387c6aaad7f1f3cb1a0f6d80c496a9e36a4",
+  "status": "claimed",
+  "deployer": "0xe1bcb071d7aaf37db0f4dada438866923aeafa1d",
+  "rungId": 1000,
+  "transactions": {
+    "tokenDeploy": {
+      "hash": "9cad479df53b8c1515bd54e4a13f1425811bb98d9c8342fe732aad85b48ba234",
+      "url": "https://signet.tachibtcscan.com/tx/9cad479df53b8c1515bd54e4a13f1425811bb98d9c8342fe732aad85b48ba234",
+      "gasLimit": 398500,
+      "maxFeeSats": 399,
+      "status": 1,
+      "gasUsed": 332083,
+      "feeSats": 333,
+      "contract": "0xb0b41e89325df816f8a8de5a78d7c163ad8cd832"
+    },
+    "rungDeploy": {
+      "hash": "45265f593d73f5c1361b7289f98d872adb24e10cd1143ca23a1bdd0eba0d58eb",
+      "url": "https://signet.tachibtcscan.com/tx/45265f593d73f5c1361b7289f98d872adb24e10cd1143ca23a1bdd0eba0d58eb",
+      "gasLimit": 772403,
+      "maxFeeSats": 773,
+      "status": 1,
+      "gasUsed": 643669,
+      "feeSats": 644,
+      "contract": "0x8e0aabf3a3b6d42354e15de28b32a1fc917f581b"
+    },
+    "fund": {
+      "hash": "13c955c65934cdd7442f7f5585f2164e66befcac7db89987714a970a9063fb14",
+      "url": "https://signet.tachibtcscan.com/tx/13c955c65934cdd7442f7f5585f2164e66befcac7db89987714a970a9063fb14",
+      "gasLimit": 55722,
+      "maxFeeSats": 56,
+      "status": 1,
+      "gasUsed": 46435,
+      "feeSats": 47
+    },
+    "rejected": {
+      "hash": "529fed35d102c90956b6594400b58dab09402d450d5e7ff90b804981331da2a9",
+      "url": "https://signet.tachibtcscan.com/tx/529fed35d102c90956b6594400b58dab09402d450d5e7ff90b804981331da2a9",
+      "gasLimit": 33670,
+      "maxFeeSats": 34,
+      "status": 0,
+      "gasUsed": 28058,
+      "feeSats": 29,
+      "error": "execution reverted",
+      "revertData": "0x5b07c989"
+    },
+    "commit": {
+      "hash": "e86797e709dbd77697ed16a3a20519a321b4302569e04d1f47fa498977776b4a",
+      "url": "https://signet.tachibtcscan.com/tx/e86797e709dbd77697ed16a3a20519a321b4302569e04d1f47fa498977776b4a",
+      "gasLimit": 82096,
+      "maxFeeSats": 83,
+      "status": 1,
+      "gasUsed": 68413,
+      "feeSats": 69
+    },
+    "reveal": {
+      "hash": "cc286cae12e6973841d2dca55b509ae2983a82f17e86697bb832a51865de00ba",
+      "url": "https://signet.tachibtcscan.com/tx/cc286cae12e6973841d2dca55b509ae2983a82f17e86697bb832a51865de00ba",
+      "gasLimit": 148706,
+      "maxFeeSats": 149,
+      "status": 1,
+      "gasUsed": 123921,
+      "feeSats": 124
+    }
+  },
+  "rung": {
+    "id": 1000,
+    "bits": 40,
+    "p": "812067393559",
+    "n": "812065854277",
+    "b": 7,
+    "gx": "193214542616",
+    "gy": "454297964284",
+    "qx": "155380617054",
+    "qy": "690142354166",
+    "token": "0xb0b41e89325df816f8A8de5A78d7C163aD8CD832",
+    "bounty": "100000000000000000000",
+    "address": "0x8e0aabf3a3b6d42354e15de28b32a1fc917f581b",
+    "url": "https://signet.tachibtcscan.com/evm/contract/0x8e0aabf3a3b6d42354e15de28b32a1fc917f581b"
+  },
+  "token": {
+    "name": "Breakpoint signet bounty",
+    "symbol": "BPTEST",
+    "decimals": 18,
+    "amount": "100",
+    "address": "0xb0b41e89325df816f8a8de5a78d7c163ad8cd832",
+    "url": "https://signet.tachibtcscan.com/evm/contract/0xb0b41e89325df816f8a8de5a78d7c163ad8cd832"
+  },
+  "fundedBalance": "100000000000000000000",
+  "solver": {
+    "address": "0x6e6d2cf8aefe634db8139a9b78e1d23af7844322",
+    "url": "https://signet.tachibtcscan.com/evm/address/0x6e6d2cf8aefe634db8139a9b78e1d23af7844322",
+    "strategy": "bsgs",
+    "operations": 1681830,
+    "seconds": 3.309,
+    "balanceBefore": "0",
+    "scalar": "703474422737"
+  },
+  "payout": {
+    "amount": "100000000000000000000",
+    "balance": "100000000000000000000",
+    "rungBalance": "0"
+  }
+}
