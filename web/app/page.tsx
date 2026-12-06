@@ -1,4 +1,7 @@
 import { Agents } from "@/components/agents/agents";
+import { CustodianPanel } from "@/components/custodian/custodian-panel";
+import { GovernancePanel } from "@/components/governance/governance-panel";
+import { TachiPanel } from "@/components/tachi/tachi-panel";
 import { EventStream } from "@/components/event-stream";
 import { FlowDiagram } from "@/components/feed/flow-diagram";
 import { Ledger } from "@/components/feed/ledger";
@@ -67,8 +70,27 @@ export default function Home() {
           </div>
         </Section>
         <Section
+          id="act"
+          index="06 · Evidence in, action out"
+          title="A custodian that ignores rumours"
+          lede="Our custodian agent buys the signed feed and follows one written rule: move funds only on verified ladder evidence. Its treasury sits in a Bloxchain governed account, so even a fooled agent cannot send funds where the policy does not allow."
+        >
+          <div className="grid gap-5 [&>*]:min-w-0">
+            <CustodianPanel />
+            <GovernancePanel />
+          </div>
+        </Section>
+        <Section
+          id="bitcoin"
+          index="07 · On Bitcoin"
+          title="The same rung, on Bitcoin"
+          lede="A compact Breakpoint rung runs on Tachi's Bitcoin signet EVM, with the same seed and the same on-chain check. An autonomous solver agent broke it and claimed the bounty."
+        >
+          <TachiPanel />
+        </Section>
+        <Section
           id="agents"
-          index="05 · The agents"
+          index="08 · The agents"
           title="Every agent has a name"
           lede="Addresses, endpoints and Hedera accounts are read from ENS when this page loads. Nothing here is hard-coded."
         >
@@ -76,7 +98,7 @@ export default function Home() {
         </Section>
         <Section
           id="under-the-hood"
-          index="06 · Under the hood"
+          index="09 · Under the hood"
           title="Watch it happen"
           lede="Every commit, solve, top-up and report, as it lands on Hedera."
         >

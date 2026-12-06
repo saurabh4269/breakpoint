@@ -16,6 +16,8 @@ export function Header() {
           <a href="#ladder" className="hidden rounded-lg px-2.5 py-1.5 hover:text-ink md:inline">Ladder</a>
           <a href="#underwriter" className="hidden rounded-lg px-2.5 py-1.5 hover:text-ink md:inline">Underwriter</a>
           <a href="#feed" className="hidden rounded-lg px-2.5 py-1.5 hover:text-ink md:inline">Feed</a>
+          <a href="#act" className="hidden rounded-lg px-2.5 py-1.5 hover:text-ink lg:inline">Custodian</a>
+          <a href="#bitcoin" className="hidden rounded-lg px-2.5 py-1.5 hover:text-ink lg:inline">Bitcoin</a>
           <a href="#agents" className="hidden rounded-lg px-2.5 py-1.5 hover:text-ink md:inline">Agents</a>
           <span className="mx-1 hidden h-4 w-px bg-line md:inline-block" />
           {deployment ? (
