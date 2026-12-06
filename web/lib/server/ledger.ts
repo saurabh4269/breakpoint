@@ -9,7 +9,7 @@ export const FEED_PRICE_TINYBAR = 10_000_000; // 0.1 HBAR (testnet)
 export type EntryKind = "x402-feed-revenue" | "x402-feed-internal" | "funding-in" | "hcs-fee" | "bounty-top-up" | "evm-gas" | "transfer-out" | "other";
 export interface LedgerEntry {
   consensusTimestamp: string; txId: string; name: string; kind: EntryKind; counterparty: string | null; counterpartyLabel: string | null;
-  amountTinybar: number; // signed: + into the underwriter, - out of it (includes fees it paid)
+  amountTinybar: number; // signed: + into the underwriter, - out of it (HCS: the fee; top-up: the bounty value, gas in feeTinybar)
   feeTinybar: number; counted: boolean; hashscan: string;
 }
 
@@ -42,11 +42,19 @@ export async function buildLedger(accountId: string = account.accountId, limit =
     if (t.result !== "SUCCESS") continue;
     const payer = String(t.transaction_id).split("-")[0];
     const net = (t.transfers ?? []).filter((x: any) => x.account === accountId).reduce((s: number, x: any) => s + x.amount, 0);
-    const fee = payer === accountId ? Number(t.charged_tx_fee ?? 0) : 0;
+    let fee = payer === accountId ? Number(t.charged_tx_fee ?? 0) : 0;
+    let amount = net;
     let kind: EntryKind = "other"; let counterparty: string | null = null;
-    if (payer === accountId) {
+    if (t.name === "ETHEREUMTRANSACTION" && net < 0) {
+      // EVM tx from the underwriter (relayed by Hashio, so the SDK payer is the relay). Split value vs gas.
+      const value = (t.transfers ?? []).filter((x: any) => x.amount > 0 && !/^0\.0\.\d{1,3}$/.test(x.account)).reduce((s2: number, x: any) => s2 + x.amount, 0);
+      const recipient = (t.transfers ?? []).find((x: any) => x.amount > 0 && !/^0\.0\.\d{1,3}$/.test(x.account));
+      counterparty = recipient?.account ?? null;
+      fee = -net - value; amount = -value;
+      kind = value > 0 ? "bounty-top-up" : "evm-gas";
+      if (kind === "evm-gas") { amount = net; fee = 0; }
+    } else if (payer === accountId) {
       if (String(t.name).startsWith("CONSENSUS")) kind = "hcs-fee";
-      else if (t.name === "ETHEREUMTRANSACTION") kind = -net > fee + 1000 ? "bounty-top-up" : "evm-gas";
       else if (t.name === "CRYPTOTRANSFER") kind = "transfer-out";
     } else if (net > 0) {
       const senders = (t.transfers ?? []).filter((x: any) => x.amount < 0 && x.account !== feePayer && !/^0\.0\.\d{1,3}$/.test(x.account));
@@ -58,13 +66,14 @@ export async function buildLedger(accountId: string = account.accountId, limit =
     entries.push({
       consensusTimestamp: t.consensus_timestamp, txId: t.transaction_id, name: t.name, kind, counterparty,
       counterpartyLabel: counterparty ? internal.get(counterparty) ?? "external" : null,
-      amountTinybar: net, feeTinybar: fee, counted: kind === "x402-feed-revenue" || ["hcs-fee", "bounty-top-up", "evm-gas"].includes(kind), hashscan: hashscanTx(t),
+      amountTinybar: amount, feeTinybar: fee, counted: kind === "x402-feed-revenue" || ["hcs-fee", "bounty-top-up", "evm-gas"].includes(kind), hashscan: hashscanTx(t),
     });
   }
   const sum = (k: EntryKind[]) => entries.filter((e) => k.includes(e.kind)).reduce((s, e) => s + Math.abs(e.amountTinybar), 0);
   const revenue = sum(["x402-feed-revenue"]);
   const internalPayments = sum(["x402-feed-internal"]);
-  const hcsFees = sum(["hcs-fee"]); const topUps = sum(["bounty-top-up"]); const gas = sum(["evm-gas"]);
+  const hcsFees = sum(["hcs-fee"]); const topUps = sum(["bounty-top-up"]);
+  const gas = sum(["evm-gas"]) + entries.filter((e) => e.kind === "bounty-top-up").reduce((s2, e) => s2 + e.feeTinybar, 0);
   const cost = hcsFees + topUps + gas;
   const externalPayers = [...new Set(entries.filter((e) => e.kind === "x402-feed-revenue").map((e) => e.counterparty))];
   let balance: number | null = null;

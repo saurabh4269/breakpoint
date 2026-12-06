@@ -1,0 +1,12 @@
+{
+  "fundedThroughTs": "1796565725.646514104",
+  "history": [
+    {
+      "ts": "2026-12-06T14:02:29.832Z",
+      "rungId": 0,
+      "tinybar": 5000000,
+      "txHash": "0x2e94deae5f6093bdb5e1d2c0bf3307ea484013bd95ce65da7875599a64d4e71d",
+      "revenueTinybar": 10000000
+    }
+  ]
+}
