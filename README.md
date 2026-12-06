@@ -75,22 +75,13 @@ What works today is the first step of that: one ladder of 15 rungs on Hedera tes
 - A Break Cover payout has only been shown in the local test, because cover is sold only on upper rungs, which have not fallen.
 - HCS-14 IDs are computed, not registered. The ERC-8004 reputation entries are our underwriter rating our solvers.
 - Some ENS record keys are our own (`agent-fleet`, `hcs-topic`, `ladder-contract`), not standards yet.
-- The underwriter's watch loop and the solvers run on our machine, not on Vercel.
+- The underwriter's watch loop runs on a GitHub Actions schedule ([workflow](.github/workflows/underwriter.yml)): it watches the ladder every 15 s for about 4.5 minutes, every 5 minutes, and GitHub can start scheduled runs late. The solvers run on our machine.
 
 ## How it works
 
-```
-             public seed ──► Ladder.sol (Hedera EVM) derives G and Q on-chain, holds HBAR bounties
-                                  ▲ commit / reveal k          │ Solved / Funded events
-   solver-1.breakpoint.eth ───────┤                            ▼
-   solver-2.breakpoint.eth ───────┘          underwriter.breakpoint.eth (own Hedera account)
-                                             · reads the ladder, prices from the generic-attack model
-                                             · classifies headlines (gpt-5-mini), a fixed rule decides
-                                             · signs every report (EIP-191), posts the public part to HCS
-                                             · sells the full signed feed over x402 (0.1 HBAR, Blocky402)
-                                             · sends 50% of feed payments to top up the next open rung
-   any agent ── ENS name ─► endpoint + signer ─► 402 ─► pays ─► verifies signature against ENS address
-```
+![Architecture: solvers, the Ladder contract and Break Cover on Hedera, the underwriter agent, the x402 feed on Vercel, ENS names on Sepolia, and the agents that act on the evidence](docs/architecture.png)
+
+The diagram is an Excalidraw file: open [docs/architecture.excalidraw](docs/architecture.excalidraw) on excalidraw.com to edit it.
 
 1. **Targets nobody chose.** The contract derives the generator G and the target Q from the public seed by try-and-increment, so nobody, including us, could pick Q or know its key. It checks `n·G = O` when a rung is added. Curve parameters come from a deterministic CM generator anyone can rerun ([curves/](curves/README.md)).
 2. **Claims nobody can copy.** A solver commits `keccak(rungId, k, sender, salt)`, waits at least 10 seconds, then reveals `k`. The contract checks `k·G == Q` and pays. A copied reveal can only pay the address that made the matching commit.
