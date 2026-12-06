@@ -1,0 +1,5 @@
+{
+  "underwriter": "uaid:aid:2DQTh8ydoFhaLz6aCpK6FZ5DFQwQGBqjhgGoLgKf9kMEpKvF2mywvHs6FJ4yvrvJg4;uid=0;registry=erc-8004;proto=a2a;nativeId=eip155:296:0x8761123c85C1961A71A7C5cAFd7238109C8e1A34;domain=underwriter.breakpoint.eth",
+  "solver-1": "uaid:aid:3jZx44MKFWx4H86YRKmTBczXHSRJN9uRTf4diphi4JYhzTpzPDiK8S6wzk187sciGF;uid=1;registry=erc-8004;nativeId=eip155:296:0x071423F9ce2F535871C2E00E636c1febf5d77dC9;domain=solver-1.breakpoint.eth",
+  "solver-2": "uaid:aid:2mm6rcKmMye4LcBCAy1TNUZxHZew7cgQZzkCkFqJZ8GVKEZJgw9BBmvuSqKbhKC3Yv;uid=2;registry=erc-8004;nativeId=eip155:296:0xAbB14E822b900eC9b64B8B9E4eC0888d98cdE269;domain=solver-2.breakpoint.eth"
+}

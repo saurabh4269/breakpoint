@@ -68,6 +68,13 @@ export function IdentityPanel() {
               eip155:296:{short(identity.registry)}
             </span>
           </Row>
+          {identity.reputationUrl && identity.reputation ? (
+            <Row k="reputation">
+              <ExtLink href={identity.reputationUrl} mono className="text-[12px]">
+                {short(identity.reputation, 10, 6)}
+              </ExtLink>
+            </Row>
+          ) : null}
           <Row k="ERC-7930">
             <span className="truncate font-mono text-ink" title={identity.registry7930}>
               {short(identity.registry7930, 18, 6)}
@@ -75,6 +82,7 @@ export function IdentityPanel() {
           </Row>
         </dl>
       </Card>
+      <p className="px-1 text-[12px] leading-relaxed text-ink-3">{identity.feedbackNote}</p>
       <div className="grid gap-4 lg:grid-cols-3">
         {identity.agents.map((a) => (
           <AgentIdentity key={a.name} a={a} />
@@ -127,6 +135,17 @@ function AgentIdentity({ a }: { a: Agent }) {
             <span className="font-mono text-ink">agent-registration[…][{a.agentId}]</span>
           )}
         </Row>
+        {a.feedback.length ? (
+          <Row k="feedback">
+            <span className="inline-flex gap-1.5">
+              {a.feedback.map((f) => (
+                <ExtLink key={f.tx} href={f.txUrl} mono className="text-[12px]">
+                  {f.bits}-bit
+                </ExtLink>
+              ))}
+            </span>
+          </Row>
+        ) : null}
         {a.hcs14 ? (
           <Row k="HCS-14">
             <span className="truncate font-mono text-ink" title={a.hcs14}>

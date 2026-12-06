@@ -30,7 +30,9 @@ for (const [name, a] of Object.entries(S.agents)) {
   const text = await ens.getEnsText({ name: claimedEns, key }).catch(() => null);
   const ensAddr = await ens.getEnsAddress({ name: claimedEns }).catch(() => null);
   let file = null;
-  try { const r = await fetch(uri); if (r.ok) file = await r.json(); } catch {}
+  // FILE_BASE=http://localhost:3000 checks a local dev server before the site is redeployed.
+  const fileUrl = process.env.FILE_BASE ? uri.replace(SITE, process.env.FILE_BASE) : uri;
+  try { const r = await fetch(fileUrl); if (r.ok) file = await r.json(); } catch {}
   const fileOk = file
     ? file.services?.some((s) => s.name === 'ENS' && s.endpoint === claimedEns) &&
       file.registrations?.some((r) => r.agentRegistry.toLowerCase() === agentRegistry.toLowerCase() && Number(r.agentId) === a.agentId)
@@ -43,6 +45,7 @@ for (const [name, a] of Object.entries(S.agents)) {
     claimedEnsOnChain: claimedEns,
     registrationFileServed: file !== null,
     registrationFileLinksBack: fileOk,
+    registrationFileCheckedAt: fileUrl,
     checkedAt: new Date().toISOString(),
   };
   const r = ensRec[a.ens];
@@ -56,6 +59,7 @@ for (const [name, a] of Object.entries(S.agents)) {
     x402: r?.records?.['agent-endpoint[x402]'] ?? null,
     a2a: r?.records?.['agent-endpoint[a2a]'] ?? null,
     hcs14: hcs14[name] ?? null,
+    feedback: (S.feedback || []).filter((f) => f.solver === name).map((f) => ({ ...f, txUrl: `${HASHSCAN}/tx/${f.tx}`, revealTxUrl: `${HASHSCAN}/tx/${f.revealTx}` })),
     check,
   });
 }
@@ -69,6 +73,10 @@ writeJson(GENERATED, {
   registry7930: reg7930,
   deployTx: S.deployTx,
   deployTxUrl: `${HASHSCAN}/tx/${S.deployTx}`,
+  reputation: S.reputation ?? null,
+  reputationUrl: S.reputation ? `${HASHSCAN}/contract/${S.reputation}` : null,
+  reputationDeployTxUrl: S.reputationDeployTx ? `${HASHSCAN}/tx/${S.reputationDeployTx}` : null,
+  feedbackNote: 'Feedback is posted by the underwriter agent for each solve the Ladder contract verified. All agents are Breakpoint-run, so this is internal feedback.',
   ensResolver: names.resolverAddress,
   site: SITE,
   agents: out,

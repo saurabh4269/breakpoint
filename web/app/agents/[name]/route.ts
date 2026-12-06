@@ -28,7 +28,8 @@ function registrationFile(a: Agent) {
     x402Support: Boolean(a.x402),
     active: true,
     registrations: [{ agentId: a.agentId, agentRegistry: identity.agentRegistry }],
-    supportedTrust: [] as string[],
+    // Reputation: ERC-8004 ReputationRegistry on the same chain (identity.reputation).
+    supportedTrust: identity.reputation ? ["reputation"] : [],
   };
 }
 

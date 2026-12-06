@@ -7,6 +7,10 @@
   "registry7930": "0x00010000020128141b3be7791bab8c121c0b5349cc7b831de842b278",
   "deployTx": "0xd890f24310f8c1831dab4532aaa73a2bd028bf318cbbe9b70bcc7b2340b179e8",
   "deployTxUrl": "https://hashscan.io/testnet/tx/0xd890f24310f8c1831dab4532aaa73a2bd028bf318cbbe9b70bcc7b2340b179e8",
+  "reputation": "0xecbc35afa5b6e604b76e452da5a8d71660aa57f3",
+  "reputationUrl": "https://hashscan.io/testnet/contract/0xecbc35afa5b6e604b76e452da5a8d71660aa57f3",
+  "reputationDeployTxUrl": "https://hashscan.io/testnet/tx/0xf5fc5bee8f537bc53097fbb00a3d2dcea40015700a7567b69bc249310a41db68",
+  "feedbackNote": "Feedback is posted by the underwriter agent for each solve the Ladder contract verified. All agents are Breakpoint-run, so this is internal feedback.",
   "ensResolver": "0x60745C43A052DEe13937d4D96cB55F23a2E5860a",
   "site": "https://breakpoint-ladder.vercel.app",
   "agents": [
@@ -30,16 +34,18 @@
       "description": "Breakpoint underwriter agent: turns ladder evidence into a signed pricing report, sells it over x402 (HBAR, hedera:testnet), logs every report to HCS, and declines to reprice on rumours without ladder evidence.",
       "x402": "https://breakpoint-ladder.vercel.app/api/feed",
       "a2a": "https://breakpoint-ladder.vercel.app/.well-known/agent.json",
-      "hcs14": null,
+      "hcs14": "uaid:aid:2DQTh8ydoFhaLz6aCpK6FZ5DFQwQGBqjhgGoLgKf9kMEpKvF2mywvHs6FJ4yvrvJg4;uid=0;registry=erc-8004;proto=a2a;nativeId=eip155:296:0x8761123c85C1961A71A7C5cAFd7238109C8e1A34;domain=underwriter.breakpoint.eth",
+      "feedback": [],
       "check": {
         "registryToEns": true,
         "ensText": "1",
         "ensAddrMatchesOwner": true,
         "agentUriOnChain": "https://breakpoint-ladder.vercel.app/agents/underwriter.json",
         "claimedEnsOnChain": "underwriter.breakpoint.eth",
-        "registrationFileServed": false,
-        "registrationFileLinksBack": null,
-        "checkedAt": "2026-12-06T14:36:06.172Z"
+        "registrationFileServed": true,
+        "registrationFileLinksBack": true,
+        "registrationFileCheckedAt": "http://localhost:3200/agents/underwriter.json",
+        "checkedAt": "2026-12-06T14:41:16.684Z"
       }
     },
     {
@@ -62,16 +68,30 @@
       "description": "Breakpoint solver agent solver-1: breaks small elliptic-curve ladder rungs (strategy bsgs) and claims their HBAR bounties by commit-reveal.",
       "x402": null,
       "a2a": null,
-      "hcs14": null,
+      "hcs14": "uaid:aid:3jZx44MKFWx4H86YRKmTBczXHSRJN9uRTf4diphi4JYhzTpzPDiK8S6wzk187sciGF;uid=1;registry=erc-8004;nativeId=eip155:296:0x071423F9ce2F535871C2E00E636c1febf5d77dC9;domain=solver-1.breakpoint.eth",
+      "feedback": [
+        {
+          "solver": "solver-1",
+          "agentId": 1,
+          "rungId": 0,
+          "bits": 32,
+          "revealTx": "0xef9cc45d087c24eef470583888fabfbb507e757938e5a01365b0efb5177eb0ce",
+          "feedbackIndex": 1,
+          "tx": "0x0d3c8d7ebd2846205f35c3f26a53f5fa7a586e1cddac0209ac8ac36008b4c65d",
+          "txUrl": "https://hashscan.io/testnet/tx/0x0d3c8d7ebd2846205f35c3f26a53f5fa7a586e1cddac0209ac8ac36008b4c65d",
+          "revealTxUrl": "https://hashscan.io/testnet/tx/0xef9cc45d087c24eef470583888fabfbb507e757938e5a01365b0efb5177eb0ce"
+        }
+      ],
       "check": {
         "registryToEns": true,
         "ensText": "1",
         "ensAddrMatchesOwner": true,
         "agentUriOnChain": "https://breakpoint-ladder.vercel.app/agents/solver-1.json",
         "claimedEnsOnChain": "solver-1.breakpoint.eth",
-        "registrationFileServed": false,
-        "registrationFileLinksBack": null,
-        "checkedAt": "2026-12-06T14:36:06.863Z"
+        "registrationFileServed": true,
+        "registrationFileLinksBack": true,
+        "registrationFileCheckedAt": "http://localhost:3200/agents/solver-1.json",
+        "checkedAt": "2026-12-06T14:41:17.289Z"
       }
     },
     {
@@ -94,16 +114,52 @@
       "description": "Breakpoint solver agent solver-2: breaks small elliptic-curve ladder rungs (strategy rho) and claims their HBAR bounties by commit-reveal.",
       "x402": null,
       "a2a": null,
-      "hcs14": null,
+      "hcs14": "uaid:aid:2mm6rcKmMye4LcBCAy1TNUZxHZew7cgQZzkCkFqJZ8GVKEZJgw9BBmvuSqKbhKC3Yv;uid=2;registry=erc-8004;nativeId=eip155:296:0xAbB14E822b900eC9b64B8B9E4eC0888d98cdE269;domain=solver-2.breakpoint.eth",
+      "feedback": [
+        {
+          "solver": "solver-2",
+          "agentId": 2,
+          "rungId": 1,
+          "bits": 36,
+          "revealTx": "0xb9f663cea9cae5d7a3f70ecc26c19f2ff4a601851d92e5c3034f077e7735ec98",
+          "feedbackIndex": 1,
+          "tx": "0x09af9789352eaf4e48f532d737ff999b94ca286129d20484a541c4e3b927ab7e",
+          "txUrl": "https://hashscan.io/testnet/tx/0x09af9789352eaf4e48f532d737ff999b94ca286129d20484a541c4e3b927ab7e",
+          "revealTxUrl": "https://hashscan.io/testnet/tx/0xb9f663cea9cae5d7a3f70ecc26c19f2ff4a601851d92e5c3034f077e7735ec98"
+        },
+        {
+          "solver": "solver-2",
+          "agentId": 2,
+          "rungId": 6,
+          "bits": 40,
+          "revealTx": "0xc978dce5457791ba23e0d207c6615fe90143eb227d1144fc351662458382c161",
+          "feedbackIndex": 2,
+          "tx": "0x210eb148eb1ee53f5cdebb2b408a42c76cc8d73e4940c280162d33952ac08913",
+          "txUrl": "https://hashscan.io/testnet/tx/0x210eb148eb1ee53f5cdebb2b408a42c76cc8d73e4940c280162d33952ac08913",
+          "revealTxUrl": "https://hashscan.io/testnet/tx/0xc978dce5457791ba23e0d207c6615fe90143eb227d1144fc351662458382c161"
+        },
+        {
+          "solver": "solver-2",
+          "agentId": 2,
+          "rungId": 3,
+          "bits": 44,
+          "revealTx": "0x8efe3338b85f0b7f26e6423a66ffed2a70b8b11ddfe45e33fa3f57a3eb3f94f3",
+          "feedbackIndex": 3,
+          "tx": "0xeabc77875cb7b0332d3cf0ac2b06795988db6fe7a15178122fdb7d4d36e6e9b7",
+          "txUrl": "https://hashscan.io/testnet/tx/0xeabc77875cb7b0332d3cf0ac2b06795988db6fe7a15178122fdb7d4d36e6e9b7",
+          "revealTxUrl": "https://hashscan.io/testnet/tx/0x8efe3338b85f0b7f26e6423a66ffed2a70b8b11ddfe45e33fa3f57a3eb3f94f3"
+        }
+      ],
       "check": {
         "registryToEns": true,
         "ensText": "1",
         "ensAddrMatchesOwner": true,
         "agentUriOnChain": "https://breakpoint-ladder.vercel.app/agents/solver-2.json",
         "claimedEnsOnChain": "solver-2.breakpoint.eth",
-        "registrationFileServed": false,
-        "registrationFileLinksBack": null,
-        "checkedAt": "2026-12-06T14:36:07.597Z"
+        "registrationFileServed": true,
+        "registrationFileLinksBack": true,
+        "registrationFileCheckedAt": "http://localhost:3200/agents/solver-2.json",
+        "checkedAt": "2026-12-06T14:41:18.155Z"
       }
     }
   ]
