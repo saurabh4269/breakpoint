@@ -120,6 +120,15 @@ async function main() {
     console.log(`reason: ${r.reason}`);
     console.log(`quotes [rungId, fallProb30d, premiumPerHbar]: ${JSON.stringify(r.quotes)}`);
   }
+  // 4. Verify the fresh spot quote signed for this call from the live ladder.
+  const s = data.spot;
+  if (s?.reportHash) {
+    const { signature, reportHash, ...unsigned } = s;
+    const recomputed = keccak256(toHex(canonicalJson(unsigned)));
+    const expected = (ens?.addr ?? s.signer) as `0x${string}`;
+    const sigOk = await verifyMessage({ address: expected, message: { raw: reportHash }, signature });
+    console.log(`spot quote ${s.ts}: hash ${recomputed === reportHash ? "OK" : "MISMATCH"}, signature ${sigOk ? "OK" : "INVALID"}; live frontier ${s.assessment?.frontierBits} bits${s.anchoredReportStale ? " (ladder moved since the last HCS report; trust the spot quote)" : ""}`);
+  }
   if (args.includes("--json")) console.log(JSON.stringify(data, null, 2));
 }
 
