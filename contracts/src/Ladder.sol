@@ -33,9 +33,19 @@ contract Ladder {
     bytes32 public constant SEED = keccak256("Breakpoint ladder v1 | ETHGlobal Agentic Markets | 2026-12-06");
     uint256 public constant MIN_COMMIT_AGE = 10; // seconds
 
+    /// Packed storage (all curve values are < 2^128); getRung() returns the full Rung struct.
+    struct Packed {
+        uint256 pn; // p << 128 | n
+        uint256 g; // gx << 128 | gy
+        uint256 q; // qx << 128 | qy
+        uint256 meta; // b << 128 | openedAt << 64 | solvedAt
+        uint256 bounty;
+        address solver;
+        uint256 k;
+    }
+
     address public immutable owner;
-    Rung[] internal rungs;
-    mapping(uint256 => uint256) public cofactor; // 1, or 3 for b a perfect square (b = 4)
+    Packed[] internal rungs;
     mapping(uint256 => mapping(address => Commit)) public commits;
     bool private locked;
 
@@ -62,29 +72,49 @@ contract Ladder {
 
     // ------------------------------------------------------------------ ladder
 
-    function addRung(uint256 p, uint256 n, uint256 b) external onlyOwner returns (uint256 rungId) {
+    /// @notice Adds a rung. Payable: any value sent becomes its first bounty (saves a tx on Hedera).
+    function addRung(uint256 p, uint256 n, uint256 b) external payable onlyOwner returns (uint256 rungId) {
         require(p > 3 && p < (1 << 128) && p % 12 == 7, "bad p");
-        require(n > 1 && n < (1 << 128) && b > 0 && b < p, "bad n/b");
+        require(n > 1 && n < (1 << 128) && b > 0 && b < (1 << 64) && b < p, "bad n/b");
         rungId = rungs.length;
         (uint256 gx, uint256 gy) = hashToCurve(rungId, "G", p, b);
         (uint256 qx, uint256 qy) = hashToCurve(rungId, "Q", p, b);
-        uint256 h = 1;
-        if (!_isInfinity(n, gx, gy, p) || !_isInfinity(n, qx, qy, p)) {
-            // b a perfect square => rational 3-torsion; use the prime subgroup of index 3.
-            h = 3;
+        if (_cofactorOf(b) == 3) {
+            // b a perfect square => (0, sqrt b) has order 3; use the prime subgroup of index 3.
             (gx, gy) = _mulAffine(3, gx, gy, p);
             (qx, qy) = _mulAffine(3, qx, qy, p);
-            require(_isInfinity(n, gx, gy, p), "n*G != O");
         }
-        require(_isInfinity(n, qx, qy, p), "n*Q != O");
-        cofactor[rungId] = h;
-        rungs.push(Rung(p, n, b, gx, gy, qx, qy, 0, uint64(block.timestamp), 0, address(0), 0));
+        // n*G = O with n prime and n > 4 sqrt(p) proves #<G> = n and (cofactor 1) #E = n, so Q is in <G>.
+        require(n * n > 16 * p, "n too small");
+        require(_isInfinity(n, gx, gy, p), "n*G != O");
+        rungs.push(Packed((p << 128) | n, (gx << 128) | gy, (qx << 128) | qy, (b << 128) | (block.timestamp << 64), msg.value, address(0), 0));
         emit RungAdded(rungId, p, n, b, gx, gy, qx, qy);
+        if (msg.value > 0) emit Funded(rungId, msg.sender, msg.value, msg.value);
+    }
+
+    /// @notice 3 if b is a perfect square (then 3 | #E), else 1.
+    function cofactor(uint256 rungId) external view returns (uint256) {
+        return _cofactorOf(rungs[rungId].meta >> 128);
+    }
+
+    function _cofactorOf(uint256 b) internal pure returns (uint256) {
+        uint256 r = _isqrt(b);
+        return r * r == b ? 3 : 1;
+    }
+
+    function _isqrt(uint256 x) internal pure returns (uint256 y) {
+        if (x == 0) return 0;
+        y = x;
+        uint256 z = (x + 1) / 2;
+        while (z < y) {
+            y = z;
+            z = (x / z + z) / 2;
+        }
     }
 
     function fund(uint256 rungId) external payable {
         require(rungId < rungs.length, "no rung");
-        Rung storage r = rungs[rungId];
+        Packed storage r = rungs[rungId];
         require(r.solver == address(0), "solved");
         r.bounty += msg.value;
         emit Funded(rungId, msg.sender, msg.value, r.bounty);
@@ -99,7 +129,7 @@ contract Ladder {
 
     function reveal(uint256 rungId, uint256 k, bytes32 salt) external nonReentrant {
         require(rungId < rungs.length, "no rung");
-        Rung storage r = rungs[rungId];
+        Packed storage r = rungs[rungId];
         require(r.solver == address(0), "solved");
         Commit memory c = commits[rungId][msg.sender];
         require(c.at != 0, "no commit");
@@ -111,9 +141,11 @@ contract Ladder {
         uint256 amount = r.bounty;
         r.solver = msg.sender;
         r.k = k;
-        r.solvedAt = uint64(block.timestamp);
+        uint256 meta = r.meta;
+        uint64 openedAt = uint64(meta >> 64);
+        r.meta = meta | block.timestamp;
         delete commits[rungId][msg.sender];
-        uint64 secondsOpen = uint64(block.timestamp) - r.openedAt;
+        uint64 secondsOpen = uint64(block.timestamp) - openedAt;
         emit Solved(rungId, msg.sender, k, amount, secondsOpen);
 
         // interaction
@@ -129,16 +161,31 @@ contract Ladder {
         return rungs.length;
     }
 
-    function getRung(uint256 rungId) external view returns (Rung memory) {
-        return rungs[rungId];
+    function getRung(uint256 rungId) external view returns (Rung memory r) {
+        Packed storage s = rungs[rungId];
+        uint256 M = type(uint128).max;
+        r.p = s.pn >> 128;
+        r.n = s.pn & M;
+        r.gx = s.g >> 128;
+        r.gy = s.g & M;
+        r.qx = s.q >> 128;
+        r.qy = s.q & M;
+        r.b = s.meta >> 128;
+        r.openedAt = uint64(s.meta >> 64);
+        r.solvedAt = uint64(s.meta);
+        r.bounty = s.bounty;
+        r.solver = s.solver;
+        r.k = s.k;
     }
 
     /// @notice true iff k*G == Q on this rung (0 < k < n).
     function verify(uint256 rungId, uint256 k) public view returns (bool) {
-        Rung storage r = rungs[rungId];
-        if (k == 0 || k >= r.n) return false;
-        (uint256 x, uint256 y) = _mulAffine(k, r.gx, r.gy, r.p);
-        return x == r.qx && y == r.qy;
+        Packed storage s = rungs[rungId];
+        uint256 M = type(uint128).max;
+        uint256 p = s.pn >> 128;
+        if (k == 0 || k >= (s.pn & M)) return false;
+        (uint256 x, uint256 y) = _mulAffine(k, s.g >> 128, s.g & M, p);
+        return x == (s.q >> 128) && y == (s.q & M);
     }
 
     /// @notice commitment helper (same as keccak256(abi.encode(rungId, k, solver, salt))).

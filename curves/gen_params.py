@@ -202,18 +202,17 @@ def main():
         h = 1
         gx, gy, gc = hash_to_curve(rid, b"G", p, b)
         qx, qy, qc = hash_to_curve(rid, b"Q", p, b)
-        if ec_mul(n, (gx, gy), p) is not None or ec_mul(n, (qx, qy), p) is not None:
-            # cofactor clearing (only b = 4 here), mirrors Ladder.sol
+        if cofactor(b) == 3:
+            # cofactor clearing (b a perfect square, i.e. b = 4), mirrors Ladder.sol
             h = 3
             gx, gy = ec_mul(h, (gx, gy), p)
             qx, qy = ec_mul(h, (qx, qy), p)
-        # h stays 1 if both derived points already lie in the order-n subgroup
         assert is_prime(n) and ec_mul(n, (gx, gy), p) is None and ec_mul(n, (qx, qy), p) is None
         assert n > 4 * (isqrt(p) + 1)  # only one multiple of n fits in the Hasse interval
         assert gx != qx
         out["rungs"].append({"rungId": rid, "bits": bits, "b": b, "shape": SHAPE[b],
                              "p": str(p), "n": str(n), "gx": str(gx), "gy": str(gy),
-                             "qx": str(qx), "qy": str(qy), "cofactor": cofactor(b), "cofactorCleared": h > 1, "nBits": n.bit_length(),
+                             "qx": str(qx), "qy": str(qy), "cofactor": h, "nBits": n.bit_length(),
                              "gCtr": gc, "qCtr": qc})
         print(f"rung {rid:2d}: {bits:3d}-bit b={b} p={p} n={n}", file=sys.stderr)
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "params.json")
