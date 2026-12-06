@@ -69,7 +69,7 @@ Python 3, stdlib only. `solver/ecdlp.py`: baby-step giant-step for small rungs a
 
 ## 6. Web app (web/, Next.js App Router, TypeScript, deployed to Vercel)
 - Paid API (x402, `hedera:testnet`, HBAR, payTo = underwriter account):
-  - `GET /api/feed` → latest signed frontier report + live ladder state. Price 0.5 HBAR (testnet).
+  - `GET /api/feed` → latest signed frontier report + live ladder state. Price 0.1 HBAR (testnet).
 - Free API: `GET /api/ladder` (public ladder state, no assessment), `POST /api/assess` `{ headline }` → underwriter decision preview (rate-limited, signed, not published unless the underwriter loop publishes it), `GET /api/ledger` (revenue/cost from the mirror node), `GET /.well-known/agent.json` (agent card: name, ENS, endpoints, price, payTo).
 - Pages: one main page. Hero claim, the ladder (visual), live event stream, underwriter panel (latest report, signature verified in the browser, HCS link), rumour test, buy-the-feed panel (the real 402 response, a copy-paste buyer command, the ledger), agents resolved live from ENS.
 - Every number on screen comes from chain, mirror node, ENS or the signed report. Every hash links to HashScan / Etherscan.
