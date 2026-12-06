@@ -57,7 +57,9 @@ export default function Home() {
           lede="The signed feed costs 0.1 HBAR a call on Hedera testnet. Revenue tops up the bounties, so every sale buys more evidence."
         >
           <div className="mb-5 rounded-2xl border border-line bg-surface px-4 py-6 sm:px-8">
-            <FlowDiagram />
+            <div className="mx-auto max-w-[860px]">
+              <FlowDiagram />
+            </div>
           </div>
           <div className="grid gap-5 lg:grid-cols-2">
             <PaymentRequired />

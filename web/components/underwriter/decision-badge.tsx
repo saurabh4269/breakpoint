@@ -8,3 +8,7 @@ export function DecisionBadge({ decision }: { decision?: string }) {
   const d = map[decision ?? ""] ?? { label: decision ?? "Unknown", tone: "bg-sunken text-ink-2" };
   return <span className={`inline-flex h-7 items-center rounded-lg px-2.5 text-[13px] font-semibold ${d.tone}`}>{d.label}</span>;
 }
+
+export function decisionLabel(decision?: string): string {
+  return map[decision ?? ""]?.label ?? decision ?? "Report";
+}

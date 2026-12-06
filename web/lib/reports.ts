@@ -39,7 +39,15 @@ function normalize(r: Raw): PublicReport {
   };
 }
 
-export async function fetchReports(): Promise<PublicReport[]> {
+let inflight: { at: number; p: Promise<PublicReport[]> } | null = null;
+
+/** Several panels poll reports; calls within 3 s share one request. */
+export function fetchReports(): Promise<PublicReport[]> {
+  if (!inflight || Date.now() - inflight.at > 3000) inflight = { at: Date.now(), p: loadReports() };
+  return inflight.p;
+}
+
+async function loadReports(): Promise<PublicReport[]> {
   const body = await getJson<unknown>("/api/reports");
   const list = Array.isArray(body) ? body : ((body as Raw).reports as unknown[] | undefined) ?? [];
   return (list as Raw[]).map(normalize).sort((a, b) => order(b) - order(a));

@@ -5,6 +5,7 @@ import { hashscan, walletName } from "@/lib/config";
 import { clock, hbar } from "@/lib/format";
 import { useReports } from "@/lib/reports";
 import { useLadder } from "./ladder-provider";
+import { decisionLabel } from "./underwriter/decision-badge";
 import { Card, CardHeader, Empty } from "./ui/card";
 import { ExtLink } from "./ui/ext-link";
 import { LiveDot } from "./ui/pill";
@@ -50,7 +51,7 @@ export function EventStream() {
         key: `r-${r.sequence ?? i}`,
         ts: tsOf(r.ts),
         kind: "Report",
-        text: `Underwriter report: ${(r.decision ?? "").replace("-", " ")}`,
+        text: `Underwriter report: ${decisionLabel(r.decision).toLowerCase()}`,
         href: r.hashscan,
         link: r.sequence !== undefined ? `HCS #${r.sequence}` : "HCS",
       }),

@@ -1,12 +1,12 @@
 const NODES = [
-  { x: 90, label: "Buyers", sub: "agents, funds, desks" },
-  { x: 290, label: "Underwriter", sub: "signs the feed" },
-  { x: 490, label: "Bounties", sub: "on the Ladder" },
-  { x: 690, label: "Solvers", sub: "break rungs" },
+  { x: 80, label: "Buyers", sub: "agents, funds, desks" },
+  { x: 330, label: "Underwriter", sub: "signs the feed" },
+  { x: 580, label: "Bounties", sub: "on the Ladder" },
+  { x: 830, label: "Solvers", sub: "break rungs" },
 ];
 
 const EDGES = [
-  { from: 0, to: 1, label: "pay 0.1 HBAR · x402" },
+  { from: 0, to: 1, label: "0.1 HBAR · x402" },
   { from: 1, to: 2, label: "tops up" },
   { from: 2, to: 3, label: "pays out" },
 ];
@@ -14,7 +14,7 @@ const EDGES = [
 /** The money loop: revenue buys evidence, evidence makes the feed worth buying. */
 export function FlowDiagram() {
   return (
-    <svg viewBox="0 0 780 210" className="h-auto w-full" role="img" aria-label="Buyers pay the underwriter, who funds bounties, which pay solvers, whose evidence feeds the report buyers pay for">
+    <svg viewBox="0 0 910 200" className="h-auto w-full" role="img" aria-label="Buyers pay the underwriter, who funds bounties, which pay solvers, whose evidence feeds the report buyers pay for">
       <defs>
         <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
           <path d="M0 0 L8 4 L0 8 z" fill="#0B0B0C" />
@@ -24,8 +24,8 @@ export function FlowDiagram() {
         </marker>
       </defs>
       {EDGES.map((e) => {
-        const x1 = NODES[e.from].x + 66;
-        const x2 = NODES[e.to].x - 70;
+        const x1 = NODES[e.from].x + 72;
+        const x2 = NODES[e.to].x - 76;
         return (
           <g key={e.label}>
             <line x1={x1} y1={70} x2={x2} y2={70} stroke="#0B0B0C" strokeWidth="1.25" className="flow-line" markerEnd="url(#arrow)" />
@@ -43,7 +43,7 @@ export function FlowDiagram() {
         className="flow-line"
         markerEnd="url(#arrow-accent)"
       />
-      <rect x={NODES[1].x + 10} y={161} width={380} height={22} rx={11} fill="#FAFAF9" />
+      <rect x={455 - 190} y={162} width={380} height={20} fill="#FFFFFF" />
       <text x={(NODES[0].x + NODES[3].x) / 2} y={176} textAnchor="middle" fontSize="11.5" fill="#F04A23" fontWeight="500">
         solved rungs become on-chain evidence in the next signed report
       </text>

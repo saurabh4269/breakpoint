@@ -2,18 +2,21 @@ import { deployment, GITHUB_URL, hashscan, topic } from "@/lib/config";
 import { ExtLink } from "./ui/ext-link";
 
 export function Footer() {
+  const hasBls = !!deployment?.rungs.some((r) => r.b === 4);
   return (
     <footer className="mt-8 border-t border-line bg-surface">
       <div className="mx-auto grid max-w-[1200px] gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <h2 className="text-[15px] font-semibold">What this is, and what it is not</h2>
           <p className="mt-3 max-w-xl text-[14px] leading-relaxed text-ink-2">
-            The rungs are small curves with the same equation as secp256k1 and BN254. They measure compute and algorithms.
+            The rungs are small curves with the same equation as secp256k1, BN254{hasBls ? " and BLS12-381" : ""}. They measure compute and algorithms.
             Nothing here says a real curve is broken. Testnet only. Break Cover is a testnet parametric quote, not insurance.
           </p>
           <p className="mt-3 max-w-xl text-[13px] leading-relaxed text-ink-3">
-            There is no BLS12-381-shaped rung: curves of the form y² = x³ + 4 always have a point of order 3, so no small
-            prime-order version exists. Pairing-friendliness is not reproduced on any rung.
+            {hasBls
+              ? "Curves of the form y² = x³ + 4 always have a point of order 3, so the BLS12-381-shaped rung uses a prime-order subgroup (cofactor 3). "
+              : ""}
+            The rungs share the equation shape only. Pairing-friendliness is not reproduced.
           </p>
         </div>
         <div>

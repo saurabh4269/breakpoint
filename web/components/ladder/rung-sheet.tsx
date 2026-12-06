@@ -4,13 +4,14 @@ import { motion } from "framer-motion";
 import { X } from "lucide-react";
 import { useEffect } from "react";
 import { deployment, hashscan, SEED_PHRASE, walletName } from "@/lib/config";
-import { clock, duration, hbar, pct, pow2 } from "@/lib/format";
+import { clock, duration, hbar, pct } from "@/lib/format";
 import type { LadderEvent, LadderRung } from "@/lib/ladder";
 import { attackerBudgetBits, expectedWorkBits, fallProbability } from "@/lib/model";
 import { rungHistory } from "../ladder-provider";
 import { CopyButton } from "../ui/copy-button";
 import { ExtLink } from "../ui/ext-link";
 import { Pill } from "../ui/pill";
+import { Pow } from "../ui/pow";
 import { ShapeChip } from "./shape-chip";
 
 export function RungSheet({ rung, events, onClose }: { rung: LadderRung; events: LadderEvent[] | undefined; onClose: () => void }) {
@@ -58,7 +59,7 @@ export function RungSheet({ rung, events, onClose }: { rung: LadderRung; events:
 
         <div className="flex-1 space-y-7 overflow-y-auto px-6 py-6">
           <div className="grid grid-cols-3 gap-3">
-            <Fact label="Expected work" value={pow2(work)} sub="group operations" />
+            <Fact label="Expected work" value={<Pow bits={work} />} sub="group operations" />
             <Fact label="Bounty" value={hbar(h.solved ? (h.solved.args.bounty as bigint) : rung.bountyTinybar)} sub={rung.solver ? "HBAR paid" : "HBAR"} />
             <Fact label="30-day fall odds" value={rung.solver ? "Fell" : pct(prob)} sub="model estimate" />
           </div>
@@ -76,6 +77,9 @@ export function RungSheet({ rung, events, onClose }: { rung: LadderRung; events:
             <Param name="p" value={rung.p} />
             <Param name="n" value={rung.n} hint="prime group order, checked on-chain (n·G = O)" />
             <Param name="b" value={String(rung.b)} />
+            {rung.cofactor > 1 ? (
+              <Param name="h" value={String(rung.cofactor)} hint={`cofactor: the curve has ${rung.cofactor}·n points, G and Q live in the prime-order subgroup`} />
+            ) : null}
             <Param name="G" value={`(${rung.gx}, ${rung.gy})`} />
             <Param name="Q" value={`(${rung.qx}, ${rung.qy})`} hint="target: find k with k·G = Q" />
             {rung.k ? <Param name="k" value={rung.k} hint="revealed by the solver" accent /> : null}
@@ -126,7 +130,7 @@ export function RungSheet({ rung, events, onClose }: { rung: LadderRung; events:
   );
 }
 
-function Fact({ label, value, sub }: { label: string; value: string; sub: string }) {
+function Fact({ label, value, sub }: { label: string; value: React.ReactNode; sub: string }) {
   return (
     <div className="rounded-xl border border-line bg-bg p-3">
       <div className="text-[11.5px] text-ink-3">{label}</div>

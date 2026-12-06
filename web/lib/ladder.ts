@@ -21,6 +21,7 @@ export interface LadderRung {
   solvedAt: number;
   solver: string | null;
   k: string | null;
+  cofactor: number;
   addTx?: string;
 }
 
@@ -66,6 +67,7 @@ export async function readLadder(): Promise<LadderRung[]> {
       solvedAt: Number(r.solvedAt),
       solver: solved ? r.solver : null,
       k: solved ? r.k.toString() : null,
+      cofactor: meta?.cofactor ?? 1,
       addTx: meta?.addTx,
     };
   });

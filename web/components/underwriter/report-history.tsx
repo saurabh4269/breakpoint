@@ -4,6 +4,7 @@ import { short } from "@/lib/format";
 import { useReports } from "@/lib/reports";
 import { Card, CardHeader, Empty } from "../ui/card";
 import { ExtLink } from "../ui/ext-link";
+import { decisionLabel } from "./decision-badge";
 import { fmtTs } from "./report-card";
 
 export function ReportHistory() {
@@ -24,7 +25,7 @@ export function ReportHistory() {
               />
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <span className="text-[13px] font-semibold capitalize">{(r.decision ?? "report").replace("-", " ")}</span>
+                  <span className="text-[13px] font-semibold">{decisionLabel(r.decision)}</span>
                   {r.ts ? <span className="font-mono text-[11.5px] text-ink-3">{fmtTs(r.ts)}</span> : null}
                   {r.hashscan ? (
                     <ExtLink href={r.hashscan} mono className="text-[11.5px]">

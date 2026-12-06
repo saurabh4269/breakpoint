@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { deployment } from "@/lib/config";
 import { rungHistory, useLadder } from "../ladder-provider";
 import { Card, Empty } from "../ui/card";
+import { Pow } from "../ui/pow";
 import { Skeleton } from "../ui/skeleton";
 import { FrontierLine } from "./frontier-line";
 import { RealCurveRow } from "./real-curve-row";
@@ -59,7 +60,7 @@ function AxisHeader() {
         <div className="relative h-4 flex-1">
           {TICKS.map((t) => (
             <span key={t} className="tnum absolute -translate-x-1/2 font-mono" style={{ left: `${at(t)}%` }}>
-              2^{t}
+              <Pow bits={t} digits={0} />
             </span>
           ))}
         </div>
@@ -77,7 +78,7 @@ function Legend() {
       <span>Bar: expected group operations to break it with generic Pollard rho, sqrt(pi·n/4), log scale.</span>
       <span className="inline-flex items-center gap-2">
         <span className="h-3 w-px bg-ink/30" />
-        One fast GPU for 30 days ≈ 2^{ATTACKER_BITS.toFixed(1)} operations
+        One fast GPU for 30 days ≈ <Pow bits={ATTACKER_BITS} /> operations
       </span>
       <span>Click a rung for its full parameters.</span>
       {deployment ? null : <span>Contract not deployed yet.</span>}

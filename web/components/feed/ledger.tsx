@@ -103,11 +103,10 @@ export function Ledger() {
 function Total({ k, v, sub, strong, muted }: { k: string; v: number; sub?: string; strong?: boolean; muted?: boolean }) {
   return (
     <div className="bg-surface px-5 py-4">
-      <div className="text-[11.5px] text-ink-3">{k}</div>
-      <div className={`tnum mt-1 font-mono text-[20px] font-medium ${muted ? "text-ink-3" : strong ? (v >= 0 ? "text-verified" : "text-broken") : "text-ink"}`}>
+      <div className="text-[11.5px] text-ink-3">{k} · HBAR</div>
+      <div className={`tnum mt-1 font-mono text-[19px] font-medium ${muted ? "text-ink-3" : strong ? (v >= 0 ? "text-verified" : "text-broken") : "text-ink"}`}>
         {v < 0 ? "−" : ""}
         {hbar(Math.abs(v), 4)}
-        <span className="ml-1 font-sans text-[12px] text-ink-3">HBAR</span>
       </div>
       {sub ? <div className="mt-0.5 text-[11.5px] text-ink-3">{sub}</div> : null}
     </div>

@@ -17,6 +17,7 @@ export interface DeployedRung {
   qx: string;
   qy: string;
   bountyTinybar: string;
+  cofactor?: number;
   addTx?: string;
 }
 

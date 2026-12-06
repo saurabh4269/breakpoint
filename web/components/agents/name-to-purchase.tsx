@@ -16,10 +16,10 @@ export function NameToPurchase({ underwriter }: { underwriter: ResolvedAgent }) 
   useEffect(() => {
     if (!endpoint) return;
     let live = true;
-    // Call the endpoint ENS names, falling back to this host's copy of the same route if CORS blocks it.
-    const path = new URL(endpoint).pathname;
-    fetch(endpoint, { cache: "no-store" })
-      .catch(() => fetch(path, { cache: "no-store" }))
+    // Call the endpoint ENS names. On another host (preview, localhost) call the same route here instead.
+    const url = new URL(endpoint);
+    const target = url.origin === window.location.origin ? endpoint : url.pathname;
+    fetch(target, { cache: "no-store" })
       .then(async (r) => {
         const body = (await r.json().catch(() => ({}))) as { accepts?: { amount?: string }[] };
         const amount = body.accepts?.[0]?.amount;
