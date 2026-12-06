@@ -1,11 +1,11 @@
 {
   "v": 1,
   "kind": "pricing-report",
-  "ts": "2026-12-06T14:04:32.687Z",
+  "ts": "2026-12-06T14:05:32.290Z",
   "ladder": {
     "address": "0x84299a97852df6e47c77f84d41beb6da245c4864",
     "chainId": 296,
-    "stateHash": "0x34a947127e0a3001dac25c177c83f6bd10f9f0f12f3709548d7610b27cb8a86a",
+    "stateHash": "0x7bf07dcc4325c8179f5c1c1de9baaa0313e12621d44e470e5c734074f06badc5",
     "deployed": true,
     "frontierBits": 36,
     "anomalyIndex": 0,
@@ -33,7 +33,7 @@
         40,
         7,
         "o",
-        "200000000",
+        "205000000",
         null,
         null
       ],
@@ -87,7 +87,7 @@
         56,
         7,
         "o",
-        "2000000",
+        "100000000",
         null,
         null
       ],
@@ -96,7 +96,7 @@
         64,
         7,
         "o",
-        "2000000",
+        "100000000",
         null,
         null
       ],
@@ -105,7 +105,7 @@
         72,
         7,
         "o",
-        "2000000",
+        "100000000",
         null,
         null
       ],
@@ -114,7 +114,7 @@
         80,
         7,
         "o",
-        "2000000",
+        "100000000",
         null,
         null
       ],
@@ -123,7 +123,7 @@
         96,
         7,
         "o",
-        "2000000",
+        "100000000",
         null,
         null
       ],
@@ -132,7 +132,7 @@
         112,
         7,
         "o",
-        "2000000",
+        "100000000",
         null,
         null
       ],
@@ -141,7 +141,7 @@
         128,
         7,
         "o",
-        "2000000",
+        "100000000",
         null,
         null
       ]
@@ -229,15 +229,15 @@
       4.567e-8
     ]
   ],
-  "prevReportHash": "0xc8e2f798720f359b1757f4ef031bbc7a907f5ff550ce4fadf32a3698c861d48f",
+  "prevReportHash": "0xdcdf5a2390053132b830cb0c555b1fe27edb21f19d070539452778a19b2ed225",
   "signer": "0x8761123c85C1961A71A7C5cAFd7238109C8e1A34",
-  "reportHash": "0xdd81143b30fe5432dc7055077e1c303d321515e6ceb2fdf8f371c5b8e2345e61",
-  "signature": "0x44aab7bf55a91e128f3eb7443a97253d0cd4f28e8b1ce3745a359531905e6dbe79fe1a23b60aeae3a9a90010b7844acac14f71a95b336649759ba8e930d67efd1c",
+  "reportHash": "0x3e90d7812f2f227d7788b90799b5c7cd829f5ab08662e8998ca3bf38a21dba90",
+  "signature": "0x30ca1e4a641b9adee13fd82c61660fa372e9827e7ed6dcdeee4cc7a6937f1fd255816856d3806c2ae3ae9f09f68770f3bd671939c4a25c11fc52e9333acf6d3c1b",
   "hcs": {
     "topicId": "0.0.11763319",
-    "txId": "0.0.11763262@1796565868.452270617",
-    "sequence": "5",
+    "txId": "0.0.11763262@1796565925.848705206",
+    "sequence": "8",
     "bytes": 739,
-    "hashscan": "https://hashscan.io/testnet/transaction/0.0.11763262@1796565868.452270617"
+    "hashscan": "https://hashscan.io/testnet/transaction/0.0.11763262@1796565925.848705206"
   }
 }
