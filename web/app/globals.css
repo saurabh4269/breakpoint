@@ -1,26 +1,105 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --sunken: #f4f4f2;
+  --ink: #0b0b0c;
+  --ink-2: #4a4a50;
+  --ink-3: #8a8a90;
+  --line: #e9e9e6;
+  --line-strong: #d9d9d5;
+  --broken: #f04a23;
+  --broken-soft: #fff1ec;
+  --verified: #15935a;
+  --verified-soft: #ebf7f0;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  color-scheme: light;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-broken: var(--broken);
+  --color-broken-soft: var(--broken-soft);
+  --color-verified: var(--verified);
+  --color-verified-soft: var(--verified-soft);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --shadow-raised: 0 1px 2px rgba(11, 11, 12, 0.04), 0 8px 24px -12px rgba(11, 11, 12, 0.12);
+  --shadow-sheet: 0 24px 64px -16px rgba(11, 11, 12, 0.28);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: #0b0b0c;
+  color: #fafaf9;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.press {
+  transition: transform 160ms var(--ease-out), background-color 160ms ease, border-color 160ms ease;
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+/* Cracked texture for broken rungs: a faint fracture line drawn across the row. */
+.cracked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='64' viewBox='0 0 240 64'%3E%3Cpath d='M0 38 L38 30 L52 42 L88 26 L104 34 L140 18 L158 30 L196 22 L212 36 L240 28' fill='none' stroke='%23F04A23' stroke-opacity='0.16' stroke-width='1'/%3E%3Cpath d='M88 26 L96 12 M158 30 L166 46' fill='none' stroke='%23F04A23' stroke-opacity='0.12' stroke-width='1'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: right center;
+}
+
+@keyframes live-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(21, 147, 90, 0.45); }
+  70% { box-shadow: 0 0 0 6px rgba(21, 147, 90, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(21, 147, 90, 0); }
+}
+.live-dot {
+  animation: live-pulse 2s var(--ease-out) infinite;
+}
+
+@keyframes flow-dash {
+  to { stroke-dashoffset: -24; }
+}
+.flow-line {
+  stroke-dasharray: 4 8;
+  animation: flow-dash 1.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot, .flow-line { animation: none; }
 }

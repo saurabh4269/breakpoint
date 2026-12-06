@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "predev": "node scripts/sync-config.mjs",
+    "prebuild": "node scripts/sync-config.mjs"
   },
   "dependencies": {
     "framer-motion": "^15.0.1",
