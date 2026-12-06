@@ -1,64 +1,63 @@
 import { ArrowRightLeft, Megaphone, PauseCircle, ShieldCheck } from "lucide-react";
+import { ensAppUrl, GITHUB_URL } from "@/lib/config";
+import { short } from "@/lib/format";
 import data from "@/lib/generated/custodian.json";
-import { Card, CardHeader, Empty } from "../ui/card";
+import { Card, CardHeader, DataTile, Empty } from "../ui/card";
 import { ExtLink } from "../ui/ext-link";
 import { Pill } from "../ui/pill";
 
 type Decision = (typeof data.decisions)[number];
 
-const short = (v: string, head = 6, tail = 4) => (v.length > head + tail + 1 ? `${v.slice(0, head)}…${v.slice(-tail)}` : v);
-const fmt = (ts: string) => new Date(ts).toISOString().replace("T", " ").slice(0, 19) + " UTC";
-
-const kinds: Record<string, { label: string; dot: string; Icon: typeof PauseCircle }> = {
-  hold: { label: "Hold", dot: "bg-ink", Icon: PauseCircle },
-  "hold-rumour": { label: "Hold: rumour ignored", dot: "bg-ink-3", Icon: Megaphone },
-  "hold-unverified": { label: "Hold: unverified", dot: "bg-ink-3", Icon: PauseCircle },
-  "de-risk": { label: "De-risk on Uniswap", dot: "bg-broken", Icon: ArrowRightLeft },
+const DECISION_LOG = `${GITHUB_URL}/blob/main/agents/custodian/decisions.jsonl`;
+const kinds = {
+  hold: { label: "Held position", Icon: PauseCircle },
+  "hold-rumour": { label: "Held after headline", Icon: Megaphone },
+  "hold-unverified": { label: "Held on unverified evidence", Icon: PauseCircle },
+  "de-risk": { label: "Swapped on Uniswap", Icon: ArrowRightLeft },
 };
 
-function Row({ d, latest }: { d: Decision; latest: boolean }) {
-  const k = kinds[d.action] ?? kinds.hold;
-  const swap = d.swap as { tx: string; etherscan: string; amountInEth: string; usdcReceived: string; routing: string } | null;
+function Row({ decision }: { decision: Decision }) {
+  const kind = kinds[decision.action as keyof typeof kinds] ?? kinds.hold;
+  const swap = decision.swap as { tx: string; etherscan: string; amountInEth: string; usdcReceived: string; routing: string } | null;
+
   return (
-    <li className="relative flex gap-4 py-3">
-      <span className={`relative z-10 mt-1.5 size-[9px] shrink-0 rounded-full border-2 border-surface ${k.dot} ${latest ? "ring-4 ring-sunken" : ""}`} />
+    <li className="flex gap-3 px-4 py-3.5 sm:px-5">
+      <div className={`record-icon ${swap ? "record-icon-verified" : ""}`}>
+        <kind.Icon className="size-4" aria-hidden="true" />
+      </div>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold">
-            <k.Icon className="size-3.5" />
-            {k.label}
-          </span>
-          <span className="font-mono text-[11.5px] text-ink-3">{fmt(d.ts)}</span>
-          <span className="font-mono text-[11.5px] text-ink-2">
-            frontier {d.previousFrontierBits ?? "-"} → {d.frontierBits} bits
-          </span>
+          <h4 className="text-[14px] font-semibold">{kind.label}</h4>
+          <time dateTime={decision.ts} className="font-mono text-[11px] text-ink-3">
+            {new Date(decision.ts).toISOString().slice(5, 19).replace("T", " ")} UTC
+          </time>
+          <Pill tone={swap ? "verified" : "neutral"} compact className="font-mono">
+            {decision.previousFrontierBits == null ? null : `${decision.previousFrontierBits} → `}
+            {decision.frontierBits} bits
+          </Pill>
         </div>
-        {d.headline ? (
-          <p className="mt-1 text-[12.5px] italic text-ink-3">Headline: “{d.headline}”</p>
-        ) : null}
-        <p className="mt-0.5 text-[13px] text-ink-2">{d.reason}</p>
+        {decision.headline ? <blockquote className="mt-1 text-[13px] text-ink-2">“{decision.headline}”</blockquote> : null}
+        <p className="mt-1 text-[13px] text-ink-2">{decision.reason}</p>
         {swap ? (
-          <p className="mt-1.5 flex flex-wrap items-center gap-x-2 text-[12.5px] text-ink">
-            Swapped {swap.amountInEth} ETH → {Number(swap.usdcReceived).toFixed(2)} USDC ({swap.routing})
-            <ExtLink href={swap.etherscan} mono className="text-[11.5px]">
-              {short(swap.tx)}
-            </ExtLink>
-          </p>
+          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span className="font-mono text-[13px] font-medium">{swap.amountInEth} ETH → {Number(swap.usdcReceived).toFixed(2)} USDC</span>
+            <ExtLink href={swap.etherscan} mono title={swap.tx}>Swap {short(swap.tx)}</ExtLink>
+            <span className="font-mono text-[11px] text-ink-3">{swap.routing}</span>
+          </div>
         ) : null}
-        <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] text-ink-3">
-          {d.paymentHashscan ? (
-            <span>
-              feed paid{" "}
-              <ExtLink href={d.paymentHashscan} mono className="text-[11.5px]">
-                {short(d.paymentTx ?? "", 8, 6)}
-              </ExtLink>
-            </span>
+        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-ink-3">
+          {decision.paymentHashscan && decision.paymentTx ? (
+            <ExtLink href={decision.paymentHashscan} mono title={decision.paymentTx}>Feed payment {short(decision.paymentTx, 8, 6)}</ExtLink>
           ) : null}
-          <span className="font-mono">spot {short(d.spotQuoteHash ?? "")}</span>
-          <span className="font-mono">report {short(d.reportHash ?? "")}</span>
-          {d.signatureOk ? (
-            <span className="inline-flex items-center gap-1 text-verified">
-              <ShieldCheck className="size-3" /> signed by {data.signerEns}
+          {decision.spotQuoteHash ? (
+            <ExtLink href={DECISION_LOG} mono title={decision.spotQuoteHash}>Spot quote {short(decision.spotQuoteHash)}</ExtLink>
+          ) : null}
+          {decision.reportHash ? (
+            <ExtLink href={DECISION_LOG} mono title={decision.reportHash}>Report {short(decision.reportHash)}</ExtLink>
+          ) : null}
+          {decision.signatureOk ? (
+            <span className="inline-flex flex-wrap items-center gap-x-1.5 text-verified">
+              <ShieldCheck className="size-3.5" aria-hidden="true" /> Signature verified
             </span>
           ) : null}
         </div>
@@ -69,38 +68,33 @@ function Row({ d, latest }: { d: Decision; latest: boolean }) {
 
 export function CustodianPanel() {
   const list = [...data.decisions].reverse();
-  const last = data.decisions[data.decisions.length - 1];
+  const last = data.decisions.at(-1);
+
   return (
     <Card>
-      <CardHeader
-        title="Custodian agent: acts on evidence, not headlines"
-        right={<Pill>demo policy · Sepolia</Pill>}
-      />
-      <div className="border-b border-line px-5 py-3.5 text-[13px] leading-relaxed text-ink-2">
-        <p>{data.policy.text}</p>
-        <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] text-ink-3">
-          <span>
-            wallet{" "}
-            <ExtLink href={data.custodianEtherscan} mono className="text-[11.5px]">
-              {short(data.custodian)}
-            </ExtLink>
-          </span>
-          {last?.balances ? (
-            <span className="font-mono">
-              {Number(last.balances.eth).toFixed(4)} ETH · {Number(last.balances.usdc).toFixed(2)} USDC
-            </span>
-          ) : null}
-          <span>feed paid in HBAR over x402 (Hedera testnet)</span>
-        </p>
+      <CardHeader title="Decision log" right={<Pill>Sepolia</Pill>} />
+      <div className="grid gap-4 border-b border-line px-4 py-4 sm:px-5 lg:grid-cols-[1.25fr_1fr] lg:items-start">
+        <div>
+          <p className="text-[14px] text-ink-2">
+            The custodian swaps <span className="font-mono">{data.policy.sliceEth} ETH</span> to USDC when the signed frontier rises by at least <span className="font-mono">{data.policy.minFrontierRiseBits} bits</span>.
+          </p>
+          <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[12px]">
+            <ExtLink href={data.custodianEtherscan} mono title={data.custodian}>Wallet {short(data.custodian)}</ExtLink>
+            <ExtLink href={ensAppUrl(data.signerEns)} mono>{data.signerEns}</ExtLink>
+          </div>
+        </div>
+        {last?.balances ? (
+          <dl className="grid grid-cols-2 gap-2.5">
+            <DataTile label="ETH balance" value={Number(last.balances.eth).toFixed(4)} />
+            <DataTile label="USDC balance" value={Number(last.balances.usdc).toFixed(2)} />
+          </dl>
+        ) : null}
       </div>
       {list.length === 0 ? (
-        <Empty>No decisions yet.</Empty>
+        <Empty>No custodian decisions yet.</Empty>
       ) : (
-        <ol className="relative px-5 py-3">
-          <span className="absolute bottom-6 left-[27px] top-6 w-px bg-line" />
-          {list.map((d, i) => (
-            <Row key={`${d.ts}-${i}`} d={d} latest={i === 0} />
-          ))}
+        <ol className="divide-y divide-line">
+          {list.map((decision, i) => <Row key={`${decision.ts}-${i}`} decision={decision} />)}
         </ol>
       )}
     </Card>

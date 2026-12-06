@@ -184,3 +184,25 @@ body {
   .live-dot, .flow-line, .chart-bar { animation: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
+
+.record-icon {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--bg);
+  color: var(--ink-2);
+}
+
+.record-icon-verified {
+  background: var(--verified-soft);
+  color: var(--verified);
+}
+
+.record-icon-broken {
+  background: var(--broken-soft);
+  color: var(--broken);
+}

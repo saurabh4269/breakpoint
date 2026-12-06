@@ -4,6 +4,7 @@ import { BadgeCheck, CircleAlert, Loader2 } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { createPublicClient, defineChain, hexToString, http, parseAbi } from "viem";
 import { sepolia } from "viem/chains";
+import { short } from "@/lib/format";
 import identity from "@/lib/generated/identity.json";
 import { Card, CardHeader } from "../ui/card";
 import { ExtLink } from "../ui/ext-link";
@@ -23,7 +24,6 @@ const registryAbi = parseAbi([
   "function tokenURI(uint256) view returns (string)",
   "function getMetadata(uint256 agentId, string metadataKey) view returns (bytes)",
 ]);
-const short = (h: string, a = 6, b = 4) => (h.length > a + b + 2 ? `${h.slice(0, a)}…${h.slice(-b)}` : h);
 
 /** Re-runs the ENSIP-25 two-way check in the browser: Hedera registry entry <-> ENS text record. */
 async function check(a: Agent): Promise<Live> {
@@ -49,40 +49,40 @@ export function IdentityPanel() {
     <div className="space-y-4">
       <Card>
         <CardHeader
-          title="ERC-8004 Identity Registry on Hedera testnet"
-          right={<Pill>ENSIP-25 linked</Pill>}
+          title="ERC-8004 identity registry"
+          right={<Pill>Hedera testnet · ENSIP-25</Pill>}
         />
-        <dl className="grid gap-x-6 gap-y-2 px-5 py-4 text-[12.5px] sm:grid-cols-2">
-          <Row k="registry">
-            <ExtLink href={identity.registryUrl} mono className="text-[12px]">
+        <dl className="grid gap-x-8 gap-y-2 px-4 py-4 text-[13px] sm:grid-cols-2 sm:px-5">
+          <Row k="Registry">
+            <ExtLink href={identity.registryUrl} mono title={identity.registry}>
               {short(identity.registry, 10, 6)}
             </ExtLink>
           </Row>
-          <Row k="deploy tx">
-            <ExtLink href={identity.deployTxUrl} mono className="text-[12px]">
+          <Row k="Deployment">
+            <ExtLink href={identity.deployTxUrl} mono title={identity.deployTx}>
               {short(identity.deployTx, 10, 6)}
             </ExtLink>
           </Row>
-          <Row k="agentRegistry">
-            <span className="font-mono text-ink" title={identity.agentRegistry}>
-              eip155:296:{short(identity.registry)}
-            </span>
+          <Row k="Agent registry ID">
+            <ExtLink href={identity.registryUrl} mono title={identity.agentRegistry}>
+              {short(identity.agentRegistry, 16, 4)}
+            </ExtLink>
           </Row>
           {identity.reputationUrl && identity.reputation ? (
-            <Row k="reputation">
-              <ExtLink href={identity.reputationUrl} mono className="text-[12px]">
+            <Row k="Reputation registry">
+              <ExtLink href={identity.reputationUrl} mono title={identity.reputation}>
                 {short(identity.reputation, 10, 6)}
               </ExtLink>
             </Row>
           ) : null}
           <Row k="ERC-7930">
-            <span className="truncate font-mono text-ink" title={identity.registry7930}>
+            <ExtLink href={identity.registryUrl} mono title={identity.registry7930}>
               {short(identity.registry7930, 18, 6)}
-            </span>
+            </ExtLink>
           </Row>
         </dl>
+        <p className="border-t border-line px-4 py-3 text-[12px] text-ink-3 sm:px-5">{identity.feedbackNote}</p>
       </Card>
-      <p className="px-1 text-[12px] leading-relaxed text-ink-3">{identity.feedbackNote}</p>
       <div className="grid gap-4 lg:grid-cols-3">
         {identity.agents.map((a) => (
           <AgentIdentity key={a.name} a={a} />
@@ -103,17 +103,15 @@ function AgentIdentity({ a }: { a: Agent }) {
   }, [a]);
 
   return (
-    <div className="flex flex-col rounded-2xl border border-line bg-surface p-5 transition-shadow hover:shadow-[var(--shadow-raised)]">
-      <div className="flex items-start justify-between gap-3">
-        <a href={a.ensAppUrl} target="_blank" rel="noreferrer" className="block min-w-0 break-all font-mono text-[13px] font-medium hover:underline">
-          {a.ens}
-        </a>
-        <span className="shrink-0 rounded-lg border border-line bg-bg px-2 py-1 font-mono text-[12px] text-ink-2">#{a.agentId}</span>
-      </div>
-      <dl className="mt-4 space-y-1.5 border-t border-line pt-3 text-[12px]">
-        <Row k="agentId">
-          <ExtLink href={a.registerTxUrl} mono className="text-[12px]">
-            {a.agentId} · register tx
+    <Card className="flex flex-col">
+      <CardHeader
+        title={<ExtLink href={a.ensAppUrl} mono>{a.ens}</ExtLink>}
+        right={<Pill compact className="font-mono">#{a.agentId}</Pill>}
+      />
+      <dl className="flex-1 space-y-2 px-4 py-3.5 text-[12px] sm:px-5">
+        <Row k="Registration">
+          <ExtLink href={a.registerTxUrl} mono>
+            View transaction
           </ExtLink>
         </Row>
         <Row k="NFT owner">
@@ -121,7 +119,7 @@ function AgentIdentity({ a }: { a: Agent }) {
             {short(a.owner)}
           </ExtLink>
         </Row>
-        <Row k="agentURI">
+        <Row k="Agent URI">
           <ExtLink href={a.agentURI} mono className="text-[12px]">
             /agents/{a.name}.json
           </ExtLink>
@@ -136,10 +134,10 @@ function AgentIdentity({ a }: { a: Agent }) {
           )}
         </Row>
         {a.feedback.length ? (
-          <Row k="feedback">
-            <span className="inline-flex gap-1.5">
+          <Row k="Feedback">
+            <span className="inline-flex flex-wrap gap-x-2 gap-y-0.5">
               {a.feedback.map((f) => (
-                <ExtLink key={f.tx} href={f.txUrl} mono className="text-[12px]">
+                <ExtLink key={f.tx} href={f.txUrl} mono title={f.tx}>
                   {f.bits}-bit
                 </ExtLink>
               ))}
@@ -154,35 +152,28 @@ function AgentIdentity({ a }: { a: Agent }) {
           </Row>
         ) : null}
       </dl>
-      <div className="mt-4 border-t border-line pt-3">
+      <div className="border-t border-line px-4 py-3 sm:px-5">
         <TwoWay live={live} a={a} />
       </div>
-    </div>
+    </Card>
   );
 }
 
 function TwoWay({ live, a }: { live: Live; a: Agent }) {
   if (live.state === "checking")
     return (
-      <span className="inline-flex items-center gap-1.5 text-[12.5px] text-ink-3">
-        <Loader2 className="size-3.5 animate-spin" /> Checking Hedera and ENS…
-      </span>
+      <Pill><Loader2 className="size-3.5 shrink-0 motion-safe:animate-spin" aria-hidden="true" /> Checking Hedera and ENS…</Pill>
     );
   const ok = live.state === "done" ? live.ensOk && live.uriOk && live.ensBackOk : a.check.registryToEns && a.check.ensAddrMatchesOwner;
   return (
     <div className="space-y-1.5">
-      <span
-        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12.5px] font-medium ${
-          ok ? "border-[#bfe5d0] bg-verified-soft text-verified" : "border-[#f9c9bb] bg-broken-soft text-broken"
-        }`}
-      >
-        {ok ? <BadgeCheck className="size-4" /> : <CircleAlert className="size-4" />}
+      <Pill tone={ok ? "verified" : "broken"}>
+        {ok ? <BadgeCheck className="size-4 shrink-0" aria-hidden="true" /> : <CircleAlert className="size-4 shrink-0" aria-hidden="true" />}
         {ok ? "Two-way check passed" : "Two-way check failed"}
-        {live.state === "error" ? <span className="font-normal"> · last run</span> : null}
-      </span>
+        {live.state === "error" ? <span className="font-normal">· last recorded run</span> : null}
+      </Pill>
       <p className="text-[12px] leading-relaxed text-ink-3">
-        ENS text <span className="font-mono">agent-registration</span> on {a.ens} points to registry entry #{a.agentId}; the
-        registry&apos;s agentURI and <span className="font-mono">ens</span> metadata point back to {a.ens}.
+        Checks the ENS registration record and the Hedera registry’s URI and ENS metadata.
       </p>
     </div>
   );
@@ -192,7 +183,7 @@ function Row({ k, children }: { k: string; children: ReactNode }) {
   return (
     <div className="flex min-w-0 justify-between gap-3">
       <dt className="shrink-0 text-ink-3">{k}</dt>
-      <dd className="min-w-0 truncate">{children}</dd>
+      <dd className="min-w-0 break-all text-right">{children}</dd>
     </div>
   );
 }

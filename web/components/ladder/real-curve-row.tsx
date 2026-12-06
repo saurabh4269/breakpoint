@@ -25,7 +25,7 @@ export function RealCurveRow() {
       </span>
       <span className="col-start-2 row-start-1 text-right text-[12px] text-ink-3 lg:col-auto lg:row-auto">No bounty</span>
       <span className="col-start-2 row-start-2 text-right lg:col-auto lg:row-auto lg:pl-1 lg:text-left">
-        <Pill className="h-5 px-2 text-[11px]"><Lock className="size-3" aria-hidden="true" /> For comparison</Pill>
+        <Pill compact><Lock className="size-3 shrink-0" aria-hidden="true" /> For comparison</Pill>
       </span>
     </div>
   );

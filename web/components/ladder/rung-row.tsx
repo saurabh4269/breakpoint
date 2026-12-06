@@ -42,7 +42,7 @@ export function RungRow({ rung, solved, now, onOpen }: { rung: LadderRung; solve
       </span>
       <span className="col-start-2 row-start-2 flex min-w-0 items-center justify-end gap-1.5 lg:col-auto lg:row-auto lg:justify-between lg:pl-1">
         <span className="flex min-w-0 flex-wrap items-center justify-end gap-x-2 gap-y-0.5 lg:justify-start">
-          <Pill tone={broken ? "broken" : "verified"} className="h-5 px-2 text-[11px]">{broken ? "Solved" : "Open"}</Pill>
+          <Pill tone={broken ? "broken" : "verified"} compact>{broken ? "Solved" : "Open"}</Pill>
           {broken ? (
             <span className="text-right text-[11px] leading-snug text-ink-3 lg:text-left">
               <span className="block">{walletName(rung.solver) ?? rung.solver?.slice(0, 8)}</span>
