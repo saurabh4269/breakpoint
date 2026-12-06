@@ -61,6 +61,7 @@ cd agents && npm install
 npx tsx underwriter/loop.ts                 # one pass: publish a report if the ladder changed
 npx tsx underwriter/loop.ts --watch         # every 15 s: reprice on new on-chain solves, recycle feed revenue into bounties, ledger to HCS
 npx tsx underwriter/loop.ts --headline "Insider says a frontier AI lab can now break secp256k1 in hours; custodians told to migrate"
+npx tsx underwriter/loop.ts --buy-news [watcher]  # buy one fact from praeco (another team's agent) over x402, assess it, publish
 npx tsx underwriter/ledger.ts [--publish]   # revenue/cost ledger from the mirror node (optionally post a summary to HCS)
 npx tsx underwriter/fund.ts [--dry-run]     # top up the next open rung with BP_FUND_SHARE (default 50%) of new feed revenue
 ```
@@ -70,3 +71,4 @@ It reads secrets from the repo `.env` and `~/.config/azure-burst/foundry.env`.
 - **Policy.** The LLM only classifies a headline. A deterministic rule decides: reprice only when a rung has been solved on-chain since the last report (the contract checked `k*G == Q`). Anything else is `hold`, or `decline-reprice` for a headline. Every decision is signed and posted to HCS.
 - **Earns.** x402 feed payments go into `0.0.11763262`. Payments from our own wallets (buyer, treasury, solvers, funders; see `underwriter/internal-wallets.json`) are labelled internal and are never counted as revenue.
 - **Spends.** HCS message fees, plus bounty top-ups. The bounty spend is "revenue buys evidence": a share of new feed revenue goes to `Ladder.fund(nextOpenRung)`. The ledger messages on HCS list each x402 receipt and top-up with its transaction id.
+- **Spends on news.** `--buy-news` pays [praeco](https://github.com/seekdaseek/praeco) (another ETHGlobal Agentic Markets team; sealed primary-source facts, `https://praeco.ochinimus.app/fact/<watcher>`) over x402 on `hedera:testnet` from `0.0.11763262`, using the shared client in `lib/x402client.ts`. Hard cap 0.2 HBAR per call, and the payee must be praeco's account `0.0.10386821`; a 402 that asks more is refused (guards against price inflation). The fact goes into the report as `inputs.headlines=[{text, source, url, paymentTx}]` and the ledger counts the payment as cost (`x402-data-purchase`). First run: [payment 0.01 HBAR](https://hashscan.io/testnet/transaction/1796566741.979713104), [HCS report seq 14](https://hashscan.io/testnet/transaction/0.0.11763262@1796566746.456178554).

@@ -37,6 +37,7 @@ interface LedgerBody {
 const KIND: Record<string, string> = {
   "x402-feed-revenue": "Feed sale",
   "x402-feed-internal": "Feed sale, our own buyer",
+  "x402-data-purchase": "Bought input over x402",
   "funding-in": "Funding in",
   "hcs-fee": "HCS report fee",
   "bounty-top-up": "Bounty top-up",

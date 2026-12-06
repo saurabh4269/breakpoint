@@ -2,6 +2,7 @@
 //   npx tsx underwriter/loop.ts                    one pass: publish a report if the ladder changed (or none exists yet)
 //   npx tsx underwriter/loop.ts --watch            poll every 15 s; reprice on new Solved; recycle feed revenue into bounties; ledger to HCS
 //   npx tsx underwriter/loop.ts --headline "..."   assess a headline and publish the decision (decline-reprice unless a rung was solved)
+//   npx tsx underwriter/loop.ts --buy-news         buy one fact from another team's agent (praeco, x402 on Hedera), assess it, publish
 //   add --force to publish a fresh pricing report even with no change
 import { readLadder } from "./ladder.ts";
 import { assessLadder } from "./model.ts";
@@ -9,6 +10,7 @@ import { classify, decide } from "./assess.ts";
 import { buildReport, latestReport, publishReport } from "./report.ts";
 import { fundNextRung, pendingFeedRevenue } from "./fund.ts";
 import { publishLedgerSummary } from "./ledger.ts";
+import { buyNews, type BoughtHeadline } from "./news.ts";
 
 const args = process.argv.slice(2);
 const flag = (f: string) => args.includes(f);
@@ -16,7 +18,8 @@ const val = (f: string) => { const i = args.indexOf(f); return i >= 0 ? args[i +
 
 function solvedSet(rungs: any[]) { return rungs.filter((r) => r.solvedAt && r.solvedAt > 0).map((r) => r.rungId as number); }
 
-export async function pass(opts: { headline?: string; force?: boolean } = {}) {
+export async function pass(opts: { headline?: string; bought?: BoughtHeadline; force?: boolean } = {}) {
+  if (opts.bought) opts.headline = opts.bought.text;
   const state = await readLadder();
   const assessment = assessLadder(state.rungs);
   const last = latestReport();
@@ -29,7 +32,7 @@ export async function pass(opts: { headline?: string; force?: boolean } = {}) {
   let { decision, reason } = decide({ newSolves, assessment, headline: opts.headline, cls });
   if (!last && !opts.headline) { decision = "reprice"; reason = `Initial pricing report: ${state.rungs.length} rungs read from the Ladder contract, ${nowSolved.length} solved on-chain, frontier ${assessment.frontierBits} bits.`; }
   if (!opts.headline && !opts.force && decision === "hold" && !ladderChanged) return { decision, reason, published: false };
-  const report = await buildReport({ state, assessment, decision, reason, headlines: opts.headline ? [opts.headline] : [], cls, prevReportHash: last?.reportHash ?? null });
+  const report = await buildReport({ state, assessment, decision, reason, headlines: opts.bought ? [{ text: opts.bought.text, source: opts.bought.source, url: opts.bought.url, paymentTx: opts.bought.paymentTx }] : opts.headline ? [opts.headline] : [], cls, prevReportHash: last?.reportHash ?? null });
   const out = await publishReport(report);
   console.log(JSON.stringify({ decision, reason, reportHash: out.reportHash, hcs: out.hcs, classifier: cls?.classifier }, null, 2));
   return out;
@@ -55,5 +58,6 @@ async function watch() {
 
 if (process.argv[1]?.endsWith("loop.ts")) {
   if (flag("--watch")) watch();
+  else if (flag("--buy-news")) buyNews(val("--buy-news")?.startsWith("--") ? undefined : val("--buy-news")).then((b) => { console.log("bought input:", JSON.stringify({ text: b.text, source: b.source, paymentTx: b.paymentTx, hashscan: b.hashscan, tinybar: b.amountTinybar })); return pass({ bought: b, force: true }); }).then(() => process.exit(0)).catch((e) => { console.error(e); process.exit(1); });
   else pass({ headline: val("--headline"), force: flag("--force") }).then(() => process.exit(0)).catch((e) => { console.error(e); process.exit(1); });
 }

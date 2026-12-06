@@ -6,7 +6,7 @@ import account from "./data/account.json";
 export const MIRROR = "https://testnet.mirrornode.hedera.com/api/v1";
 export const FEED_PRICE_TINYBAR = 10_000_000; // 0.1 HBAR (testnet)
 
-export type EntryKind = "x402-feed-revenue" | "x402-feed-internal" | "funding-in" | "hcs-fee" | "bounty-top-up" | "evm-gas" | "transfer-out" | "other";
+export type EntryKind = "x402-feed-revenue" | "x402-feed-internal" | "x402-data-purchase" | "funding-in" | "hcs-fee" | "bounty-top-up" | "evm-gas" | "transfer-out" | "other";
 export interface LedgerEntry {
   consensusTimestamp: string; txId: string; name: string; kind: EntryKind; counterparty: string | null; counterpartyLabel: string | null;
   amountTinybar: number; // signed: + into the underwriter, - out of it (HCS: the fee; top-up: the bounty value, gas in feeTinybar)
@@ -56,6 +56,11 @@ export async function buildLedger(accountId: string = account.accountId, limit =
     } else if (payer === accountId) {
       if (String(t.name).startsWith("CONSENSUS")) kind = "hcs-fee";
       else if (t.name === "CRYPTOTRANSFER") kind = "transfer-out";
+    } else if (payer === feePayer && net < 0) {
+      // x402 payment out of the underwriter (the facilitator is the fee payer): it buys an input from another agent.
+      const recipient = (t.transfers ?? []).find((x: any) => x.amount > 0 && x.account !== feePayer && !/^0\.0\.\d{1,3}$/.test(x.account));
+      counterparty = recipient?.account ?? null;
+      kind = "x402-data-purchase";
     } else if (net > 0) {
       const senders = (t.transfers ?? []).filter((x: any) => x.amount < 0 && x.account !== feePayer && !/^0\.0\.\d{1,3}$/.test(x.account));
       counterparty = senders[0]?.account ?? payer;
@@ -66,21 +71,21 @@ export async function buildLedger(accountId: string = account.accountId, limit =
     entries.push({
       consensusTimestamp: t.consensus_timestamp, txId: t.transaction_id, name: t.name, kind, counterparty,
       counterpartyLabel: counterparty ? internal.get(counterparty) ?? "external" : null,
-      amountTinybar: amount, feeTinybar: fee, counted: kind === "x402-feed-revenue" || ["hcs-fee", "bounty-top-up", "evm-gas"].includes(kind), hashscan: hashscanTx(t),
+      amountTinybar: amount, feeTinybar: fee, counted: kind === "x402-feed-revenue" || ["hcs-fee", "bounty-top-up", "evm-gas", "x402-data-purchase"].includes(kind), hashscan: hashscanTx(t),
     });
   }
   const sum = (k: EntryKind[]) => entries.filter((e) => k.includes(e.kind)).reduce((s, e) => s + Math.abs(e.amountTinybar), 0);
   const revenue = sum(["x402-feed-revenue"]);
   const internalPayments = sum(["x402-feed-internal"]);
-  const hcsFees = sum(["hcs-fee"]); const topUps = sum(["bounty-top-up"]);
+  const hcsFees = sum(["hcs-fee"]); const topUps = sum(["bounty-top-up"]); const dataPurchases = sum(["x402-data-purchase"]);
   const gas = sum(["evm-gas"]) + entries.filter((e) => e.kind === "bounty-top-up").reduce((s2, e) => s2 + e.feeTinybar, 0);
-  const cost = hcsFees + topUps + gas;
+  const cost = hcsFees + topUps + gas + dataPurchases;
   const externalPayers = [...new Set(entries.filter((e) => e.kind === "x402-feed-revenue").map((e) => e.counterparty))];
   let balance: number | null = null;
   try { const a = await (await fetch(`${MIRROR}/accounts/${accountId}`)).json(); balance = a.balance?.balance ?? null; } catch {}
   return {
     accountId, hashscan: `https://hashscan.io/testnet/account/${accountId}`, balanceTinybar: balance, generatedAt: new Date().toISOString(),
-    totals: { revenueTinybar: revenue, externalPayers: externalPayers.length, internalFeedPaymentsTinybar: internalPayments, costTinybar: cost, hcsFeesTinybar: hcsFees, bountyTopUpsTinybar: topUps, evmGasTinybar: gas, profitTinybar: revenue - cost },
+    totals: { revenueTinybar: revenue, externalPayers: externalPayers.length, internalFeedPaymentsTinybar: internalPayments, costTinybar: cost, hcsFeesTinybar: hcsFees, bountyTopUpsTinybar: topUps, dataPurchasesTinybar: dataPurchases, evmGasTinybar: gas, profitTinybar: revenue - cost },
     notes: "Revenue counts only x402 feed payments from wallets that are not ours. Our own buyer, treasury, solvers and funders are marked internal and excluded. Window: last " + limit + " transactions.",
     entries,
   };

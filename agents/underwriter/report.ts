@@ -18,7 +18,7 @@ export function latestReport(): any | null {
   return existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : null;
 }
 
-export async function buildReport(args: { state: LadderState; assessment: LadderAssessment; decision: Decision; reason: string; headlines?: string[]; cls?: Classification | null; prevReportHash?: string | null; extra?: Record<string, unknown> }) {
+export async function buildReport(args: { state: LadderState; assessment: LadderAssessment; decision: Decision; reason: string; headlines?: (string | { text: string; source: string; url?: string; paymentTx: string | null })[]; cls?: Classification | null; prevReportHash?: string | null; extra?: Record<string, unknown> }) {
   const account = privateKeyToAccount(pk("BP_UNDERWRITER_PRIVATE_KEY"));
   const a = args.assessment;
   const body: Record<string, unknown> = {
@@ -56,7 +56,8 @@ export async function buildReport(args: { state: LadderState; assessment: Ladder
 export function hcsAudit(r: Record<string, any>) {
   return {
     v: 1, kind: r.kind, ts: r.ts, decision: r.decision, reason: String(r.reason).slice(0, 360),
-    stateHash: r.ladder?.stateHash ?? null, frontierBits: r.ladder?.frontierBits ?? null, headline: r.inputs?.headlines?.[0]?.slice(0, 160) ?? null,
+    stateHash: r.ladder?.stateHash ?? null, frontierBits: r.ladder?.frontierBits ?? null, headline: (typeof r.inputs?.headlines?.[0] === "string" ? r.inputs.headlines[0] : r.inputs?.headlines?.[0]?.text)?.slice(0, 160) ?? null,
+    ...(r.inputs?.headlines?.[0]?.paymentTx ? { headlineSource: r.inputs.headlines[0].source, headlinePaymentTx: r.inputs.headlines[0].paymentTx } : {}),
     classifiedBy: r.classification?.by ?? null, reportHash: r.reportHash, signer: r.signer, signature: r.signature, prevReportHash: r.prevReportHash ?? null,
   };
 }
