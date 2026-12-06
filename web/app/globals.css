@@ -1,18 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #fafaf9;
-  --surface: #ffffff;
-  --sunken: #f4f4f2;
-  --ink: #0b0b0c;
-  --ink-2: #4a4a50;
-  --ink-3: #8a8a90;
-  --line: #e9e9e6;
-  --line-strong: #d9d9d5;
-  --broken: #f04a23;
-  --broken-soft: #fff1ec;
-  --verified: #15935a;
-  --verified-soft: #ebf7f0;
+  --bg: #f7f7f3;
+  --surface: #fff;
+  --sunken: #efefea;
+  --ink: #191b19;
+  --ink-2: #4c504b;
+  --ink-3: #666b63;
+  --line: #e2e4dc;
+  --line-strong: #cfd2c8;
+  --broken: #af3519;
+  --broken-soft: #fff1eb;
+  --verified: #176947;
+  --verified-soft: #edf6ef;
+  --signal: #ed633e;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   color-scheme: light;
@@ -31,6 +32,7 @@
   --color-broken-soft: var(--broken-soft);
   --color-verified: var(--verified);
   --color-verified-soft: var(--verified-soft);
+  --color-signal: var(--signal);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --shadow-raised: 0 1px 2px rgba(11, 11, 12, 0.04), 0 8px 24px -12px rgba(11, 11, 12, 0.12);
@@ -60,9 +62,89 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--signal);
   outline-offset: 3px;
   border-radius: 6px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.065em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.action-primary {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.65rem;
+  border-radius: 0.65rem;
+  padding: 0.55rem 0.875rem;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 160ms ease, transform 160ms var(--ease-out);
+}
+
+.action-primary:hover { background: #353934; }
+.action-primary:active { transform: translateY(1px); }
+
+.header-link {
+  align-items: center;
+  border-radius: 0.45rem;
+  padding: 0.55rem 0.625rem;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.header-link:hover { background: var(--sunken); color: var(--ink); }
+
+.market-step {
+  padding-block: 0.25rem;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.25rem;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+.market-step:hover { color: var(--ink); text-decoration-color: var(--ink); }
+.market-arrow { width: 0.75rem; height: 0.75rem; color: var(--broken); }
+
+.frontier-chart {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid #2a2e27;
+  border-radius: 1rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  background: radial-gradient(ellipse at 4% 100%, #40322a 0%, #242620 54%, #1c1e1a 100%);
+  color: #fff;
+  box-shadow: 0 16px 36px -24px rgb(27 31 23 / 55%);
+}
+
+.chart-grid {
+  border-bottom: 1px solid rgb(255 255 255 / 22%);
+  background-image: linear-gradient(to top, rgb(255 255 255 / 12%) 1px, transparent 1px);
+  background-size: 100% 25%;
+}
+
+.chart-bar {
+  transform-origin: bottom;
+  border-top: 1px solid #a8a49c;
+  background: linear-gradient(to top, #55574e, #82817b);
+  animation: chart-enter 640ms var(--ease-out) both;
+  transition: filter 160ms ease;
+}
+
+.chart-bar:hover { filter: brightness(1.25); }
+.chart-bar-solved {
+  border-color: #ffc0ac;
+  background: linear-gradient(to top, #aa4c30, #ff977c);
+}
+
+@keyframes chart-enter {
+  from { transform: scaleY(0.08); opacity: 0; }
+  to { transform: scaleY(1); opacity: 1; }
 }
 
 .tnum {
@@ -101,5 +183,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .live-dot, .flow-line { animation: none; }
+  .live-dot, .flow-line, .chart-bar { animation: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
 }

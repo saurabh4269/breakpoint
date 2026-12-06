@@ -3,30 +3,31 @@ import { EnsHeaderLink } from "./ens-header-link";
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-30 border-b border-line/80 bg-bg/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-14 max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6">
-        <a href="#top" className="flex items-center gap-2.5">
+    <header className="sticky top-0 z-30 border-b border-line bg-bg/90 backdrop-blur-xl">
+      <div className="mx-auto flex h-14 max-w-[1200px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6">
+        <a href="#top" className="group flex min-h-11 items-center gap-2.5">
           <Mark />
-          <span className="text-[15px] font-semibold tracking-[-0.01em]">Breakpoint</span>
-          <span className="hidden h-5 items-center rounded-full border border-line bg-surface px-2 font-mono text-[11px] text-ink-2 sm:inline-flex">
+          <span className="text-[15px] font-semibold tracking-[-0.025em]">Breakpoint</span>
+          <span className="hidden h-5 items-center gap-1.5 rounded-full border border-line bg-surface px-2 font-mono text-[10px] text-ink-2 sm:inline-flex">
+            <span className="size-[5px] rounded-full bg-verified" aria-hidden="true" />
             Hedera testnet
           </span>
         </a>
-        <nav className="flex items-center gap-1 text-[13px] text-ink-2">
-          <a href="#ladder" className="hidden rounded-lg px-2.5 py-1.5 hover:text-ink md:inline">Ladder</a>
-          <a href="#underwriter" className="hidden rounded-lg px-2.5 py-1.5 hover:text-ink md:inline">Underwriter</a>
-          <a href="#feed" className="hidden rounded-lg px-2.5 py-1.5 hover:text-ink md:inline">Feed</a>
-          <a href="#act" className="hidden rounded-lg px-2.5 py-1.5 hover:text-ink lg:inline">Custodian</a>
-          <a href="#bitcoin" className="hidden rounded-lg px-2.5 py-1.5 hover:text-ink lg:inline">Bitcoin</a>
-          <a href="#agents" className="hidden rounded-lg px-2.5 py-1.5 hover:text-ink md:inline">Agents</a>
+        <nav aria-label="Dashboard" className="flex items-center gap-0.5 text-[13px] text-ink-2 sm:gap-1">
+          <a href="#ladder" className="header-link">Ladder</a>
+          <a href="#underwriter" className="header-link hidden md:inline-flex">Underwriter</a>
+          <a href="#feed" className="header-link hidden md:inline-flex">Feed</a>
+          <a href="#act" className="header-link hidden lg:inline-flex">Custodian</a>
+          <a href="#bitcoin" className="header-link hidden lg:inline-flex">Bitcoin</a>
+          <a href="#agents" className="header-link hidden md:inline-flex">Agents</a>
           <span className="mx-1 hidden h-4 w-px bg-line md:inline-block" />
           {deployment ? (
-            <a href={hashscan.contract(deployment.address)} target="_blank" rel="noreferrer" className="hidden rounded-lg px-2.5 py-1.5 hover:text-ink sm:inline">
+            <a href={hashscan.contract(deployment.address)} target="_blank" rel="noreferrer" className="header-link hidden sm:inline-flex">
               Contract
             </a>
           ) : null}
           <EnsHeaderLink />
-          <a href={GITHUB_URL} target="_blank" rel="noreferrer" aria-label="GitHub" className="rounded-lg p-1.5 hover:text-ink">
+          <a href={GITHUB_URL} target="_blank" rel="noreferrer" aria-label="GitHub" className="header-link">
             <GithubIcon />
           </a>
         </nav>
@@ -38,11 +39,11 @@ export function Header() {
 /** A rung with a break in it. */
 function Mark() {
   return (
-    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden>
-      <rect x="0.5" y="0.5" width="21" height="21" rx="6" fill="#0B0B0C" />
+    <svg width="25" height="25" viewBox="0 0 22 22" aria-hidden className="shrink-0">
+      <rect x="0.5" y="0.5" width="21" height="21" rx="6" fill="var(--ink)" />
       <path d="M6 5v12M16 5v12" stroke="#FAFAF9" strokeWidth="1.6" strokeLinecap="round" />
       <path d="M6 8h10M6 14h10" stroke="#FAFAF9" strokeOpacity="0.45" strokeWidth="1.6" strokeLinecap="round" />
-      <path d="M6 11h3.5l1.2-1.4 1.2 2.8 1.2-1.4H16" stroke="#F04A23" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <path d="M6 11h3.5l1.2-1.4 1.2 2.8 1.2-1.4H16" stroke="var(--signal)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
     </svg>
   );
 }
