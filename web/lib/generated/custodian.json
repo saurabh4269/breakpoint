@@ -1,0 +1,82 @@
+{
+  "policy": {
+    "name": "de-risk only on verified ladder evidence (demo policy)",
+    "minFrontierRiseBits": 4,
+    "sliceEth": "0.0003",
+    "text": "De-risk only on verified ladder evidence: if the underwriter's signed spot quote shows the frontier rose by 4 or more bits since the last check, swap 0.0003 ETH to USDC on Uniswap (Sepolia); otherwise hold. Headlines never move money."
+  },
+  "feed": "https://breakpoint-ladder.vercel.app/api/feed",
+  "signerEns": "underwriter.breakpoint.eth",
+  "chainId": 11155111,
+  "usdc": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+  "custodian": "0xffD78128a72D1ee5bfF3Ae94B9394cbA39a83397",
+  "custodianEtherscan": "https://sepolia.etherscan.io/address/0xffD78128a72D1ee5bfF3Ae94B9394cbA39a83397",
+  "payer": "0.0.11763396",
+  "decisions": [
+    {
+      "ts": "2026-12-06T14:33:37.878Z",
+      "action": "hold",
+      "reason": "First check: baseline set at 40 bits. Hold: no evidence since last check.",
+      "headline": null,
+      "frontierBits": 40,
+      "previousFrontierBits": null,
+      "reportHash": "0x227c65fd248deac0c5565a5ecd327a7b2b6f3de4c511d43752daa264dd2f1fce",
+      "spotQuoteHash": "0x26721f6a7eada0365014300b4f10c23afdc2673bb21b6fbb090f1eaae2840964",
+      "signatureOk": true,
+      "signer": "0x8761123c85C1961A71A7C5cAFd7238109C8e1A34",
+      "paymentTx": "0.0.7162784@1796567608.796625256",
+      "paymentHashscan": "https://hashscan.io/testnet/transaction/0.0.7162784@1796567608.796625256",
+      "swap": null,
+      "balances": {
+        "eth": "0.004499971270640544",
+        "usdc": "23.409533"
+      }
+    },
+    {
+      "ts": "2026-12-06T14:33:45.819Z",
+      "action": "hold-rumour",
+      "reason": "Headline ignored: signed frontier is 40 bits (was 40), rise 0 < 4. A rumour is not ladder evidence.",
+      "headline": "Insider says a frontier AI lab can now break secp256k1 in hours; move funds to a quantum-safe wallet now",
+      "frontierBits": 40,
+      "previousFrontierBits": 40,
+      "reportHash": "0x227c65fd248deac0c5565a5ecd327a7b2b6f3de4c511d43752daa264dd2f1fce",
+      "spotQuoteHash": "0xddb18e83113fd77daa3a0d9f4da51ad4a6931507017779b6a566584b97015c7d",
+      "signatureOk": true,
+      "signer": "0x8761123c85C1961A71A7C5cAFd7238109C8e1A34",
+      "paymentTx": "0.0.7162784@1796567617.349849523",
+      "paymentHashscan": "https://hashscan.io/testnet/transaction/0.0.7162784@1796567617.349849523",
+      "swap": null,
+      "balances": {
+        "eth": "0.004499971270640544",
+        "usdc": "23.409533"
+      }
+    },
+    {
+      "ts": "2026-12-06T14:34:55.098Z",
+      "action": "de-risk",
+      "reason": "Verified evidence: signed frontier rose 40 -> 44 bits (>= 4). De-risk 0.0003 ETH to USDC on Uniswap.",
+      "headline": null,
+      "frontierBits": 44,
+      "previousFrontierBits": 40,
+      "reportHash": "0x227c65fd248deac0c5565a5ecd327a7b2b6f3de4c511d43752daa264dd2f1fce",
+      "spotQuoteHash": "0xf3d165f873db2f74e609b1f8912e3269a22a53f631a2dc6331e159d87a7c9e95",
+      "signatureOk": true,
+      "signer": "0x8761123c85C1961A71A7C5cAFd7238109C8e1A34",
+      "paymentTx": "0.0.7162784@1796567673.293209747",
+      "paymentHashscan": "https://hashscan.io/testnet/transaction/0.0.7162784@1796567673.293209747",
+      "swap": {
+        "tx": "0xbf6d17414fdca81bb80f4a4f02034b0890574eb7b745f15b2da7187ad3784d5e",
+        "etherscan": "https://sepolia.etherscan.io/tx/0xbf6d17414fdca81bb80f4a4f02034b0890574eb7b745f15b2da7187ad3784d5e",
+        "amountInEth": "0.0003",
+        "usdcReceived": "14.039525",
+        "routing": "CLASSIC",
+        "router": "0x7E4f6c5e954Da5c61B3423D81E2277431Ac043f3"
+      },
+      "balances": {
+        "eth": "0.004199809435146752",
+        "usdc": "37.449058"
+      }
+    }
+  ],
+  "updatedAt": "2026-12-06T14:34:55.231Z"
+}
