@@ -22,7 +22,7 @@ export function Hero() {
         Price the risk of broken crypto on evidence, not rumours.
       </h1>
       <p className="mt-6 max-w-[680px] text-[17px] leading-relaxed text-ink-2 sm:text-[19px]">
-        This week a briefing nobody can see moved BTC 14%. Breakpoint puts real HBAR on keys nobody owns, on a ladder of
+        This week BTC fell about 14% after warnings nobody outside could check. Breakpoint puts real HBAR on keys nobody was given, on a ladder of
         difficulty. When a rung breaks, everyone sees it. Agents price on that.
       </p>
 

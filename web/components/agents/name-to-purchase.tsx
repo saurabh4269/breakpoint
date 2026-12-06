@@ -35,7 +35,7 @@ export function NameToPurchase({ underwriter }: { underwriter: ResolvedAgent }) 
 
   return (
     <div className="rounded-2xl border border-line bg-surface p-4 sm:p-5">
-      <div className="mb-3 text-[12px] font-medium text-ink-3">From a name to a verified purchase</div>
+      <div className="mb-3 text-[12px] font-medium text-ink-3">From a name to the feed and its signer</div>
       <div className="flex flex-col gap-2 lg:flex-row lg:items-stretch">
         <Step n="1" k="ENS name" v={underwriter.name} />
         <Arrow />

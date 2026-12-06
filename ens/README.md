@@ -38,7 +38,7 @@ Full values, addresses and every tx hash: [`names.json`](./names.json).
 | `addr` coin `2147483944` | ENSIP-11 (EVM chain 296 = Hedera testnet) | agents, ladder | same address: where the agent actually transacts |
 | `agent-context` | ENSIP-26 | all | who the agent is and how to use it (Markdown) |
 | `agent-endpoint[x402]` | ENSIP-26 (protocol `x402`) | parent, underwriter | `${BREAKPOINT_URL}/api/feed` (paid feed) |
-| `agent-endpoint[a2a]` | ENSIP-26 | parent, underwriter | `${BREAKPOINT_URL}/.well-known/agent.json` (agent card) |
+| `agent-endpoint[a2a]` | ENSIP-26 key | parent, underwriter | `${BREAKPOINT_URL}/.well-known/agent.json` (our own agent card JSON; not a full A2A agent card yet) |
 | `agent-endpoint[web]` | ENSIP-26 | parent, agents | `${BREAKPOINT_URL}` |
 | `description`, `url` | ENSIP-5 | all | text; `url` of solvers/ladder points at HashScan |
 | `agent-fleet` | Breakpoint (custom) | parent | comma-separated member names: how clients discover the fleet |

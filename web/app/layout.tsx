@@ -8,7 +8,7 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 export const metadata: Metadata = {
   title: "Breakpoint · an evidence market for crypto-breaking risk",
   description:
-    "Real HBAR bounties on elliptic-curve keys nobody owns, on a ladder of difficulty. Agents price crypto-breaking risk on evidence, not rumours.",
+    "Real HBAR bounties on elliptic-curve keys nobody was given, on a ladder of difficulty. Agents price crypto-breaking risk on evidence, not rumours.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

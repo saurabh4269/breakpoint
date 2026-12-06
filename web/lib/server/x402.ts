@@ -36,7 +36,7 @@ export async function paymentRequired(resourceUrl: string, description: string, 
   const pr = { x402Version: 2, error, resource: { url: resourceUrl, description, mimeType: "application/json" }, accepts };
   return new Response(JSON.stringify({ ...pr, howToPay: "Sign a Hedera TransferTransaction of 0.1 HBAR (10000000 tinybars) to payTo with the facilitator as fee payer, base64 the x402 v2 PaymentPayload and retry with the PAYMENT-SIGNATURE header. Easiest: npx tsx agents/buyer/buy.ts <this url> (see agents/README.md)." }, null, 2), {
     status: 402,
-    headers: { "Content-Type": "application/json", "PAYMENT-REQUIRED": b64(pr), "Cache-Control": "no-store", "Access-Control-Expose-Headers": "PAYMENT-REQUIRED, PAYMENT-RESPONSE" },
+    headers: { "Content-Type": "application/json", "PAYMENT-REQUIRED": b64(pr), "Cache-Control": "no-store", "Access-Control-Allow-Origin": "*", "Access-Control-Expose-Headers": "PAYMENT-REQUIRED, PAYMENT-RESPONSE" },
   });
 }
 
@@ -59,5 +59,5 @@ export async function settleFromRequest(req: Request, resourceUrl: string, descr
   if (!v.json?.isValid) return { ok: false, response: await paymentRequired(resourceUrl, description, `Payment verification failed: ${v.json?.invalidMessage ?? v.json?.invalidReason ?? v.json?.message ?? v.status}`) };
   const s = await post("/settle");
   if (!s.json?.success) return { ok: false, response: await paymentRequired(resourceUrl, description, `Settlement failed: ${s.json?.errorMessage ?? s.json?.errorReason ?? s.json?.message ?? s.status}`) };
-  return { ok: true, settlement: s.json, payer: s.json.payer ?? v.json.payer ?? null, headers: { "PAYMENT-RESPONSE": b64(s.json), "Access-Control-Expose-Headers": "PAYMENT-RESPONSE" } };
+  return { ok: true, settlement: s.json, payer: s.json.payer ?? v.json.payer ?? null, headers: { "PAYMENT-RESPONSE": b64(s.json), "Access-Control-Allow-Origin": "*", "Access-Control-Expose-Headers": "PAYMENT-RESPONSE" } };
 }

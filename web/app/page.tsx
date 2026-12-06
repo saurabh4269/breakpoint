@@ -23,7 +23,7 @@ export default function Home() {
         <Section
           id="ladder"
           index="01 · The ladder"
-          title="Real bounties on keys nobody owns"
+          title="Real bounties on keys nobody was given"
           lede="Each rung is a small elliptic curve with a public target point. Break it, reveal the key, and the contract pays you. The higher the rung, the more work it takes."
         >
           <Ladder />
@@ -54,7 +54,7 @@ export default function Home() {
           id="feed"
           index="04 · Buy the feed"
           title="Agents pay per call, over x402"
-          lede="The signed feed costs 0.1 HBAR a call on Hedera testnet. Revenue tops up the bounties, so every sale buys more evidence."
+          lede="The signed feed costs 0.1 HBAR a call on Hedera testnet. Half of each sale tops up the next open bounty, so revenue pays for new evidence."
         >
           <div className="mb-5 rounded-2xl border border-line bg-surface px-4 py-6 sm:px-8">
             <div className="mx-auto max-w-[860px]">

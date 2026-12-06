@@ -29,5 +29,5 @@ Method:
 6. Checks: `n` prime, `n·G = n·Q = O`, and `n > 4√p` so `n` is the only multiple of itself in the Hasse interval.
 5. `G` and `Q` are derived on-chain by `Ladder.sol` (try-and-increment on
    `keccak256(abi.encodePacked(SEED, rungId, tag, ctr))`, `tag` = `"G"`/`"Q"`, even `y`), so nobody was
-   given `k` with `k·G = Q` and the deployer could not choose `Q`. `params.json` repeats them for cross-checking;
+   given `k` with `k·G = Q` and the deployer could not choose `Q` (it chose only the curve, from this reproducible list). `params.json` repeats them for cross-checking;
    `keccak.py` is a pure-Python Keccak-256.

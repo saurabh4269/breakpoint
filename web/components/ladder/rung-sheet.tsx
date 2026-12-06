@@ -87,7 +87,7 @@ export function RungSheet({ rung, events, onClose }: { rung: LadderRung; events:
 
           <Block title="Where G and Q come from">
             <p className="text-[13px] leading-relaxed text-ink-2">
-              Both points are derived on-chain from a public seed, so the deployer could not choose the target. For tag G or Q and
+              Both points are derived on-chain from a public seed, so the deployer could not choose the target point. The curve itself comes from a public, reproducible parameter list. For tag G or Q and
               ctr = 0, 1, 2, …, the contract takes x = keccak256(SEED, rungId, tag, ctr) mod p until x³ + b is a square, then the even y.
             </p>
             <pre className="mt-3 whitespace-pre-wrap break-all rounded-xl bg-sunken p-3 font-mono text-[11.5px] leading-relaxed text-ink-2">

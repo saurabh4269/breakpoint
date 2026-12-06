@@ -44,7 +44,7 @@ Other clients: any x402 v2 client that supports `hedera:testnet` works. Retry th
 
 ## What the feed contains
 
-- The latest **full signed pricing report**: ladder state, decision, reason, model parameters, the prompt hash, and the Break Cover quotes table `[rungId, fallProb30d, premiumPerHbar]`. HCS carries only the public audit fields (decision, reason, stateHash, reportHash, signer, signature, prevReportHash). The quotes are the paid part.
+- The latest **full signed pricing report**: ladder state, decision, reason, model parameters, the prompt hash, and the Break Cover quotes table `[rungId, fallProb30d, premiumPerHbar]`. HCS carries only the public audit fields (decision, reason, stateHash, reportHash, signer, signature, prevReportHash). Each paid call also returns a fresh `spot` quote signed for that buyer from the live ladder, so the answer is never older than the call. Past anchored reports are public in this repo for audit.
 - The **live ladder state** read from the Ladder contract at request time.
 
 Notes on the numbers:
