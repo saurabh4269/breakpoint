@@ -145,6 +145,7 @@ cd web && npm install && npm run dev
 
 - **Keys:** throwaway testnet keys in a local `.env` (never committed). The Vercel deployment holds only the underwriter key (to sign `/api/assess` previews) and the Foundry key.
 - **Contract:** reviewed for commit-reveal theft, double payout, reentrancy and accounting. State is marked solved before payment, funding a solved rung reverts, and the owner has no withdrawal path. Known limits: the owner chooses `p, n, b` for new rungs (existing rungs are fixed, and their parameters are reproducible from the seed); a solver whose wallet rejects HBAR would reveal without being paid; HBAR sent outside `fund()` is not credited to a rung.
+- **Break Cover limits (from our review):** a buyer who already knew a rung's key could buy cover and then trigger it, which is why cover is capped per policy and in total and sold only on upper rungs; a holder whose wallet rejects HBAR cannot be paid. Fix planned: close sales on rungs older than a set age and let holders name a payout address.
 - **Solver hygiene:** `k` is not printed until the reveal is confirmed.
 - **Trusted services:** Hashio JSON-RPC, the Hedera mirror node, the Blocky402 facilitator, a public Sepolia RPC, Azure AI Foundry.
 
