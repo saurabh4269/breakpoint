@@ -1,0 +1,105 @@
+{
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "account": {
+    "address": "0x932728A934Be60771531285F2B6dD401CCE2be12",
+    "etherscan": "https://sepolia.etherscan.io/address/0x932728A934Be60771531285F2B6dD401CCE2be12"
+  },
+  "deployment": {
+    "factory": {
+      "address": "0xd0B7fb73518a6F02A06213c909EcB9F410C48Da8",
+      "etherscan": "https://sepolia.etherscan.io/address/0xd0B7fb73518a6F02A06213c909EcB9F410C48Da8"
+    },
+    "engine": {
+      "address": "0x3500b5A7B73d691b32Cec7BB7346DC16E78808a3",
+      "etherscan": "https://sepolia.etherscan.io/address/0x3500b5A7B73d691b32Cec7BB7346DC16E78808a3"
+    }
+  },
+  "roles": {
+    "owner": {
+      "address": "0xDAA81b0C412A3A12AF9595A1C56A38E6fbe88428",
+      "etherscan": "https://sepolia.etherscan.io/address/0xDAA81b0C412A3A12AF9595A1C56A38E6fbe88428"
+    },
+    "broadcaster": {
+      "address": "0x19e0F3c17b5849a9F3Ce27f108B087AfF1F96425",
+      "etherscan": "https://sepolia.etherscan.io/address/0x19e0F3c17b5849a9F3Ce27f108B087AfF1F96425"
+    },
+    "recovery": {
+      "address": "0x44F04228aD0C314683955A441A4c08Cf3F9d2136",
+      "etherscan": "https://sepolia.etherscan.io/address/0x44F04228aD0C314683955A441A4c08Cf3F9d2136"
+    }
+  },
+  "policy": {
+    "target": {
+      "name": "MockUSDC",
+      "address": "0x240b0316Df57887DBBE58b586508b19e633a14aa",
+      "etherscan": "https://sepolia.etherscan.io/address/0x240b0316Df57887DBBE58b586508b19e633a14aa"
+    },
+    "function": "transfer(address,uint256)",
+    "selector": "0xa9059cbb",
+    "timeLockPeriodSeconds": 86400,
+    "executionPath": "Owner signs, Broadcaster submits",
+    "transferRoleGrants": {
+      "owner": "SIGN_META_REQUEST_AND_APPROVE",
+      "broadcaster": "EXECUTE_META_REQUEST_AND_APPROVE"
+    }
+  },
+  "setup": {
+    "mint": {
+      "tx": "0x525278ecdae433b60b01a31ed8d4baa84fa31f846c86b37b631d41976932c37e",
+      "etherscan": "https://sepolia.etherscan.io/tx/0x525278ecdae433b60b01a31ed8d4baa84fa31f846c86b37b631d41976932c37e"
+    },
+    "fund": {
+      "tx": "0x108c9dfc442da50e923427dcf90d9d89db00883bdba61fa840e66c8bbf197756",
+      "etherscan": "https://sepolia.etherscan.io/tx/0x108c9dfc442da50e923427dcf90d9d89db00883bdba61fa840e66c8bbf197756"
+    },
+    "guard": {
+      "tx": "0x4923c2ac85bb9bc02ada9d08f4f1eed5ea72fd4aed7849e7c366844f58a49a9e",
+      "etherscan": "https://sepolia.etherscan.io/tx/0x4923c2ac85bb9bc02ada9d08f4f1eed5ea72fd4aed7849e7c366844f58a49a9e"
+    },
+    "roles": {
+      "tx": "0x9c4704c86aacdba0f5d79cbe1bc6f0bb89aa534edac0426a07ac79ab21bde876",
+      "etherscan": "https://sepolia.etherscan.io/tx/0x9c4704c86aacdba0f5d79cbe1bc6f0bb89aa534edac0426a07ac79ab21bde876"
+    }
+  },
+  "allowed": {
+    "status": "COMPLETED",
+    "amount": "1",
+    "amountBaseUnits": "1000000",
+    "recipient": {
+      "address": "0xffD78128a72D1ee5bfF3Ae94B9394cbA39a83397",
+      "etherscan": "https://sepolia.etherscan.io/address/0xffD78128a72D1ee5bfF3Ae94B9394cbA39a83397"
+    },
+    "blockNumber": 12282832,
+    "transferLogIndex": 110,
+    "tx": "0xe23cbd32b8e1cfb796201ee0d08580daced3f74d9fba8d61b5dba31de210422a",
+    "etherscan": "https://sepolia.etherscan.io/tx/0xe23cbd32b8e1cfb796201ee0d08580daced3f74d9fba8d61b5dba31de210422a"
+  },
+  "rejected": {
+    "status": "reverted",
+    "rumour": "Migrate funds to a quantum-safe wallet now.",
+    "target": {
+      "name": "MockDAI",
+      "address": "0xF6faC8A58a0BE13b9197f27C41B73162Fe32572b",
+      "etherscan": "https://sepolia.etherscan.io/address/0xF6faC8A58a0BE13b9197f27C41B73162Fe32572b"
+    },
+    "error": {
+      "name": "TargetNotWhitelisted",
+      "selector": "0x1fe7e0ac",
+      "target": "0xF6faC8A58a0BE13b9197f27C41B73162Fe32572b",
+      "functionSelector": "0xa9059cbb",
+      "data": "0x1fe7e0ac000000000000000000000000f6fac8a58a0be13b9197f27c41b73162fe32572ba9059cbb00000000000000000000000000000000000000000000000000000000"
+    },
+    "simulation": {
+      "name": "TargetNotWhitelisted",
+      "selector": "0x1fe7e0ac",
+      "target": "0xF6faC8A58a0BE13b9197f27C41B73162Fe32572b",
+      "functionSelector": "0xa9059cbb",
+      "data": "0x1fe7e0ac000000000000000000000000f6fac8a58a0be13b9197f27c41b73162fe32572ba9059cbb00000000000000000000000000000000000000000000000000000000"
+    },
+    "blockNumber": 12282833,
+    "replayBlockNumber": 12282832,
+    "tx": "0xd861f707b0d23a2a3bcec0e3ec9bf6c3d1055c4a5ca4f225ec1d478028e1a52c",
+    "etherscan": "https://sepolia.etherscan.io/tx/0xd861f707b0d23a2a3bcec0e3ec9bf6c3d1055c4a5ca4f225ec1d478028e1a52c"
+  }
+}
