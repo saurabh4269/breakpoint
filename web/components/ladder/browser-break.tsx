@@ -95,7 +95,7 @@ const SECP256K1_N = "11579208923731619542357098500868790785283756427907490438260
 const AGE_OF_UNIVERSE_YEARS = 1.38e10;
 const YEAR = 365.25 * 24 * 3600;
 
-function humanSeconds(log2s: number): string {
+export function humanSeconds(log2s: number): string {
   if (log2s < Math.log2(1)) return "under a second";
   const s = 2 ** log2s;
   if (log2s < Math.log2(120)) return `${s.toFixed(0)} seconds`;

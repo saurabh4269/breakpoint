@@ -12,6 +12,7 @@ import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { Hero } from "@/components/hero";
 import { Ladder } from "@/components/ladder/ladder";
+import { MarketsBoard } from "@/components/markets/markets-board";
 import { LadderProvider } from "@/components/ladder-provider";
 import { Section } from "@/components/ui/section";
 import { QuotesCard } from "@/components/underwriter/quotes-card";
@@ -26,8 +27,16 @@ export default function Home() {
       <main className="mx-auto max-w-[1200px] px-4 sm:px-6">
         <Hero />
         <Section
+          id="markets"
+          index="01 · Markets"
+          title="Will this key fall?"
+          lede="Every open rung is a market. A bounty pays whoever proves the answer, the underwriter sells cover only where a fall would be a surprise, and the contract resolves each market by checking the math."
+        >
+          <MarketsBoard />
+        </Section>
+        <Section
           id="ladder"
-          index="01 · The ladder"
+          index="02 · Proof"
           title="The bounty ladder"
           lede="Each toy curve has a public target. Reveal its key to claim the bounty."
           compact
@@ -36,7 +45,7 @@ export default function Home() {
         </Section>
         <Section
           id="underwriter"
-          index="02 · The underwriter"
+          index="03 · Pricing"
           title="The underwriter"
           lede="The agent reads the ladder and publishes signed quotes to a public Hedera topic."
         >
@@ -50,7 +59,7 @@ export default function Home() {
         </Section>
         <Section
           id="rumour"
-          index="03 · The rumour test"
+          index="04 · Claims"
           title="Test a claim"
           lede="Paste a headline. The underwriter checks it against the ladder and signs its decision."
         >
@@ -58,7 +67,7 @@ export default function Home() {
         </Section>
         <Section
           id="feed"
-          index="04 · Buy the feed"
+          index="05 · API"
           title="The x402 feed"
           lede="Agents pay in testnet HBAR for signed reports. Half of each sale funds the next open bounty."
         >
@@ -70,7 +79,7 @@ export default function Home() {
         </Section>
         <Section
           id="cover"
-          index="05 · Break Cover"
+          index="06 · Cover"
           title="Break Cover"
           lede="A Hedera testnet contract pays if the ladder records a solve for the covered rung by expiry. The underwriter refuses rungs that plain compute will break."
         >
@@ -78,7 +87,7 @@ export default function Home() {
         </Section>
         <Section
           id="act"
-          index="06 · Evidence in, action out"
+          index="07 · Use cases"
           title="The custodian"
           lede="The custodian buys the feed and trades on verified solves. Bloxchain enforces the treasury’s transfer policy on-chain."
         >
@@ -89,7 +98,7 @@ export default function Home() {
         </Section>
         <Section
           id="bitcoin"
-          index="07 · On Bitcoin"
+          index="08 · Bitcoin"
           title="Breakpoint on Bitcoin"
           lede="An agent solved a toy rung and claimed its bounty on Tachi’s Bitcoin signet EVM."
         >
@@ -97,7 +106,7 @@ export default function Home() {
         </Section>
         <Section
           id="agents"
-          index="08 · The agents"
+          index="09 · Identity"
           title="Agent identities"
           lede="ENS records resolve agent addresses, service endpoints, and Hedera accounts."
         >
@@ -108,7 +117,7 @@ export default function Home() {
         </Section>
         <Section
           id="under-the-hood"
-          index="09 · Under the hood"
+          index="10 · Under the hood"
           title="On-chain activity"
           lede="Commits, solves, bounty top-ups, and pricing reports from Hedera."
         >

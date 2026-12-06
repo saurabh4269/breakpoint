@@ -23,20 +23,20 @@ export function Hero() {
         <div>
           <p className="eyebrow flex items-center gap-2.5">
             <span className="size-2 rounded-full bg-broken" aria-hidden="true" />
-            An evidence market for cryptography
+            Evidence markets for cryptography
           </p>
           <h1 id="market-title" className="mt-4 text-[clamp(2.65rem,6vw,4.5rem)] leading-[0.98] font-semibold tracking-[-0.068em]">
-            What does it take<br className="hidden lg:block" /> to break a key?
+            Is crypto breaking?<br className="hidden lg:block" /> Check the evidence.
           </h1>
           <p className="mt-5 max-w-[33rem] text-[16px] leading-[1.55] text-ink-2 sm:text-[17px]">
-            Solve a toy curve, earn a testnet bounty, and leave proof on-chain. An underwriter turns those solves into signed risk prices.
+            Breakpoint runs markets on whether elliptic-curve keys hold. Real bounties back every market, a contract resolves each one by checking the math, and agents buy the signed prices to protect the funds they hold.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
-            <a href="#ladder" className="action-primary">
-              Explore the ladder <ArrowDown className="size-4" aria-hidden="true" />
+            <a href="#markets" className="action-primary">
+              Browse markets <ArrowDown className="size-4" aria-hidden="true" />
             </a>
-            <a href="#rumour" className="group inline-flex min-h-11 items-center gap-1.5 text-[14px] font-semibold text-ink-2 transition-colors hover:text-ink">
-              Test a claim <ArrowDownRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" aria-hidden="true" />
+            <a href="#feed" className="group inline-flex min-h-11 items-center gap-1.5 text-[14px] font-semibold text-ink-2 transition-colors hover:text-ink">
+              Use the API <ArrowDownRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" aria-hidden="true" />
             </a>
           </div>
           <p className="mt-4 max-w-[33rem] text-[13px] leading-relaxed text-ink-3">

@@ -14,11 +14,12 @@ export function Header() {
           </span>
         </a>
         <nav aria-label="Dashboard" className="flex items-center gap-0.5 text-[13px] text-ink-2 sm:gap-1">
-          <a href="#ladder" className="header-link">Ladder</a>
-          <a href="#underwriter" className="header-link hidden md:inline-flex">Underwriter</a>
-          <a href="#feed" className="header-link hidden md:inline-flex">Feed</a>
+          <a href="#markets" className="header-link">Markets</a>
+          <a href="#ladder" className="header-link hidden sm:inline-flex">Ladder</a>
+          <a href="#underwriter" className="header-link hidden md:inline-flex">Pricing</a>
+          <a href="#feed" className="header-link hidden md:inline-flex">API</a>
           <a href="#cover" className="hidden rounded-lg px-2.5 py-1.5 hover:text-ink lg:inline">Cover</a>
-          <a href="#act" className="header-link hidden lg:inline-flex">Custodian</a>
+          <a href="#act" className="header-link hidden lg:inline-flex">Use cases</a>
           <a href="#bitcoin" className="header-link hidden lg:inline-flex">Bitcoin</a>
           <a href="#agents" className="header-link hidden md:inline-flex">Agents</a>
           <span className="mx-1 hidden h-4 w-px bg-line md:inline-block" />
