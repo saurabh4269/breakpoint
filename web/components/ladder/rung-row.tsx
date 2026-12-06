@@ -49,7 +49,7 @@ export function RungRow({ rung, solved, now, onOpen }: { rung: LadderRung; solve
               <span className="font-mono">{duration(secondsToBreak)}</span>
             </span>
           ) : rung.openedAt ? (
-            <span className="font-mono text-[11px] leading-snug text-ink-3">{duration(now - rung.openedAt)}</span>
+            <span className="font-mono text-[11px] leading-snug text-ink-3" title="Time since this bounty opened">for {duration(now - rung.openedAt)}</span>
           ) : null}
         </span>
         <ChevronRight className="size-4 shrink-0 text-ink-3 transition-transform group-hover:translate-x-0.5 group-hover:text-ink" aria-hidden="true" />
