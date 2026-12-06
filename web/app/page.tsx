@@ -29,8 +29,9 @@ export default function Home() {
         <Section
           id="markets"
           index="01 · Markets"
-          title="Will this key fall?"
-          lede="Every open rung is a market. A bounty pays whoever proves the answer, the underwriter sells cover only where a fall would be a surprise, and the contract resolves each market by checking the math."
+          title="Toy curve markets"
+          lede="The underwriter models Break Cover prices and 30-day chances."
+          compact
         >
           <MarketsBoard />
         </Section>

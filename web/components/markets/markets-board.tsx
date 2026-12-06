@@ -1,20 +1,26 @@
 "use client";
 
-import { ArrowUpRight, CircleCheck, Lock, ShieldCheck } from "lucide-react";
-import cover from "@/lib/generated/cover.json";
+import { ArrowUpRight, CircleCheck, Lock } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
 import { deployment, hashscan, walletName } from "@/lib/config";
 import { duration, hbar } from "@/lib/format";
-import { useEffect, useState } from "react";
+import cover from "@/lib/generated/cover.json";
+import { ATTACKER_OPS_PER_SEC_LOG2 } from "@/lib/model";
 import { useLadder } from "../ladder-provider";
 import { humanSeconds } from "../ladder/browser-break";
-import { ATTACKER_OPS_PER_SEC_LOG2 } from "@/lib/model";
+import { Card, CardHeader, Empty } from "../ui/card";
+import { ExtLink } from "../ui/ext-link";
+import { Pow } from "../ui/pow";
 import { Skeleton } from "../ui/skeleton";
 
-// Each open rung is a market with one question: will this key be broken? The headline number is the expected
-// generic-rho attack time for the underwriter's stated attacker. The 30-day chance and the cover price are the
-// underwriter's model price (not a crowd price), shown only where it sells cover. Resolution is on-chain: the Ladder contract records a solve only after it checks k·G = Q.
-
 const MAX_FALL_PROB = (cover as { caps: { maxFallProb: number } }).caps.maxFallProb;
+const FILTERS = [
+  { value: "all", label: "All" },
+  { value: "cover", label: "Cover available" },
+  { value: "expected", label: "Expected to fall" },
+] as const;
+
+type Filter = (typeof FILTERS)[number]["value"];
 
 function chance(p: number): string {
   if (p >= 0.995) return ">99%";
@@ -24,12 +30,9 @@ function chance(p: number): string {
   return `<0.01%`;
 }
 
-function shapeLabel(shape: string): string {
-  return shape.replace("-shaped", "");
-}
-
 export function MarketsBoard() {
   const { rungs, assessment, deployed, error } = useLadder();
+  const [filter, setFilter] = useState<Filter>("all");
   const [now, setNow] = useState(0);
   useEffect(() => {
     const tick = () => setNow(Math.floor(Date.now() / 1000));
@@ -42,12 +45,19 @@ export function MarketsBoard() {
   }, []);
 
   if (!assessment || !rungs) {
+    if (!deployed || error) {
+      return <Card><Empty>Markets are unavailable right now.</Empty></Card>;
+    }
+
     return (
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {Array.from({ length: 6 }).map((_, i) => (
-          <div key={i} className="rounded-2xl border border-line bg-surface p-5">
-            {deployed && !error ? <Skeleton className="h-28 w-full" /> : <p className="text-[13px] text-ink-3">Markets are unavailable right now.</p>}
-          </div>
+      <div aria-busy="true" aria-label="Loading markets" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {Array.from({ length: 6 }, (_, i) => (
+          <Card key={i} className="space-y-4 p-5">
+            <Skeleton className="h-4 w-28" />
+            <Skeleton className="h-5 w-4/5" />
+            <Skeleton className="h-8 w-2/5" />
+            <Skeleton className="h-20 w-full" />
+          </Card>
         ))}
       </div>
     );
@@ -59,139 +69,144 @@ export function MarketsBoard() {
     .sort((a, b) => Number(b.fallProb30d <= MAX_FALL_PROB) - Number(a.fallProb30d <= MAX_FALL_PROB) || b.bits - a.bits || a.b - b.b);
   const resolved = assessment.rungs.filter((r) => r.status === "solved").sort((a, b) => (b.solvedAt ?? 0) - (a.solvedAt ?? 0));
   const quote = new Map(assessment.quotes.map((q) => [q.rungId, q]));
-  const atStake = open.reduce((s, r) => s + BigInt(r.bountyTinybar), BigInt(0));
   const policies = (cover as { policies: { rungId: number; payoutHbar: number; status: string }[] }).policies.filter((p) => p.status === "open");
+  const visibleMarkets = open.filter((r) => filter === "all" || (r.fallProb30d <= MAX_FALL_PROB) === (filter === "cover"));
 
   return (
     <div>
-      <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Kpi label="Open markets" value={String(open.length)} />
-        <Kpi label="Bounties behind them" value={`${hbar(atStake)} HBAR`} />
-        <Kpi label="Resolved by proof" value={String(resolved.length)} />
-        <Kpi label="Live cover policies" value={String(policies.length)} />
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {open.map((r) => {
-          const rung = byId.get(r.rungId);
-          const q = quote.get(r.rungId);
-          const sellsCover = r.fallProb30d <= MAX_FALL_PROB;
-          const covered = policies.filter((p) => p.rungId === r.rungId).reduce((s, p) => s + p.payoutHbar, 0);
-          const attackLog2s = r.expectedWorkBits - ATTACKER_OPS_PER_SEC_LOG2;
-          const THOUSAND_YEARS_LOG2 = Math.log2(1000 * 365.25 * 86400);
-          const pctWidth = Math.max(2, Math.min(100, (100 * Math.max(0, attackLog2s)) / THOUSAND_YEARS_LOG2));
-          return (
-            <a
-              key={r.rungId}
-              href="#ladder"
-              className="group flex flex-col rounded-2xl border border-line bg-surface p-5 transition-shadow hover:shadow-[var(--shadow-raised)]"
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+        <div role="group" aria-label="Filter open markets" className="inline-flex max-w-full gap-0.5 rounded-lg border border-line bg-sunken/75 p-0.5">
+          {FILTERS.map(({ value, label }) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={filter === value}
+              onClick={() => setFilter(value)}
+              className="min-h-11 cursor-pointer rounded-md border border-transparent px-2.5 text-[12px] leading-tight font-medium text-ink-2 transition-colors hover:text-ink focus-visible:-outline-offset-2 aria-pressed:border-line aria-pressed:bg-surface aria-pressed:text-ink aria-pressed:shadow-xs sm:min-h-9 sm:px-3"
             >
-              <div className="flex items-center justify-between gap-3">
-                <span className="font-mono text-[11.5px] text-ink-3">
-                  {shapeLabel(r.shape)} · rung #{r.rungId}
-                </span>
-                <ArrowUpRight className="size-4 text-ink-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink" aria-hidden="true" />
-              </div>
-              <h3 className="mt-2 text-[16px] leading-snug font-semibold tracking-[-0.02em]">
-                Will the {r.bits}-bit key be broken?
-              </h3>
-
-              <div className="mt-4 flex items-end justify-between gap-3">
-                <div>
-                  <div className="tnum font-mono text-[26px] leading-none font-medium tracking-[-0.03em]">{humanSeconds(attackLog2s)}</div>
-                  <div className="mt-1 text-[11.5px] text-ink-3">expected attack at 2^{ATTACKER_OPS_PER_SEC_LOG2} ops/s</div>
-                </div>
-                <div className="text-right">
-                  <div className="tnum font-mono text-[14px] font-medium">{hbar(BigInt(r.bountyTinybar))} HBAR</div>
-                  <div className="text-[11.5px] text-ink-3">bounty for the proof</div>
-                </div>
-              </div>
-
-              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-sunken" aria-hidden="true">
-                <div className={`h-full rounded-full ${sellsCover ? "bg-ink" : "bg-broken"}`} style={{ width: `${pctWidth}%` }} />
-              </div>
-
-              <div className="mt-4 space-y-1.5 border-t border-line pt-3 text-[12px]">
-                <div className="flex items-center justify-between gap-3">
-                  <span className="text-ink-3">Break Cover</span>
-                  {sellsCover && q ? (
-                    <span className="tnum font-mono text-ink">{q.premiumPerHbar < 0.0001 ? "<0.0001" : q.premiumPerHbar.toFixed(4)} HBAR per 1 HBAR</span>
-                  ) : (
-                    <span className="text-ink-2">{covered > 0 ? "Short tenors only" : "Not sold: compute alone breaks it"}</span>
-                  )}
-                </div>
-                {sellsCover ? (
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="text-ink-3">30-day chance of a fall</span>
-                    <span className="tnum font-mono text-ink">{chance(r.fallProb30d)}</span>
-                  </div>
-                ) : null}
-                {covered > 0 ? (
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="text-ink-3">Cover written</span>
-                    <span className="tnum font-mono text-ink">{covered} HBAR payout</span>
-                  </div>
-                ) : null}
-                <div className="flex items-center justify-between gap-3">
-                  <span className="text-ink-3">Open for</span>
-                  <span className="font-mono text-ink-2">{rung?.openedAt && now ? duration(now - rung.openedAt) : "…"}</span>
-                </div>
-              </div>
-            </a>
-          );
-        })}
-
-        <div className="flex flex-col rounded-2xl border border-dashed border-line bg-bg p-5">
-          <div className="flex items-center gap-2 font-mono text-[11.5px] text-ink-3">
-            <Lock className="size-3.5" aria-hidden="true" /> secp256k1 · production
-          </div>
-          <h3 className="mt-2 text-[16px] leading-snug font-semibold tracking-[-0.02em]">Will real secp256k1 fall?</h3>
-          <p className="mt-3 text-[13px] leading-relaxed text-ink-2">
-            Not listed. No one can prove a negative, and no contract can verify a break of the real curve without the key. The ladder exists to watch the rungs below it.
-          </p>
+              {label}
+            </button>
+          ))}
+        </div>
+        <div className="tnum flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12px] text-ink-3">
+          <p role="status">{visibleMarkets.length === open.length ? open.length : `${visibleMarkets.length} of ${open.length}`} open</p>
+          <span aria-hidden="true">·</span>
+          <a href="#resolved-markets" className="underline decoration-line-strong underline-offset-4 hover:text-ink">{resolved.length} resolved</a>
+          <span aria-hidden="true">·</span>
+          <p>{policies.length} {policies.length === 1 ? "live cover policy" : "live cover policies"}</p>
         </div>
       </div>
 
-      <div className="mt-6 rounded-2xl border border-line bg-surface">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-5 py-3">
-          <h3 className="flex items-center gap-2 text-[13px] font-semibold">
-            <CircleCheck className="size-4 text-broken" aria-hidden="true" /> Resolved: fell, proven on-chain
-          </h3>
-          <span className="flex items-center gap-1.5 text-[12px] text-ink-3">
-            <ShieldCheck className="size-3.5" aria-hidden="true" /> Resolved by the contract checking k·G = Q. No oracle, no vote.
-          </span>
+      {visibleMarkets.length === 0 ? (
+        <Card><Empty>No open markets match this filter.</Empty></Card>
+      ) : (
+        <div className="grid gap-3 sm:auto-rows-fr sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+          {visibleMarkets.map((r) => {
+            const rung = byId.get(r.rungId);
+            const q = quote.get(r.rungId);
+            const sellsCover = r.fallProb30d <= MAX_FALL_PROB;
+            const covered = policies.filter((p) => p.rungId === r.rungId).reduce((s, p) => s + p.payoutHbar, 0);
+            const attackLog2s = r.expectedWorkBits - ATTACKER_OPS_PER_SEC_LOG2;
+            const questionId = `market-question-${r.rungId}`;
+            const metaId = `market-meta-${r.rungId}`;
+
+            return (
+              <a
+                key={r.rungId}
+                href="#ladder"
+                aria-labelledby={`${questionId} ${metaId}`}
+                className="group flex min-w-0 flex-col rounded-xl border border-line bg-surface p-4 transition-[border-color,box-shadow] hover:border-line-strong hover:shadow-raised focus-visible:rounded-xl sm:p-5"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p id={metaId} className="font-mono text-[11px] leading-5 text-ink-3">Rung #{r.rungId} · {r.shape}</p>
+                    <h3 id={questionId} className="mt-1 text-[17px] leading-snug font-semibold tracking-[-0.025em]">Will the {r.bits}-bit key be broken?</h3>
+                  </div>
+                  <ArrowUpRight className="mt-0.5 size-4 shrink-0 text-ink-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink group-focus-visible:text-ink" aria-hidden="true" />
+                </div>
+
+                <div className="mt-5">
+                  <p className="tnum font-mono text-[29px] leading-[1.1] font-medium tracking-[-0.055em]">{humanSeconds(attackLog2s)}</p>
+                  <p className="mt-1 text-[12px] text-ink-3">
+                    Expected attack time at <span className="sr-only">2 to the power of {ATTACKER_OPS_PER_SEC_LOG2}</span>
+                    <span aria-hidden="true"><Pow bits={ATTACKER_OPS_PER_SEC_LOG2} digits={0} /></span> ops/s
+                  </p>
+                </div>
+
+                <dl className="mt-4 space-y-1.5 border-t border-line pt-3 text-[12px]">
+                  <MarketDetail label="Bounty for proof"><span className="tnum font-mono">{hbar(BigInt(r.bountyTinybar))} HBAR</span></MarketDetail>
+                  <MarketDetail label="Break Cover">
+                    {sellsCover && q ? (
+                      <span className="tnum font-mono">{q.premiumPerHbar < 0.0001 ? "<0.0001" : q.premiumPerHbar.toFixed(4)} <span className="font-sans">HBAR per 1 HBAR</span></span>
+                    ) : (
+                      <span className="text-ink-2">{covered > 0 ? "Short tenors only" : "30-day cover unavailable"}</span>
+                    )}
+                  </MarketDetail>
+                  {sellsCover ? <MarketDetail label="30-day chance of a fall"><span className="tnum font-mono">{chance(r.fallProb30d)}</span></MarketDetail> : null}
+                  {covered > 0 ? <MarketDetail label="Cover written"><span className="tnum font-mono">{covered} HBAR payout</span></MarketDetail> : null}
+                  <MarketDetail label="Open for"><span className="tnum font-mono text-ink-2">{rung?.openedAt && now >= rung.openedAt ? duration(now - rung.openedAt) : "…"}</span></MarketDetail>
+                </dl>
+              </a>
+            );
+          })}
         </div>
-        <ul className="divide-y divide-line">
-          {resolved.map((r) => (
-            <li key={r.rungId} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-2.5 text-[13px]">
-              <span>
-                <span className="font-medium">{r.bits}-bit</span> <span className="text-ink-3">{shapeLabel(r.shape)}</span>
-              </span>
-              <span className="flex items-center gap-4 font-mono text-[12px] text-ink-2">
-                <span>{walletName(r.solver ?? "") ?? r.solver?.slice(0, 8)}</span>
-                <span>{r.secondsOpen ? `after ${duration(r.secondsOpen)}` : ""}</span>
-                <span className="text-ink">{hbar(BigInt(r.bountyTinybar))} HBAR paid</span>
-              </span>
-            </li>
-          ))}
-        </ul>
+      )}
+
+      <div className="mt-4 flex items-start gap-3 rounded-xl border border-dashed border-line-strong px-4 py-3.5 sm:items-center sm:px-5">
+        <div className="grid size-8 shrink-0 place-items-center rounded-md bg-sunken text-ink-2" aria-hidden="true"><Lock className="size-4" /></div>
+        <div className="min-w-0">
+          <h3 className="text-[13px] font-semibold">secp256k1 is unlisted</h3>
+          <p className="mt-0.5 text-[12px] text-ink-3">The ladder tracks toy curves. Verifying a break of production secp256k1 would require the actual key.</p>
+        </div>
+      </div>
+
+      <Card className="mt-6 overflow-hidden">
+        <CardHeader
+          title={<span id="resolved-markets" className="flex scroll-mt-20 items-center gap-2"><CircleCheck className="size-4 shrink-0 text-verified" aria-hidden="true" /> Resolved markets</span>}
+          right={<p className="text-[12px] text-ink-3">The contract verifies each solve by checking <span className="whitespace-nowrap font-mono">k·G = Q</span>.</p>}
+        />
+        {resolved.length > 0 ? (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-[11px] sm:text-[13px]">
+              <caption className="sr-only">Toy curves solved on-chain</caption>
+              <thead className="border-b border-line bg-sunken/55 text-[11px] text-ink-2 sm:text-[12px]">
+                <tr>
+                  <th scope="col" className="py-2 pr-1.5 pl-3 font-medium sm:pl-5">Market</th>
+                  <th scope="col" className="px-1.5 py-2 font-medium sm:px-2">Solver</th>
+                  <th scope="col" className="px-1.5 py-2 font-medium sm:px-2">Time open</th>
+                  <th scope="col" className="py-2 pr-3 pl-1.5 text-right font-medium sm:pr-5">Bounty paid</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {resolved.map((r) => (
+                  <tr key={r.rungId} className="hover:bg-bg">
+                    <th scope="row" className="py-2.5 pr-1.5 pl-3 text-left font-semibold sm:pl-5">
+                      <span className="whitespace-nowrap">{r.bits}-bit</span> <span className="block text-[11px] font-normal whitespace-nowrap text-ink-3 sm:inline sm:text-[13px]">{r.shape}</span>
+                    </th>
+                    <td className="px-1.5 py-2.5 font-mono whitespace-nowrap text-ink-2 sm:px-2">{walletName(r.solver ?? "") ?? r.solver?.slice(0, 8)}</td>
+                    <td className="tnum px-1.5 py-2.5 font-mono whitespace-nowrap text-ink-2 sm:px-2">{r.secondsOpen && r.secondsOpen > 0 ? duration(r.secondsOpen) : ""}</td>
+                    <td className="tnum py-2.5 pr-3 pl-1.5 text-right font-mono whitespace-nowrap sm:pr-5">{hbar(BigInt(r.bountyTinybar))} <span className="font-sans text-ink-3">HBAR</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : <Empty>No markets have resolved yet.</Empty>}
         {deployment ? (
-          <div className="border-t border-line px-5 py-2.5 text-[12px]">
-            <a href={hashscan.contract(deployment.address)} target="_blank" rel="noreferrer" className="text-ink-2 underline decoration-line underline-offset-4 hover:text-ink">
-              Every resolution on HashScan
-            </a>
+          <div className="border-t border-line px-4 py-3 text-[12px] sm:px-5">
+            <ExtLink href={hashscan.contract(deployment.address)}>View ladder contract on HashScan</ExtLink>
           </div>
         ) : null}
-      </div>
+      </Card>
     </div>
   );
 }
 
-function Kpi({ label, value }: { label: string; value: string }) {
+function MarketDetail({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="rounded-xl border border-line bg-surface px-4 py-3">
-      <div className="text-[11.5px] text-ink-3">{label}</div>
-      <div className="tnum mt-0.5 font-mono text-[18px] font-medium">{value}</div>
+    <div className="flex justify-between gap-3">
+      <dt className="text-ink-3">{label}</dt>
+      <dd className="min-w-0 text-right">{children}</dd>
     </div>
   );
 }

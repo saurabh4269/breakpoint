@@ -1,40 +1,89 @@
-import { deployment, GITHUB_URL, hashscan } from "@/lib/config";
-import { EnsHeaderLink } from "./ens-header-link";
+"use client";
+
+import { ArrowUpRight, Menu } from "lucide-react";
+import type { MouseEvent } from "react";
+import { deployment, ensAppUrl, ensParent, GITHUB_URL, hashscan } from "@/lib/config";
+
+const dashboardLinks = [
+  { href: "#markets", label: "Markets" },
+  { href: "#ladder", label: "Ladder" },
+  { href: "#underwriter", label: "Pricing" },
+  { href: "#feed", label: "API" },
+  { href: "#cover", label: "Cover" },
+  { href: "#act", label: "Use cases" },
+  { href: "#bitcoin", label: "Bitcoin" },
+  { href: "#agents", label: "Agents" },
+];
+
+const contractUrl = deployment ? hashscan.contract(deployment.address) : null;
+const ensUrl = ensParent ? ensAppUrl(ensParent) : null;
+
+function closeMenu(event: MouseEvent<HTMLAnchorElement>) {
+  event.currentTarget.closest<HTMLElement>("[popover]")?.hidePopover();
+}
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-bg/90 backdrop-blur-xl">
-      <div className="mx-auto flex h-14 max-w-[1200px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6">
-        <a href="#top" className="group flex min-h-11 items-center gap-2.5">
+    <header className="sticky top-0 z-30 border-b border-line bg-bg/95 backdrop-blur-xl">
+      <div className="mx-auto flex h-14 max-w-[1200px] items-center justify-between gap-3 px-4 sm:px-6">
+        <a href="#top" className="flex min-h-11 shrink-0 items-center gap-2.5">
           <Mark />
           <span className="text-[15px] font-semibold tracking-[-0.025em]">Breakpoint</span>
-          <span className="hidden h-5 items-center gap-1.5 rounded-full border border-line bg-surface px-2 font-mono text-[10px] text-ink-2 sm:inline-flex">
+          <span className="hidden h-5 items-center gap-1.5 rounded-full border border-line bg-surface px-2 font-mono text-[10px] text-ink-2 sm:inline-flex lg:hidden xl:inline-flex">
             <span className="size-[5px] rounded-full bg-verified" aria-hidden="true" />
             Hedera testnet
           </span>
         </a>
-        <nav aria-label="Dashboard" className="flex items-center gap-0.5 text-[13px] text-ink-2 sm:gap-1">
-          <a href="#markets" className="header-link">Markets</a>
-          <a href="#ladder" className="header-link hidden sm:inline-flex">Ladder</a>
-          <a href="#underwriter" className="header-link hidden md:inline-flex">Pricing</a>
-          <a href="#feed" className="header-link hidden md:inline-flex">API</a>
-          <a href="#cover" className="hidden rounded-lg px-2.5 py-1.5 hover:text-ink lg:inline">Cover</a>
-          <a href="#act" className="header-link hidden lg:inline-flex">Use cases</a>
-          <a href="#bitcoin" className="header-link hidden lg:inline-flex">Bitcoin</a>
-          <a href="#agents" className="header-link hidden md:inline-flex">Agents</a>
-          <span className="mx-1 hidden h-4 w-px bg-line md:inline-block" />
-          {deployment ? (
-            <a href={hashscan.contract(deployment.address)} target="_blank" rel="noreferrer" className="header-link hidden sm:inline-flex">
-              Contract
-            </a>
-          ) : null}
-          <EnsHeaderLink />
-          <a href={GITHUB_URL} target="_blank" rel="noreferrer" aria-label="GitHub" className="header-link">
+        <nav aria-label="Dashboard" className="hidden items-center gap-0.5 text-[13px] whitespace-nowrap text-ink-2 lg:flex">
+          {dashboardLinks.map(({ href, label }) => (
+            <a key={href} href={href} className={`header-link inline-flex ${href === "#markets" ? "font-semibold text-ink" : ""}`}>{label}</a>
+          ))}
+          <span className="mx-2 h-4 w-px bg-line" aria-hidden="true" />
+          {contractUrl ? <a href={contractUrl} target="_blank" rel="noreferrer" className="header-link inline-flex">Contract</a> : null}
+          {ensUrl ? <a href={ensUrl} target="_blank" rel="noreferrer" className="header-link inline-flex font-mono text-[12px]">{ensParent}</a> : null}
+          <a href={GITHUB_URL} target="_blank" rel="noreferrer" aria-label="GitHub" className="header-link inline-flex">
             <GithubIcon />
           </a>
         </nav>
+        <div className="flex shrink-0 items-center gap-1 lg:hidden">
+          <a href="#markets" className="header-link inline-flex min-h-11 text-[13px] font-semibold">Markets</a>
+          <button
+            type="button"
+            popoverTarget="dashboard-menu"
+            aria-label="Navigation menu"
+            className="grid size-11 cursor-pointer place-items-center rounded-lg text-ink-2 transition-colors hover:bg-sunken hover:text-ink"
+          >
+            <Menu className="size-5" aria-hidden="true" />
+          </button>
+          <nav
+            id="dashboard-menu"
+            popover="auto"
+            aria-label="Dashboard"
+            className="fixed inset-auto top-[3.75rem] right-4 m-0 max-h-[calc(100dvh-4.75rem)] w-[calc(100%-2rem)] max-w-[21rem] overflow-y-auto rounded-xl border border-line bg-surface p-2 text-[14px] text-ink shadow-sheet sm:right-6"
+          >
+            <div className="grid grid-cols-2 gap-0.5">
+              {dashboardLinks.map(({ href, label }) => (
+                <a key={href} href={href} onClick={closeMenu} className="header-link flex min-h-11">{label}</a>
+              ))}
+            </div>
+            <div className="mt-2 border-t border-line pt-2">
+              {contractUrl ? <MobileExternalLink href={contractUrl}>Contract</MobileExternalLink> : null}
+              {ensUrl ? <MobileExternalLink href={ensUrl}>{ensParent}</MobileExternalLink> : null}
+              <MobileExternalLink href={GITHUB_URL}>GitHub</MobileExternalLink>
+            </div>
+          </nav>
+        </div>
       </div>
     </header>
+  );
+}
+
+function MobileExternalLink({ href, children }: { href: string; children: string | null }) {
+  return (
+    <a href={href} target="_blank" rel="noreferrer" onClick={closeMenu} className="header-link flex min-h-11 justify-between gap-2 text-ink-2">
+      {children}
+      <ArrowUpRight className="size-3.5 shrink-0 text-ink-3" aria-hidden="true" />
+    </a>
   );
 }
 
