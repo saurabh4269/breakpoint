@@ -24,15 +24,15 @@
   "trigger": "Pays the holder iff Ladder.getRung(rungId).solvedAt != 0 and solvedAt <= expiry. Read on-chain from the Ladder: no oracle, no human.",
   "ledger": {
     "note": "Premiums are paid into the BreakCover contract, not the underwriter account, so a ledger built from the underwriter account's transfers will not see them. They accrue in the contract as underwriter free collateral (withdrawable with withdrawFree). Figures read from the contract.",
-    "premiumsInTinybar": "1000000",
-    "lockedTinybar": "50000000",
-    "freeTinybar": "251000000",
+    "premiumsInTinybar": "5274179",
+    "lockedTinybar": "75000000",
+    "freeTinybar": "230274179",
     "collateralDepositedTinybar": "300000000",
     "paidOutTinybar": "0",
-    "contractBalanceTinybar": "301000000",
-    "exposureHbar": 0.5,
+    "contractBalanceTinybar": "305274179",
+    "exposureHbar": 0.75,
     "exposureLimitHbar": 3,
-    "readAt": "2026-12-06T14:41:29.989Z"
+    "readAt": "2026-12-06T14:44:32.627Z"
   },
   "policies": [
     {
@@ -58,6 +58,31 @@
         "txId": "0.0.11763262@1796568080.990240763",
         "sequence": "22",
         "hashscan": "https://hashscan.io/testnet/transaction/0.0.11763262@1796568080.990240763"
+      }
+    },
+    {
+      "policyId": 1,
+      "buyTx": "0x4d747d2505648f58f75dc579c9fdb7278799bf27398ee34ab8609066f4c4c74d",
+      "buyTxLink": "https://hashscan.io/testnet/tx/0x4d747d2505648f58f75dc579c9fdb7278799bf27398ee34ab8609066f4c4c74d",
+      "quoteSource": "http://localhost:3200/api/cover/quote",
+      "fallProbWithinTenor": 0.1425,
+      "buyGasUsed": "228891",
+      "holder": "0xB7e8542C850e4718246f7B35a18493cf7d4Df94A",
+      "rungId": 12,
+      "payoutTinybar": "25000000",
+      "premiumTinybar": "4274179",
+      "payoutHbar": 0.25,
+      "premiumHbar": 0.04274179,
+      "startedAt": 1796568256,
+      "expiry": 1796654652,
+      "expiryIso": "2026-12-07T14:44:12.000Z",
+      "status": "open",
+      "triggered": false,
+      "quoteHash": "0x209dc320f33eb62d843d6cdea02fa6fa5d6da6f6cf4b4227237ca38a8532f5d5",
+      "hcs": {
+        "txId": "0.0.11763262@1796568266.052831846",
+        "sequence": "23",
+        "hashscan": "https://hashscan.io/testnet/transaction/0.0.11763262@1796568266.052831846"
       }
     }
   ],
@@ -102,6 +127,50 @@
           "name": "collateral",
           "ok": true,
           "detail": "3.00 HBAR free in the contract"
+        }
+      ],
+      "source": "agents/underwriter/cover.ts (same code as POST /api/cover/quote)"
+    },
+    {
+      "at": "2026-12-06T14:44:40.417Z",
+      "request": {
+        "rungId": 12,
+        "payoutHbar": 0.5,
+        "tenorHours": 168,
+        "buyer": "0xB7e8542C850e4718246f7B35a18493cf7d4Df94A"
+      },
+      "reason": "uninsurable: generic compute will break a 96-bit rung within 168 h with probability 0.9995. That is not a shortcut signal, so there is nothing to cover.",
+      "fallProbWithinTenor": 0.9995,
+      "checks": [
+        {
+          "name": "rung open",
+          "ok": true,
+          "detail": "not solved on-chain"
+        },
+        {
+          "name": "tenor",
+          "ok": true,
+          "detail": "168 h (allowed 1 to 168 h)"
+        },
+        {
+          "name": "max payout",
+          "ok": true,
+          "detail": "0.5 HBAR (max 1 HBAR per policy)"
+        },
+        {
+          "name": "insurable",
+          "ok": false,
+          "detail": "P(fall within tenor) = 0.9995 (max 0.5)"
+        },
+        {
+          "name": "total exposure",
+          "ok": true,
+          "detail": "0.75 HBAR open + 0.5 = 1.25 HBAR (max 3 HBAR)"
+        },
+        {
+          "name": "collateral",
+          "ok": true,
+          "detail": "2.30 HBAR free in the contract"
         }
       ],
       "source": "agents/underwriter/cover.ts (same code as POST /api/cover/quote)"
@@ -271,7 +340,85 @@
       "type": "function"
     }
   ],
-  "updatedAt": "2026-12-06T14:41:42.038Z",
+  "updatedAt": "2026-12-06T14:44:40.418Z",
   "disclaimer": "Testnet parametric contract on toy-sized curves. Not insurance. Says nothing about the security of secp256k1, BN254 or BLS12-381.",
-  "triggerRule": "Pays the holder iff Ladder.getRung(rungId).solvedAt != 0 and solvedAt <= expiry (read on-chain, no oracle, no human)."
+  "triggerRule": "Pays the holder iff Ladder.getRung(rungId).solvedAt != 0 and solvedAt <= expiry (read on-chain, no oracle, no human).",
+  "rungs": [
+    {
+      "rungId": 0,
+      "bits": 32,
+      "shape": "secp256k1-shaped"
+    },
+    {
+      "rungId": 1,
+      "bits": 36,
+      "shape": "secp256k1-shaped"
+    },
+    {
+      "rungId": 2,
+      "bits": 40,
+      "shape": "secp256k1-shaped"
+    },
+    {
+      "rungId": 3,
+      "bits": 44,
+      "shape": "secp256k1-shaped"
+    },
+    {
+      "rungId": 4,
+      "bits": 48,
+      "shape": "secp256k1-shaped"
+    },
+    {
+      "rungId": 5,
+      "bits": 52,
+      "shape": "secp256k1-shaped"
+    },
+    {
+      "rungId": 6,
+      "bits": 40,
+      "shape": "BN254-shaped"
+    },
+    {
+      "rungId": 7,
+      "bits": 40,
+      "shape": "BLS12-381-shaped"
+    },
+    {
+      "rungId": 8,
+      "bits": 56,
+      "shape": "secp256k1-shaped"
+    },
+    {
+      "rungId": 9,
+      "bits": 64,
+      "shape": "secp256k1-shaped"
+    },
+    {
+      "rungId": 10,
+      "bits": 72,
+      "shape": "secp256k1-shaped"
+    },
+    {
+      "rungId": 11,
+      "bits": 80,
+      "shape": "secp256k1-shaped"
+    },
+    {
+      "rungId": 12,
+      "bits": 96,
+      "shape": "secp256k1-shaped"
+    },
+    {
+      "rungId": 13,
+      "bits": 112,
+      "shape": "secp256k1-shaped"
+    },
+    {
+      "rungId": 14,
+      "bits": 128,
+      "shape": "secp256k1-shaped"
+    }
+  ],
+  "why": "Cover pays only if a rung falls that generic compute should not reach within the tenor. Low rungs are refused as uninsurable (they will fall to plain compute, which is not a shortcut signal), so cover is sold on the upper rungs (96, 112, 128-bit). A payout there would be the shortcut signal itself."
 }
