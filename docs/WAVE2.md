@@ -1,0 +1,16 @@
+# Wave 2 (14:30 UTC): shared rules for every workstream
+
+Repo `/Users/saurabh/.t3/projects/breakpoint`. Read `README.md` and `docs/SPEC.md` first: they describe what is already live (Ladder on Hedera testnet `0x84299a97852df6e47c77f84d41beb6da245c4864`, underwriter `0.0.11763262`, HCS topic `0.0.11763319`, ENS `breakpoint.eth` fleet, x402 feed at https://breakpoint-ladder.vercel.app/api/feed, buyer `agents/buyer/buy.ts`, shared x402 client `agents/lib/x402client.ts`).
+
+**Hard stop: report back by 15:15 UTC** (`date -u`). Ship the simplest real version first, then improve. If blocked for 10 minutes, take the simpler path and say so.
+
+## Rules
+- Keys are in `/Users/saurabh/.t3/projects/breakpoint/.env` (dotenv). Never print key values. Never commit `.env`. Testnet only.
+- Context pack (verified sponsor docs, `[LIVE FIX]` gotchas, live-tested scripts): `/private/tmp/claude-501/-Users-saurabh--t3-projects-breakpoint/0e6d57d6-acc5-4be0-a50e-daed693cde61/scratchpad/ctx/ethglobal-agenticmarkets-context` (each sponsor has `QUICKSTART.md`, `docs/`, `github/`). Original live-test scripts: `/Users/saurabh/Downloads/ethglobal-agenticmarkets-context/_livetest/manual/write/*.mjs`. Reuse them.
+- **Rung allocation (do not break other rungs):** rung 2 (40-bit b=7) and rung 4 (48-bit b=7) are reserved for the live demo video. Rung 3 (44-bit) belongs to the Uniswap custodian workstream. Rung 7 (40-bit b=4) is unallocated: ask before using it.
+- **Path ownership:** only touch your own directories plus the files named in your brief. Never edit `web/app/page.tsx`, `web/components/header.tsx` or other workstreams' files; the integrator wires your panel into the page.
+- **Hand-off for the UI:** write a public, secret-free summary JSON at `web/lib/generated/<area>.json` (addresses, tx hashes, explorer links, decisions) and, if useful, a self-contained client or server component at `web/components/<area>/<area>-panel.tsx` that imports only that JSON, `viem`, `lucide-react` and existing primitives in `web/components/ui/`. Read 2-3 existing components (e.g. `web/components/underwriter/*`, `web/components/feed/*`) and `web/app/globals.css` first and match their design exactly (tokens, type, spacing, mono for hashes, every hash linked). It must pass `cd web && npx tsc --noEmit -p .`.
+- **Docs:** add a short `README.md` in your directory (what, why, how to run, tx links, what is real vs mocked). For sponsor feedback, write notes to `docs/feedback-<sponsor>.md` (what worked, what broke, doc gaps, with specifics); the integrator merges them into the root `FEEDBACK.md`.
+- **Commits:** at least 2 commits. `git add <your paths>` only (never `-A`), never commit `.env`/`node_modules`/build output. Retry on `index.lock`. Do NOT push and do NOT deploy to Vercel; the integrator does both. End each message with a blank line and `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
+- **Honesty:** never claim a real curve (secp256k1, BN254, BLS12-381) is broken; never "quantum-proof"; Break Cover is a testnet parametric contract, never "insurance". Label anything simulated or self-reported. Plain words, no em dashes.
+- **Final report (≤250 words):** what is live, every tx/explorer link, exact commands to rerun or demo, the JSON/component paths, anything not done.
