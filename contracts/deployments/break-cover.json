@@ -1,0 +1,29 @@
+{
+  "address": "0x2be43dc2951ee377d3a7b9f259219afa12a69f3c",
+  "chainId": 296,
+  "ladder": "0x84299a97852df6e47c77f84d41beb6da245c4864",
+  "underwriter": "0x8761123c85C1961A71A7C5cAFd7238109C8e1A34",
+  "underwriterAccountId": "0.0.11763262",
+  "deployTx": "0x57e5570fe8c9c01b691e23917c966f6810fdf76b857b05ef338855c1f92e188f",
+  "deployTxLink": "https://hashscan.io/testnet/tx/0x57e5570fe8c9c01b691e23917c966f6810fdf76b857b05ef338855c1f92e188f",
+  "contractLink": "https://hashscan.io/testnet/contract/0x2be43dc2951ee377d3a7b9f259219afa12a69f3c",
+  "deployedAt": "2026-12-06T14:38:42.124Z",
+  "gasEstimate": "1366627",
+  "gasLimit": "1571621",
+  "gasUsed": "1267938",
+  "effectiveGasPrice": "1700000000000",
+  "initialCollateralTinybar": "300000000",
+  "deployCostTinybar": "215549460",
+  "caps": {
+    "maxPayoutTinybar": "100000000",
+    "maxExposureTinybar": "300000000",
+    "maxTenorSeconds": "604800"
+  },
+  "eip712": {
+    "name": "BreakCover",
+    "version": "1",
+    "chainId": 296,
+    "verifyingContract": "0x2be43dc2951ee377d3a7b9f259219afa12a69f3c"
+  },
+  "policies": []
+}
