@@ -62,7 +62,7 @@ export function decide(opts: { newSolves: number[]; assessment: LadderAssessment
     const claim = cls ? `a ${cls.claimType} about ${cls.curve}` : "a claim";
     return {
       decision: "decline-reprice",
-      reason: `Declined to reprice: the headline is ${claim}${cls?.citesLadderEvidence ? " that mentions evidence, but" : " with no verifiable evidence, and"} no rung was solved on-chain since the last report. Frontier stays ${a.frontierBits} bits. A headline alone never moves prices.`,
+      reason: `Declined to reprice: the headline is ${claim}${cls?.citesLadderEvidence ? " that mentions evidence, but" : " with no verifiable evidence, and"} the ladder shows no new solve behind it. Frontier stays ${a.frontierBits} bits. A headline alone never moves prices.`,
     };
   }
   return { decision: "hold", reason: `Hold: no new on-chain solves since the last report. Frontier ${a.frontierBits} bits; ${anomalyNote}.` };

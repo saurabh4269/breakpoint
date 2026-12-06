@@ -27,7 +27,14 @@ export async function POST(req: Request) {
   const nowSolved = snap.rungs.filter((r) => r.status === "solved").map((r) => r.rungId);
   const newSolves = last ? nowSolved.filter((id) => !prevSolved.includes(id)) : [];
   const cls = await classify(headline, { base: env("AZURE_FOUNDRY_OPENAI_V1"), key: env("AZURE_FOUNDRY_KEY") });
-  const { decision, reason } = decide({ newSolves, assessment: snap.assessment, headline, cls });
+  // The question here is "does this headline move the price?". A headline posted now cannot be the cause of earlier
+  // solves, so it is judged against the current ladder. Solves since the last anchored report are repriced by the
+  // evidence rule on their own (the underwriter loop publishes those to HCS), and we say so.
+  const judged = decide({ newSolves: [], assessment: snap.assessment, headline, cls });
+  const decision = judged.decision;
+  const reason = newSolves.length
+    ? `${judged.reason} Separately, rung(s) ${newSolves.join(", ")} were solved on-chain since the last anchored report; the evidence rule reprices those on their own, not because of this headline.`
+    : judged.reason;
   const preview = await signReport({
     v: 1, kind: "assessment-preview", ts: new Date().toISOString(), published: false,
     ladder: { address: snap.address, stateHash: snap.stateHash, frontierBits: snap.frontierBits, anomalyIndex: snap.anomalyIndex },
