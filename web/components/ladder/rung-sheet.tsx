@@ -12,6 +12,7 @@ import { CopyButton } from "../ui/copy-button";
 import { ExtLink } from "../ui/ext-link";
 import { Pill } from "../ui/pill";
 import { Pow } from "../ui/pow";
+import { BrowserBreak } from "./browser-break";
 import { ShapeChip } from "./shape-chip";
 
 export function RungSheet({ rung, events, onClose }: { rung: LadderRung; events: LadderEvent[] | undefined; onClose: () => void }) {
@@ -71,6 +72,10 @@ export function RungSheet({ rung, events, onClose }: { rung: LadderRung; events:
           <Fact label="Bounty" value={hbar(h.solved ? (h.solved.args.bounty as bigint) : rung.bountyTinybar)} sub={rung.solver ? "HBAR paid" : "HBAR"} />
           <Fact label="30-day fall odds" value={rung.solver ? "Fell" : pct(prob)} sub="model estimate" />
         </div>
+
+        <Block title={rung.bits <= 44 ? "Break it in your browser" : "Time it in your browser"}>
+          <BrowserBreak key={rung.rungId} rung={rung} />
+        </Block>
 
         <Block title="The curve">
           <p className="font-mono text-[13px] text-ink">
