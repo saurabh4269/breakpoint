@@ -43,6 +43,16 @@ We used SDK 2.0.2 and contracts 2.0.0 to mint and configure a fresh Sepolia Basi
 - `ABIS.GuardController` and `ABIS.BasicAccount` omit `TargetNotWhitelisted(address,bytes4)` even though `ALL_ERROR_ABI` contains it. We extracted the revert data and decoded `0x1fe7e0ac` with the aggregate ABI. Including errors from the linked library in the wrapper ABIs would let viem decode the preflight directly.
 - Strict simulation is a good default for production calls. For explorer evidence we used `simulationMode: "skip"` and explicit gas only after checking that simulation rejected the same signed Sepolia request. The guide could show how to distinguish a preflight failure from a mined revert. It could also note that receipts contain a status and that a trace or replay is needed to recover the revert bytes.
 
+
+### Break Cover workstream (BreakCover.sol on Hedera EVM)
+
+- **Hashio `eth_estimateGas` rejects a contract create that carries value.** Deploying BreakCover with collateral sent to a payable constructor returned `400 Missing or invalid parameters` from `eth_estimateGas`. Estimating the same create without `value` worked; we added ~25k gas headroom for the constructor's event and sent the real tx with value, which succeeded. The docs do not mention this. Deploy tx: https://hashscan.io/testnet/tx/0x57e5570fe8c9c01b691e23917c966f6810fdf76b857b05ef338855c1f92e188f
+- **Measured costs.** Deploy (5.6 KB runtime, viaIR): 1,267,938 gas used, ~2.16 HBAR at 1700 gwei-equivalent (`effectiveGasPrice` 1.7e12 weibar = 170 tinybar/gas), charged on 80%+ of the gas limit, so tight limits matter. `buy` with EIP-712 recovery and a cross-contract `Ladder.getRung` read: 229k to 280k gas (~0.04 to 0.05 HBAR). A reverted `claim` with a 120k limit still costs ~0.02 HBAR.
+- **Units worked as documented:** `msg.value` and `address(this).balance` are tinybar inside the EVM; JSON-RPC `value` and `eth_getBalance` are weibar (tinybar x 1e10). Our premiums and collateral are all tinybar in the contract; the scripts multiply by 1e10 only at the RPC boundary.
+- **EIP-712 with `block.chainid` = 296 and `ecrecover` work as on Ethereum.** viem `signTypedData` signatures verified on-chain first try.
+- **Mirror node logs endpoint** (`/contracts/{addr}/results/logs?topic0=`) gave us the buy tx hash for each `PolicyBought` event within ~8 s, which we used for the HCS audit message. Good fit for agents that audit their own contract.
+- **Ledger gap to be aware of:** premiums paid into a contract do not show up in the underwriter account's mirror-node transfers. Any agent P&L built from account transfers needs to read the contract too.
+
 ## Tachi developer feedback (Breakpoint, rung on Bitcoin signet)
 
 What we built: a single-rung ECDLP bounty contract plus an ERC-20 test token on Tachi signet EVM, and an agent that
