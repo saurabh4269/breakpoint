@@ -8,10 +8,13 @@ import { ExtLink } from "../ui/ext-link";
 import { Skeleton } from "../ui/skeleton";
 import { DecisionBadge } from "./decision-badge";
 import { SignatureCheck } from "./signature-check";
+import { VerdictLedger } from "./verdict-ledger";
+import { useLadder } from "../ladder-provider";
 
 export function ReportCard() {
   const { data: r, error } = useLatestReport();
   const proof = r?.hashscan ?? "/api/reports";
+  const { assessment } = useLadder();
   return (
     <Card raised>
       <CardHeader title="Latest signed report" right={r ? <SignatureCheck report={r} compact /> : null} />
@@ -33,7 +36,10 @@ export function ReportCard() {
             <DecisionBadge decision={r.decision} />
             {r.ts ? <span className="font-mono text-[12px] text-ink-3">{fmtTs(r.ts)}</span> : null}
           </div>
-          <p className="mt-3 text-[15px] leading-relaxed text-ink">{r.reason}</p>
+          <div className="mt-4">
+            <VerdictLedger decision={r.decision} frontierBits={assessment?.frontierBits} reportHash={r.reportHash} signer={r.signer} signature={r.signature} />
+          </div>
+          {r.reason ? <p className="mt-3 text-[13px] leading-relaxed text-ink-3">{r.reason}</p> : null}
           <dl className="mt-5 divide-y divide-line rounded-xl border border-line bg-bg text-[13px]">
             <Row k="Ladder state hash" v={r.stateHash ? <ExtLink href={proof} mono title={r.stateHash}>{short(r.stateHash, 10, 6)}</ExtLink> : "Unavailable"} />
             <Row k="Report hash" v={r.reportHash ? <ExtLink href={proof} mono title={r.reportHash}>{short(r.reportHash, 10, 6)}</ExtLink> : "Unavailable"} />

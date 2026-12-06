@@ -8,6 +8,7 @@ import { useLadder } from "../ladder-provider";
 import { Card } from "../ui/card";
 import { DecisionBadge } from "./decision-badge";
 import { SignatureCheck } from "./signature-check";
+import { VerdictLedger } from "./verdict-ledger";
 
 const EXAMPLES = [
   { label: "Rumour", text: "Insider says a frontier AI lab can now break secp256k1 in hours; custodians told to migrate" },
@@ -147,7 +148,10 @@ function DecisionCard({ r }: { r: AssessResponse }) {
           <DecisionBadge decision={r.decision} />
           {r.signature ? <SignatureCheck report={{ reportHash: r.reportHash, signer: r.signer, signature: r.signature }} compact /> : null}
         </div>
-        <p className="mt-4 text-[16px] leading-relaxed">{r.reason}</p>
+        <div className="mt-4">
+          <VerdictLedger decision={r.decision} frontierBits={frontier} reportHash={r.reportHash} signer={r.signer} signature={r.signature} />
+        </div>
+        {r.reason ? <p className="mt-3 text-[13px] leading-relaxed text-ink-3">{r.reason}</p> : null}
 
         {c ? (
           <div className="mt-5">
