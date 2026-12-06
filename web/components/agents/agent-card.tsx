@@ -19,8 +19,10 @@ export function AgentCard({ agent }: { agent: ResolvedAgent }) {
     <div className="flex flex-col rounded-2xl border border-line bg-surface p-5 transition-shadow hover:shadow-[var(--shadow-raised)]">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <a href={agent.ensAppUrl} target="_blank" rel="noreferrer" className="block break-all font-mono text-[13px] font-medium hover:underline">
-            {agent.name}
+          <a href={agent.ensAppUrl} target="_blank" rel="noreferrer" className="block break-words font-mono text-[13px] font-medium hover:underline">
+            {agent.name.split(".")[0]}
+            <wbr />
+            {agent.name.slice(agent.name.indexOf(".")) === agent.name ? "" : agent.name.slice(agent.name.indexOf("."))}
           </a>
           <div className="mt-0.5 text-[12.5px] text-ink-3">{ROLE[agent.role]}</div>
         </div>

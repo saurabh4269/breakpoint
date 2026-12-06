@@ -50,7 +50,7 @@ export type ResolvedFleet = { parent: ResolvedAgent; members: ResolvedAgent[] };
 
 let _client: ReturnType<typeof createPublicClient> | null = null;
 export function ensClient() {
-  if (!_client) _client = createPublicClient({ chain: sepolia, transport: http(ENS_RPC, { retryCount: 3 }) });
+  if (!_client) _client = createPublicClient({ chain: sepolia, transport: http(ENS_RPC, { retryCount: 3, batch: { batchSize: 50, wait: 16 } }) });
   return _client;
 }
 

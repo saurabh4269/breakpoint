@@ -29,7 +29,7 @@ const registryAbi = parseAbi([
 async function check(a: Agent): Promise<Live> {
   try {
     const hc = createPublicClient({ chain: hedera, transport: http() });
-    const ec = createPublicClient({ chain: sepolia, transport: http("https://ethereum-sepolia-rpc.publicnode.com") });
+    const ec = createPublicClient({ chain: sepolia, transport: http("https://ethereum-sepolia-rpc.publicnode.com", { batch: { batchSize: 50, wait: 16 } }) });
     const id = BigInt(a.agentId);
     const reg = identity.registry as `0x${string}`;
     const [uri, ensBytes] = await Promise.all([
