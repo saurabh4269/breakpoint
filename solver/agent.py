@@ -156,7 +156,9 @@ def main():
               "bountyTinybar": r["bounty"], "expectedOps": round(exp), "expectedWorkBits": round(math.log2(exp), 2)})
 
         res = ecdlp.solve(r["p"], r["n"], r["b"], r["gx"], r["gy"], r["qx"], r["qy"], strategy=args.strategy)
-        solved = {"event": "solvedLocally", "solver": args.name, "rungId": rid, "bits": bits, **res.as_dict(),
+        # k stays private until the reveal is confirmed on-chain (printing it here would let anyone reading the log front-run the commit).
+        solved = {"event": "solvedLocally", "solver": args.name, "rungId": rid, "bits": bits,
+                  **{key: val for key, val in res.as_dict().items() if key != "k"},
                   "observedWorkBits": round(math.log2(max(res.ops, 1)), 2), "expectedOps": round(exp),
                   "hardware": args.hardware}
         emit(solved)
