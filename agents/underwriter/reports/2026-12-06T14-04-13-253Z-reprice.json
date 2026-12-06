@@ -1,0 +1,243 @@
+{
+  "v": 1,
+  "kind": "pricing-report",
+  "ts": "2026-12-06T14:04:13.253Z",
+  "ladder": {
+    "address": "0x84299a97852df6e47c77f84d41beb6da245c4864",
+    "chainId": 296,
+    "stateHash": "0x7d894c6a56904665f05ed94f4d9d12a4c2e60d693e33edfff925dfacabcf8eb0",
+    "deployed": true,
+    "frontierBits": 36,
+    "anomalyIndex": 0,
+    "rungs": [
+      [
+        0,
+        32,
+        7,
+        "s",
+        "10000000",
+        16.063,
+        "self-reported"
+      ],
+      [
+        1,
+        36,
+        7,
+        "s",
+        "5000000",
+        18.976,
+        "self-reported"
+      ],
+      [
+        2,
+        40,
+        7,
+        "o",
+        "200000000",
+        null,
+        null
+      ],
+      [
+        3,
+        44,
+        7,
+        "o",
+        "300000000",
+        null,
+        null
+      ],
+      [
+        4,
+        48,
+        7,
+        "o",
+        "30000000",
+        null,
+        null
+      ],
+      [
+        5,
+        52,
+        7,
+        "o",
+        "40000000",
+        null,
+        null
+      ],
+      [
+        6,
+        40,
+        3,
+        "o",
+        "200000000",
+        null,
+        null
+      ],
+      [
+        7,
+        40,
+        4,
+        "o",
+        "200000000",
+        null,
+        null
+      ],
+      [
+        8,
+        56,
+        7,
+        "o",
+        "2000000",
+        null,
+        null
+      ],
+      [
+        9,
+        64,
+        7,
+        "o",
+        "2000000",
+        null,
+        null
+      ],
+      [
+        10,
+        72,
+        7,
+        "o",
+        "2000000",
+        null,
+        null
+      ],
+      [
+        11,
+        80,
+        7,
+        "o",
+        "2000000",
+        null,
+        null
+      ],
+      [
+        12,
+        96,
+        7,
+        "o",
+        "2000000",
+        null,
+        null
+      ],
+      [
+        13,
+        112,
+        7,
+        "o",
+        "2000000",
+        null,
+        null
+      ],
+      [
+        14,
+        128,
+        7,
+        "o",
+        "2000000",
+        null,
+        null
+      ]
+    ]
+  },
+  "model": {
+    "name": "breakpoint-generic-rho",
+    "version": "1.0.0",
+    "promptHash": "0xd3de3affe8e42453d89b5ae439f1a4c815a34da80900e519d811d68afbb308f8",
+    "attackerOpsPerSecLog2": 30,
+    "margin": 0.2
+  },
+  "inputs": {
+    "headlines": []
+  },
+  "classification": null,
+  "decision": "reprice",
+  "reason": "Repriced: rung(s) 0, 1 solved on-chain (verified k*G=Q) since the last report. Frontier now 36 bits; anomalyIndex 0 bits (informational: solver op counts are self-reported).",
+  "quotesNote": "[rungId, fallProb30d, premiumPerHbar]. Break Cover is a testnet parametric quote, not insurance. fallProb30d is a model estimate for toy rungs (small curves, not the real curves), from generic rho cost vs a public attacker budget of 2^30 ops/s.",
+  "anomalyNote": "anomalyIndex is informational only: solver op counts are self-reported. Repricing happens only on on-chain verified solves.",
+  "quotes": [
+    [
+      2,
+      1,
+      1
+    ],
+    [
+      3,
+      1,
+      1
+    ],
+    [
+      4,
+      1,
+      1
+    ],
+    [
+      5,
+      1,
+      1
+    ],
+    [
+      6,
+      1,
+      1
+    ],
+    [
+      7,
+      1,
+      1
+    ],
+    [
+      8,
+      1,
+      1
+    ],
+    [
+      9,
+      1,
+      1
+    ],
+    [
+      10,
+      1,
+      1
+    ],
+    [
+      11,
+      1,
+      1
+    ],
+    [
+      12,
+      1,
+      1
+    ],
+    [
+      13,
+      0.002242,
+      0.002691
+    ],
+    [
+      14,
+      3.806e-8,
+      4.567e-8
+    ]
+  ],
+  "prevReportHash": "0xf74141a6c987638ebab7ca803b619e95b63159d1a546957a3a0d00a748a06f20",
+  "signer": "0x8761123c85C1961A71A7C5cAFd7238109C8e1A34",
+  "reportHash": "0xc8e2f798720f359b1757f4ef031bbc7a907f5ff550ce4fadf32a3698c861d48f",
+  "signature": "0x8314545917606b675d3af7ff3de7f1bc7d95f7c4c8d9f9477f9c1edea2c6767e321b741a8c22d409d54e0da743ac6f99a42f4ffcca9db6052ac3ebc12e20ae431b",
+  "hcs": {
+    "topicId": "0.0.11763319",
+    "txId": "0.0.11763262@1796565848.654877191",
+    "sequence": "4",
+    "bytes": 773,
+    "hashscan": "https://hashscan.io/testnet/transaction/0.0.11763262@1796565848.654877191"
+  }
+}

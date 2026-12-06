@@ -1,39 +1,39 @@
 {
   "v": 1,
   "kind": "pricing-report",
-  "ts": "2026-12-06T14:00:11.758Z",
+  "ts": "2026-12-06T14:04:32.687Z",
   "ladder": {
     "address": "0x84299a97852df6e47c77f84d41beb6da245c4864",
     "chainId": 296,
-    "stateHash": "0x34978cea28bdfd451ca903220a054a6b82c3e82517f1b7311c6e50b511db13fb",
+    "stateHash": "0x34a947127e0a3001dac25c177c83f6bd10f9f0f12f3709548d7610b27cb8a86a",
     "deployed": true,
-    "frontierBits": 0,
+    "frontierBits": 36,
     "anomalyIndex": 0,
     "rungs": [
       [
         0,
         32,
         7,
-        "o",
-        "5000000",
-        null,
-        null
+        "s",
+        "10000000",
+        16.063,
+        "self-reported"
       ],
       [
         1,
         36,
         7,
-        "o",
+        "s",
         "5000000",
-        null,
-        null
+        18.976,
+        "self-reported"
       ],
       [
         2,
         40,
         7,
         "o",
-        "10000000",
+        "200000000",
         null,
         null
       ],
@@ -42,7 +42,7 @@
         44,
         7,
         "o",
-        "20000000",
+        "300000000",
         null,
         null
       ],
@@ -51,7 +51,7 @@
         48,
         7,
         "o",
-        "30000000",
+        "500000000",
         null,
         null
       ],
@@ -60,7 +60,7 @@
         52,
         7,
         "o",
-        "40000000",
+        "600000000",
         null,
         null
       ],
@@ -69,7 +69,7 @@
         40,
         3,
         "o",
-        "10000000",
+        "200000000",
         null,
         null
       ],
@@ -78,13 +78,67 @@
         40,
         4,
         "o",
-        "10000000",
+        "200000000",
         null,
         null
       ],
       [
         8,
         56,
+        7,
+        "o",
+        "2000000",
+        null,
+        null
+      ],
+      [
+        9,
+        64,
+        7,
+        "o",
+        "2000000",
+        null,
+        null
+      ],
+      [
+        10,
+        72,
+        7,
+        "o",
+        "2000000",
+        null,
+        null
+      ],
+      [
+        11,
+        80,
+        7,
+        "o",
+        "2000000",
+        null,
+        null
+      ],
+      [
+        12,
+        96,
+        7,
+        "o",
+        "2000000",
+        null,
+        null
+      ],
+      [
+        13,
+        112,
+        7,
+        "o",
+        "2000000",
+        null,
+        null
+      ],
+      [
+        14,
+        128,
         7,
         "o",
         "2000000",
@@ -101,33 +155,14 @@
     "margin": 0.2
   },
   "inputs": {
-    "headlines": [
-      "Insider says a frontier AI lab can now break secp256k1 in hours; custodians told to migrate"
-    ]
+    "headlines": []
   },
-  "classification": {
-    "claimType": "curve-break-claim",
-    "curve": "secp256k1",
-    "citesLadderEvidence": false,
-    "summary": "An insider alleges a frontier AI lab can break secp256k1 within hours, and custodians have been advised to migrate.",
-    "by": "llm:gpt-5-mini",
-    "aiWritten": true
-  },
-  "decision": "decline-reprice",
-  "reason": "Declined to reprice: the headline is a curve-break-claim about secp256k1 with no verifiable evidence, and no rung was solved on-chain since the last report. Frontier stays 0 bits. A headline alone never moves prices.",
+  "classification": null,
+  "decision": "hold",
+  "reason": "Hold: no new on-chain solves since the last report. Frontier 36 bits; anomalyIndex 0 bits (informational: solver op counts are self-reported).",
   "quotesNote": "[rungId, fallProb30d, premiumPerHbar]. Break Cover is a testnet parametric quote, not insurance. fallProb30d is a model estimate for toy rungs (small curves, not the real curves), from generic rho cost vs a public attacker budget of 2^30 ops/s.",
   "anomalyNote": "anomalyIndex is informational only: solver op counts are self-reported. Repricing happens only on on-chain verified solves.",
   "quotes": [
-    [
-      0,
-      1,
-      1
-    ],
-    [
-      1,
-      1,
-      1
-    ],
     [
       2,
       1,
@@ -162,17 +197,47 @@
       8,
       1,
       1
+    ],
+    [
+      9,
+      1,
+      1
+    ],
+    [
+      10,
+      1,
+      1
+    ],
+    [
+      11,
+      1,
+      1
+    ],
+    [
+      12,
+      1,
+      1
+    ],
+    [
+      13,
+      0.002242,
+      0.002691
+    ],
+    [
+      14,
+      3.806e-8,
+      4.567e-8
     ]
   ],
-  "prevReportHash": "0x63d71ed4d1186c41aeef92b09690fd0bbf2dd0b328baa23117e735e135771634",
+  "prevReportHash": "0xc8e2f798720f359b1757f4ef031bbc7a907f5ff550ce4fadf32a3698c861d48f",
   "signer": "0x8761123c85C1961A71A7C5cAFd7238109C8e1A34",
-  "reportHash": "0xf74141a6c987638ebab7ca803b619e95b63159d1a546957a3a0d00a748a06f20",
-  "signature": "0x55fcb0bba65db958557062a01afd0116a16dc62783d39d830400fbb582a1e8d050848af35f7772130a7494ca6619b1a2fea7499c12e62ede39e6940d8cc1647d1c",
+  "reportHash": "0xdd81143b30fe5432dc7055077e1c303d321515e6ceb2fdf8f371c5b8e2345e61",
+  "signature": "0x44aab7bf55a91e128f3eb7443a97253d0cd4f28e8b1ce3745a359531905e6dbe79fe1a23b60aeae3a9a90010b7844acac14f71a95b336649759ba8e930d67efd1c",
   "hcs": {
     "topicId": "0.0.11763319",
-    "txId": "0.0.11763262@1796565605.750453105",
-    "sequence": "2",
-    "bytes": 924,
-    "hashscan": "https://hashscan.io/testnet/transaction/0.0.11763262@1796565605.750453105"
+    "txId": "0.0.11763262@1796565868.452270617",
+    "sequence": "5",
+    "bytes": 739,
+    "hashscan": "https://hashscan.io/testnet/transaction/0.0.11763262@1796565868.452270617"
   }
 }
