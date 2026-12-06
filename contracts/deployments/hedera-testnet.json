@@ -20,7 +20,7 @@
       "qx": "105377499",
       "qy": "1626948272",
       "cofactor": 1,
-      "bountyTinybar": 5000000,
+      "bountyTinybar": 10000000,
       "addTx": "0x3fb511af7b79067282a32766a8dcbc3e56ddd1415be79f50a014a31e9c64d52a",
       "addGasUsed": "233042"
     },
@@ -52,7 +52,7 @@
       "qx": "467364226728",
       "qy": "527477403360",
       "cofactor": 1,
-      "bountyTinybar": 10000000,
+      "bountyTinybar": 205000000,
       "addTx": "0x95f3353ad187c7acdc2b7607736a0c0bc69112b77e98e1be4c47d15b367e767c",
       "addGasUsed": "220210"
     },
@@ -68,7 +68,7 @@
       "qx": "3772021671909",
       "qy": "11178442253892",
       "cofactor": 1,
-      "bountyTinybar": 20000000,
+      "bountyTinybar": 300000000,
       "addTx": "0xe82afe990006e1c344dd4524103a1da33d30ebf273585c497c66d129b47d55f2",
       "addGasUsed": "225477"
     },
@@ -84,7 +84,7 @@
       "qx": "28508700709725",
       "qy": "37160281240996",
       "cofactor": 1,
-      "bountyTinybar": 30000000,
+      "bountyTinybar": 500000000,
       "addTx": "0x5afb3faed0e1ab864c75667542b7845b1fc4b867960db7feb40e14e2399032dd",
       "addGasUsed": "235188"
     },
@@ -100,7 +100,7 @@
       "qx": "2866532410113471",
       "qy": "1238200093867834",
       "cofactor": 1,
-      "bountyTinybar": 40000000,
+      "bountyTinybar": 600000000,
       "addTx": "0x7a53d7a56fbe3c089ffa2be810ef09ce5eed205a00c74c2f51c1118d3396f1f7",
       "addGasUsed": "235039"
     },
@@ -116,7 +116,7 @@
       "qx": "670022515121",
       "qy": "727819283808",
       "cofactor": 1,
-      "bountyTinybar": 10000000,
+      "bountyTinybar": 200000000,
       "addTx": "0x5c70fe7c3bde8cc3efbaed994667cbd0f8078654f2ab48d72f25310ddb3fa1e5",
       "addGasUsed": "226053"
     },
@@ -132,7 +132,7 @@
       "qx": "120971453891",
       "qy": "363726857255",
       "cofactor": 3,
-      "bountyTinybar": 10000000,
+      "bountyTinybar": 200000000,
       "addTx": "0xa2206e36683a74402f7e8f274beaf1857e25b16b091a19f6d83c30887d7fec4a",
       "addGasUsed": "281690"
     },
@@ -148,7 +148,7 @@
       "qx": "38060386963382044",
       "qy": "460604222658500",
       "cofactor": 1,
-      "bountyTinybar": 2000000,
+      "bountyTinybar": 100000000,
       "addTx": "0x7d74e5b3fa2bfd42f4ab7f43c0f6aab4f66d0b3a2f346f477accd09334a6ad45",
       "addGasUsed": "239600"
     },
@@ -164,7 +164,7 @@
       "qx": "8621101514596793650",
       "qy": "8773887250515848274",
       "cofactor": 1,
-      "bountyTinybar": 2000000,
+      "bountyTinybar": 100000000,
       "addTx": "0xd71beca7f74ef970607b01a318f36676953cdb32e9def0af8c56b54ebd1cb25c",
       "addGasUsed": "250865"
     },
@@ -180,7 +180,7 @@
       "qx": "3401090766452159606145",
       "qy": "3026184544745241273394",
       "cofactor": 1,
-      "bountyTinybar": 2000000,
+      "bountyTinybar": 100000000,
       "addTx": "0xd2d0830af72a73616b8cc3797265325dc4441478518c5d822a7e4ce74db993c5",
       "addGasUsed": "257623"
     },
@@ -196,7 +196,7 @@
       "qx": "59882680732037437741863",
       "qy": "676044350219387713132622",
       "cofactor": 1,
-      "bountyTinybar": 2000000,
+      "bountyTinybar": 100000000,
       "addTx": "0xdda5cab82ada00b2538b20235ca2ed9f9bf8a2bd0819a17d7ad9ddb843abc4f2",
       "addGasUsed": "264271"
     },
@@ -212,7 +212,7 @@
       "qx": "36321461142244049652869407183",
       "qy": "33093521156925198146750775154",
       "cofactor": 1,
-      "bountyTinybar": 2000000,
+      "bountyTinybar": 100000000,
       "addTx": "0xf689103e6c3875b76ab6e5219dfd56d09a17ed32f868ba8fb73a87448062abd5",
       "addGasUsed": "282934"
     },
@@ -228,7 +228,7 @@
       "qx": "1445629657559598535685343755820132",
       "qy": "3266967624245371921664515859198436",
       "cofactor": 1,
-      "bountyTinybar": 2000000,
+      "bountyTinybar": 100000000,
       "addTx": "0xdd41e2faaa3645656903f5ad31ccee72d3c1144145bef3ca156f2ce53252a4ac",
       "addGasUsed": "302849"
     },
@@ -244,7 +244,7 @@
       "qx": "165212267561547426091679804338200940165",
       "qy": "161276311672694467057254582361708423952",
       "cofactor": 1,
-      "bountyTinybar": 2000000,
+      "bountyTinybar": 100000000,
       "addTx": "0x322347530f5cc700fa944f374017a375a275990cc5c0e5aa4c1f3a1bd871f9ec",
       "addGasUsed": "310935"
     }
