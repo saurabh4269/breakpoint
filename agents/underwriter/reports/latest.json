@@ -1,14 +1,14 @@
 {
   "v": 1,
   "kind": "pricing-report",
-  "ts": "2026-12-06T14:05:32.290Z",
+  "ts": "2026-12-06T14:12:17.456Z",
   "ladder": {
     "address": "0x84299a97852df6e47c77f84d41beb6da245c4864",
     "chainId": 296,
-    "stateHash": "0x7bf07dcc4325c8179f5c1c1de9baaa0313e12621d44e470e5c734074f06badc5",
+    "stateHash": "0x654ce2811d1f0e266942ce1a24d0e579406da7314f91349d9b93d7f4b5f90ff5",
     "deployed": true,
-    "frontierBits": 36,
-    "anomalyIndex": 0,
+    "frontierBits": 40,
+    "anomalyIndex": 0.102,
     "rungs": [
       [
         0,
@@ -68,10 +68,10 @@
         6,
         40,
         3,
-        "o",
+        "s",
         "200000000",
-        null,
-        null
+        19.439,
+        "self-reported"
       ],
       [
         7,
@@ -158,8 +158,8 @@
     "headlines": []
   },
   "classification": null,
-  "decision": "hold",
-  "reason": "Hold: no new on-chain solves since the last report. Frontier 36 bits; anomalyIndex 0 bits (informational: solver op counts are self-reported).",
+  "decision": "reprice",
+  "reason": "Repriced: rung(s) 6 solved on-chain (verified k*G=Q) since the last report. Frontier now 40 bits; anomalyIndex 0.102 bits (informational: solver op counts are self-reported).",
   "quotesNote": "[rungId, fallProb30d, premiumPerHbar]. Break Cover is a testnet parametric quote, not insurance. fallProb30d is a model estimate for toy rungs (small curves, not the real curves), from generic rho cost vs a public attacker budget of 2^30 ops/s.",
   "anomalyNote": "anomalyIndex is informational only: solver op counts are self-reported. Repricing happens only on on-chain verified solves.",
   "quotes": [
@@ -180,11 +180,6 @@
     ],
     [
       5,
-      1,
-      1
-    ],
-    [
-      6,
       1,
       1
     ],
@@ -220,24 +215,24 @@
     ],
     [
       13,
-      0.002242,
-      0.002691
+      0.002582,
+      0.003099
     ],
     [
       14,
-      3.806e-8,
-      4.567e-8
+      4.384e-8,
+      5.261e-8
     ]
   ],
-  "prevReportHash": "0xdcdf5a2390053132b830cb0c555b1fe27edb21f19d070539452778a19b2ed225",
+  "prevReportHash": "0x3e90d7812f2f227d7788b90799b5c7cd829f5ab08662e8998ca3bf38a21dba90",
   "signer": "0x8761123c85C1961A71A7C5cAFd7238109C8e1A34",
-  "reportHash": "0x3e90d7812f2f227d7788b90799b5c7cd829f5ab08662e8998ca3bf38a21dba90",
-  "signature": "0x30ca1e4a641b9adee13fd82c61660fa372e9827e7ed6dcdeee4cc7a6937f1fd255816856d3806c2ae3ae9f09f68770f3bd671939c4a25c11fc52e9333acf6d3c1b",
+  "reportHash": "0x5333f186a5972b3aa9d593bef310ab4619b5568096106d0844d40566c166b306",
+  "signature": "0x6c83907e84a3081f1a9eb968f8d4b5a06e20233c759f8beabf65f6aae5938e355b9d2b865874b0f5d949e605712f8e845e6cd7432cad55c1192d652b53fc97f61b",
   "hcs": {
     "topicId": "0.0.11763319",
-    "txId": "0.0.11763262@1796565925.848705206",
-    "sequence": "8",
-    "bytes": 739,
-    "hashscan": "https://hashscan.io/testnet/transaction/0.0.11763262@1796565925.848705206"
+    "txId": "0.0.11763262@1796566333.107858853",
+    "sequence": "9",
+    "bytes": 774,
+    "hashscan": "https://hashscan.io/testnet/transaction/0.0.11763262@1796566333.107858853"
   }
 }
