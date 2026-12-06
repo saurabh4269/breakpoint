@@ -1,5 +1,5 @@
 {
-  "fundedThroughTs": "1796566388.399066985",
+  "fundedThroughTs": "1796567678.586540349",
   "history": [
     {
       "ts": "2026-12-06T14:02:29.832Z",
@@ -28,6 +28,27 @@
       "tinybar": 5000000,
       "txHash": "0x77687ddc8b9681494f206fcb03bd34180fcdbe135148b15666e550943f91aa54",
       "revenueTinybar": 10000000
+    },
+    {
+      "ts": "2026-12-06T14:33:55.984Z",
+      "rungId": 2,
+      "tinybar": 5000000,
+      "txHash": "0x44a2923184169e0ee59d2481e0559e3f2e885b2536a8767fba92b23f9f3ee460",
+      "revenueTinybar": 10000000
+    },
+    {
+      "ts": "2026-12-06T14:34:32.033Z",
+      "rungId": 2,
+      "tinybar": 5000000,
+      "txHash": "0xd753903c02a0da810bcb1d7630ba9f4ec759cdc61bd13a181d506dbdb5b46580",
+      "revenueTinybar": 10000000
+    },
+    {
+      "ts": "2026-12-06T14:35:09.027Z",
+      "rungId": 2,
+      "tinybar": 10000000,
+      "txHash": "0x95f6035938a863a9dd6a19731d31b1ea3acaa737b3990ab74b769d1b88eb864a",
+      "revenueTinybar": 20000000
     }
   ]
 }

@@ -1,13 +1,13 @@
 {
   "v": 1,
   "kind": "pricing-report",
-  "ts": "2026-12-06T14:19:11.931Z",
+  "ts": "2026-12-06T14:35:31.807Z",
   "ladder": {
     "address": "0x84299a97852df6e47c77f84d41beb6da245c4864",
     "chainId": 296,
-    "stateHash": "0x66c047a1fcec2b4ff18cb22dd09b782bb19b998ebb21e976e81ee3345b5db7f2",
+    "stateHash": "0xf2de6328f15daa22baa3a972da82579c1ea3be99f25bfdc7d4e1b78b8be7c4b8",
     "deployed": true,
-    "frontierBits": 40,
+    "frontierBits": 44,
     "anomalyIndex": 0.102,
     "rungs": [
       [
@@ -33,7 +33,7 @@
         40,
         7,
         "o",
-        "215000000",
+        "235000000",
         null,
         null
       ],
@@ -41,10 +41,10 @@
         3,
         44,
         7,
-        "o",
+        "s",
         "300000000",
-        null,
-        null
+        22.388,
+        "self-reported"
       ],
       [
         4,
@@ -155,35 +155,16 @@
     "margin": 0.2
   },
   "inputs": {
-    "headlines": [
-      {
-        "text": "US unemployment rate (%), BLS LNS14000000: 4 percent (as of 2026-M11)",
-        "source": "praeco (seekdaseek/praeco)",
-        "url": "https://praeco.ochinimus.app/fact/us-unemployment-rate",
-        "paymentTx": "0.0.7162784@1796566734.427817789"
-      }
-    ]
+    "headlines": []
   },
-  "classification": {
-    "claimType": "unrelated",
-    "curve": "none",
-    "citesLadderEvidence": false,
-    "summary": "Reports US unemployment rate at 4% as of November 2026, citing BLS series LNS14000000.",
-    "by": "llm:gpt-5-mini",
-    "aiWritten": true
-  },
-  "decision": "decline-reprice",
-  "reason": "Declined to reprice: the headline is a unrelated about none with no verifiable evidence, and the ladder shows no new solve behind it. Frontier stays 40 bits. A headline alone never moves prices.",
+  "classification": null,
+  "decision": "hold",
+  "reason": "Hold: no new on-chain solves since the last report. Frontier 44 bits; anomalyIndex 0.102 bits (informational: solver op counts are self-reported).",
   "quotesNote": "[rungId, fallProb30d, premiumPerHbar]. Break Cover is a testnet parametric quote, not insurance. fallProb30d is a model estimate for toy rungs (small curves, not the real curves), from generic rho cost vs a public attacker budget of 2^30 ops/s.",
   "anomalyNote": "anomalyIndex is informational only: solver op counts are self-reported. Repricing happens only on on-chain verified solves.",
   "quotes": [
     [
       2,
-      1,
-      1
-    ],
-    [
-      3,
       1,
       1
     ],
@@ -238,15 +219,15 @@
       5.261e-8
     ]
   ],
-  "prevReportHash": "0x2a10a37b7c136e28552d5ee1862efba5e084e6a1fbdbe59285d3699fa7d27f56",
+  "prevReportHash": "0x6c53f9a1fd5f05b6e4a9c5143e4b83c4c4c9eb8c7fcf4091983ade1e6a0f2f2e",
   "signer": "0x8761123c85C1961A71A7C5cAFd7238109C8e1A34",
-  "reportHash": "0x227c65fd248deac0c5565a5ecd327a7b2b6f3de4c511d43752daa264dd2f1fce",
-  "signature": "0x540d568f40c0dceca44a6ea5999004fd15953f4cbf2265721cfdeffe366320a96c7d78f836905fddb3304ee701735e1962e0bd1c3b9e090d74524227307a342d1c",
+  "reportHash": "0xe17a06050e13e43e7d2ebfc89abb34fc9154f8cec11c4cba4c9c116e4c5a8c32",
+  "signature": "0x80cef3044f76a7eb5cfb4dd34faedeabf640b849fe5f34dca800e767ff636ea8630e6332db1455929bd3ca670045639eee2f6d8d9770b49bda9419642eef8c341c",
   "hcs": {
     "topicId": "0.0.11763319",
-    "txId": "0.0.11763262@1796566746.456178554",
-    "sequence": "14",
-    "bytes": 982,
-    "hashscan": "https://hashscan.io/testnet/transaction/0.0.11763262@1796566746.456178554"
+    "txId": "0.0.11763262@1796567725.779887208",
+    "sequence": "21",
+    "bytes": 743,
+    "hashscan": "https://hashscan.io/testnet/transaction/0.0.11763262@1796567725.779887208"
   }
 }
