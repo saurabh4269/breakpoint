@@ -39,6 +39,9 @@ export function Hero() {
               Test a claim <ArrowDownRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" aria-hidden="true" />
             </a>
           </div>
+          <p className="mt-4 max-w-[33rem] text-[13px] leading-relaxed text-ink-3">
+            Try it: <a href="#ladder" className="font-medium text-ink-2 underline decoration-line underline-offset-4 hover:text-ink">open any rung up to 44 bits</a> and press Break this key. Your browser finds the key in seconds and checks it against the on-chain target.
+          </p>
         </div>
         <FrontierChart deployed={deployed} error={error} rungs={rungs} frontier={frontier} />
       </div>
