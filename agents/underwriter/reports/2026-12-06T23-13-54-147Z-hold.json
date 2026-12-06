@@ -1,0 +1,228 @@
+{
+  "v": 1,
+  "kind": "pricing-report",
+  "ts": "2026-12-06T23:13:54.147Z",
+  "ladder": {
+    "address": "0x84299a97852df6e47c77f84d41beb6da245c4864",
+    "chainId": 296,
+    "stateHash": "0xb570a6bc1f98df0c19a91e825c7c213e009f1a4806f85cd2c1ea73f29281122d",
+    "deployed": true,
+    "frontierBits": 48,
+    "anomalyIndex": 0.102,
+    "rungs": [
+      [
+        0,
+        32,
+        7,
+        "s",
+        "10000000",
+        16.063,
+        "self-reported"
+      ],
+      [
+        1,
+        36,
+        7,
+        "s",
+        "5000000",
+        18.976,
+        "self-reported"
+      ],
+      [
+        2,
+        40,
+        7,
+        "o",
+        "255000000",
+        null,
+        null
+      ],
+      [
+        3,
+        44,
+        7,
+        "s",
+        "300000000",
+        22.388,
+        "self-reported"
+      ],
+      [
+        4,
+        48,
+        7,
+        "s",
+        "500000000",
+        24.37,
+        "self-reported"
+      ],
+      [
+        5,
+        52,
+        7,
+        "o",
+        "600000000",
+        null,
+        null
+      ],
+      [
+        6,
+        40,
+        3,
+        "s",
+        "200000000",
+        19.439,
+        "self-reported"
+      ],
+      [
+        7,
+        40,
+        4,
+        "o",
+        "200000000",
+        null,
+        null
+      ],
+      [
+        8,
+        56,
+        7,
+        "o",
+        "100000000",
+        null,
+        null
+      ],
+      [
+        9,
+        64,
+        7,
+        "o",
+        "100000000",
+        null,
+        null
+      ],
+      [
+        10,
+        72,
+        7,
+        "o",
+        "100000000",
+        null,
+        null
+      ],
+      [
+        11,
+        80,
+        7,
+        "o",
+        "100000000",
+        null,
+        null
+      ],
+      [
+        12,
+        96,
+        7,
+        "o",
+        "100000000",
+        null,
+        null
+      ],
+      [
+        13,
+        112,
+        7,
+        "o",
+        "100000000",
+        null,
+        null
+      ],
+      [
+        14,
+        128,
+        7,
+        "o",
+        "100000000",
+        null,
+        null
+      ]
+    ]
+  },
+  "model": {
+    "name": "breakpoint-generic-rho",
+    "version": "1.0.0",
+    "promptHash": "0xd3de3affe8e42453d89b5ae439f1a4c815a34da80900e519d811d68afbb308f8",
+    "attackerOpsPerSecLog2": 30,
+    "margin": 0.2
+  },
+  "inputs": {
+    "headlines": []
+  },
+  "classification": null,
+  "decision": "hold",
+  "reason": "Hold: no new on-chain solves since the last report. Frontier 48 bits; anomalyIndex 0.102 bits (informational: solver op counts are self-reported).",
+  "quotesNote": "[rungId, fallProb30d, premiumPerHbar]. Break Cover is a testnet parametric quote, not insurance. fallProb30d is a model estimate for toy rungs (small curves, not the real curves), from generic rho cost vs a public attacker budget of 2^30 ops/s.",
+  "anomalyNote": "anomalyIndex is informational only: solver op counts are self-reported. Repricing happens only on on-chain verified solves.",
+  "quotes": [
+    [
+      2,
+      1,
+      1
+    ],
+    [
+      5,
+      1,
+      1
+    ],
+    [
+      7,
+      1,
+      1
+    ],
+    [
+      8,
+      1,
+      1
+    ],
+    [
+      9,
+      1,
+      1
+    ],
+    [
+      10,
+      1,
+      1
+    ],
+    [
+      11,
+      1,
+      1
+    ],
+    [
+      12,
+      1,
+      1
+    ],
+    [
+      13,
+      0.002582,
+      0.003099
+    ],
+    [
+      14,
+      4.384e-8,
+      5.261e-8
+    ]
+  ],
+  "prevReportHash": "0xbdbe4f6f968abbfe0449f4c7dbfbee03f1e87b2e0574bbd16eccfc7a445b0213",
+  "signer": "0x8761123c85C1961A71A7C5cAFd7238109C8e1A34",
+  "reportHash": "0x72eed60a2f9f2d195576c79d419b0e4acfdabc3fd497c76860b58de62015222a",
+  "signature": "0x26ae9efbf7cbf6e4981a0142811a48f1e384acafd242f3f6173941fbae9139bb40a80dd92e83ff87058b72ec246899ac37e564723cf54cc556d02529b58be5e01c",
+  "hcs": {
+    "topicId": "0.0.11763319",
+    "txId": "0.0.11763262@1796598826.319370836",
+    "sequence": "31",
+    "bytes": 743,
+    "hashscan": "https://hashscan.io/testnet/transaction/0.0.11763262@1796598826.319370836"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "fundedThroughTs": "1796567678.586540349",
+  "fundedThroughTs": "1796575682.947957401",
   "history": [
     {
       "ts": "2026-12-06T14:02:29.832Z",
@@ -49,6 +49,13 @@
       "tinybar": 10000000,
       "txHash": "0x95f6035938a863a9dd6a19731d31b1ea3acaa737b3990ab74b769d1b88eb864a",
       "revenueTinybar": 20000000
+    },
+    {
+      "ts": "2026-12-06T23:13:35.088Z",
+      "rungId": 2,
+      "tinybar": 20000000,
+      "txHash": "0xd4da2366e45659dcbd8697eaaf18ea7d1265a8cdaca7d0cdbbbd0e34f9d489f3",
+      "revenueTinybar": 40000000
     }
   ]
 }
