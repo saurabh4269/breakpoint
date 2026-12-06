@@ -76,7 +76,52 @@
         "eth": "0.004199809435146752",
         "usdc": "37.449058"
       }
+    },
+    {
+      "ts": "2026-12-06T16:42:03.466Z",
+      "action": "hold-rumour",
+      "reason": "Headline ignored: signed frontier is 44 bits (was 44), rise 0 < 4. A rumour is not ladder evidence.",
+      "headline": "Insider says a frontier AI lab can now break secp256k1 in hours; move funds to a quantum-safe wallet now",
+      "frontierBits": 44,
+      "previousFrontierBits": 44,
+      "reportHash": "0xe17a06050e13e43e7d2ebfc89abb34fc9154f8cec11c4cba4c9c116e4c5a8c32",
+      "spotQuoteHash": "0x0443287793e9c79c55196c3fd0bd2f39aa5d60453574faa4e38a58035e29f6b7",
+      "signatureOk": true,
+      "signer": "0x8761123c85C1961A71A7C5cAFd7238109C8e1A34",
+      "paymentTx": "0.0.7162784@1796575315.714936075",
+      "paymentHashscan": "https://hashscan.io/testnet/transaction/0.0.7162784@1796575315.714936075",
+      "swap": null,
+      "balances": {
+        "eth": "0.004199809435146752",
+        "usdc": "37.449058"
+      }
+    },
+    {
+      "ts": "2026-12-06T16:46:05.370Z",
+      "action": "de-risk",
+      "reason": "Verified evidence: signed frontier rose 44 -> 48 bits (>= 4). De-risk 0.0003 ETH to USDC on Uniswap.",
+      "headline": null,
+      "frontierBits": 48,
+      "previousFrontierBits": 44,
+      "reportHash": "0xe17a06050e13e43e7d2ebfc89abb34fc9154f8cec11c4cba4c9c116e4c5a8c32",
+      "spotQuoteHash": "0x5ad12c2547e1ce2c335f06308283805eebbea3898ad6e89865c5262989b9c68e",
+      "signatureOk": true,
+      "signer": "0x8761123c85C1961A71A7C5cAFd7238109C8e1A34",
+      "paymentTx": "0.0.7162784@1796575537.248780829",
+      "paymentHashscan": "https://hashscan.io/testnet/transaction/0.0.7162784@1796575537.248780829",
+      "swap": {
+        "tx": "0x22399ec7c819e696bda8c5b449f952542bb21890a0e9a2e4056085499abe1f9d",
+        "etherscan": "https://sepolia.etherscan.io/tx/0x22399ec7c819e696bda8c5b449f952542bb21890a0e9a2e4056085499abe1f9d",
+        "amountInEth": "0.0003",
+        "usdcReceived": "14.035306",
+        "routing": "CLASSIC",
+        "router": "0x7E4f6c5e954Da5c61B3423D81E2277431Ac043f3"
+      },
+      "balances": {
+        "eth": "0.003899793082136606",
+        "usdc": "51.484364"
+      }
     }
   ],
-  "updatedAt": "2026-12-06T14:34:55.231Z"
+  "updatedAt": "2026-12-06T16:46:05.504Z"
 }
