@@ -1,9 +1,10 @@
 "use client";
 
-import { ArrowDown, ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowDownRight } from "lucide-react";
 import { hbar } from "@/lib/format";
 import type { LadderRung } from "@/lib/ladder";
 import { useLatestReport } from "@/lib/reports";
+import { PaperLadder } from "./hero/paper-ladder";
 import { useLadder } from "./ladder-provider";
 import { StatTile } from "./stat-tile";
 import { decisionLabel } from "./underwriter/decision-badge";
@@ -40,7 +41,7 @@ export function Hero() {
             <a href="#ladder" className="font-medium text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink">Try a browser solve</a> on any rung up to 44 bits.
           </p>
         </div>
-        <FrontierChart deployed={deployed} error={error} rungs={rungs} frontier={frontier} />
+        <LadderVisual deployed={deployed} error={error} rungs={rungs} frontier={frontier} />
       </div>
 
       <div className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:mt-6 sm:grid-cols-3">
@@ -52,59 +53,30 @@ export function Hero() {
   );
 }
 
-function FrontierChart({ deployed, error, rungs, frontier }: { deployed: boolean; error: string | null; rungs: LadderRung[] | undefined; frontier: number | undefined }) {
-  const ordered = [...(rungs ?? [])].sort((a, b) => a.bits - b.bits || a.rungId - b.rungId);
-  const max = ordered.at(-1)?.bits ?? 1;
-
+function LadderVisual({ deployed, error, rungs, frontier }: { deployed: boolean; error: string | null; rungs: LadderRung[] | undefined; frontier: number | undefined }) {
   return (
-    <figure className="min-w-0 rounded-xl border border-ink bg-ink p-4 text-white sm:p-5 lg:p-6">
-      <div className="flex items-start justify-between gap-4">
-        <figcaption>
-          <div className="eyebrow text-white/70">Largest solved rung</div>
-          <div className="tnum mt-1.5 flex min-h-9 items-baseline gap-2 font-mono sm:mt-2 sm:min-h-11">
-            {frontier ? (
-              <>
-                <strong className="text-[38px] leading-none font-medium tracking-[-0.07em] text-[#ff977c] sm:text-[46px]">{frontier}</strong>
-                <span className="text-[15px] text-white/70">bits</span>
-              </>
-            ) : rungs ? (
-              <span className="text-[22px] font-medium">No solves yet</span>
-            ) : deployed && !error ? (
-              <Skeleton className="mt-1 h-9 w-28 bg-white/15" />
-            ) : (
-              <span className="text-[22px] font-medium">Unavailable</span>
-            )}
-          </div>
-        </figcaption>
-        <a href={frontier ? "#frontier" : "#ladder"} aria-label={frontier ? "Jump to the largest solved rung" : "View the bounty ladder"} className="group grid size-9 shrink-0 place-items-center rounded-lg border border-white/20 text-white/80 transition-colors hover:bg-white/10 hover:text-white">
-          <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
-        </a>
-      </div>
-      <div className="chart-grid mt-3 flex h-[62px] items-end sm:mt-4 sm:h-[84px]">
-        {ordered.length > 0 ? (
-          <ul aria-label="Toy rungs by curve size" className="flex h-full w-full items-end gap-1.5 sm:gap-2">
-            {ordered.map((rung) => (
-              <li
-                key={rung.rungId}
-                title={`Rung ${rung.rungId} · ${rung.bits} bits · ${rung.solver ? "Solved" : "Open"}`}
-                className={`min-w-0 flex-1 rounded-t-[2px] transition-opacity hover:opacity-80 ${rung.solver ? "bg-[#ff977c]" : "bg-white/40"}`}
-                style={{ height: `${(rung.bits / max) * 100}%` }}
-              >
-                <span className="sr-only">{rung.bits} bits, {rung.solver ? "solved" : "open"}</span>
-              </li>
-            ))}
-          </ul>
+    <figure className="min-w-0">
+      <a
+        href="#ladder"
+        aria-label="View the bounty ladder"
+        className="group mx-auto block aspect-[300/340] w-full max-w-[230px] rounded-xl sm:max-w-[300px] md:max-w-[340px]"
+      >
+        <PaperLadder rungs={rungs} className="h-full w-full transition-transform duration-500 ease-out motion-safe:group-hover:-translate-y-1" />
+      </a>
+      <figcaption className="tnum mt-2 flex min-h-6 flex-wrap items-baseline justify-center gap-x-2 text-center font-mono text-[13px] text-ink-2">
+        <span>Largest solved rung:</span>
+        {frontier ? (
+          <a href="#ladder" className="font-semibold text-ink underline decoration-line-strong underline-offset-4 hover:text-ink">
+            {frontier} bits
+          </a>
+        ) : rungs ? (
+          <span className="font-semibold text-ink">No solves yet</span>
+        ) : deployed && !error ? (
+          <Skeleton className="h-4 w-16" />
         ) : (
-          <p className="self-center text-[13px] text-white/70">{rungs ? "No rungs yet" : deployed ? (error ? "Waiting for Hedera to respond" : "Reading the ladder…") : "Ladder deployment pending"}</p>
+          <span className="font-semibold text-ink">Unavailable</span>
         )}
-      </div>
-      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-mono text-[11px] text-white/70">
-        <span>Toy curve size <span aria-hidden="true">→</span></span>
-        <span className="flex gap-3.5">
-          <span className="inline-flex items-center gap-1.5"><span className="size-[7px] rounded-xs bg-[#ff977c]" /> Solved</span>
-          <span className="inline-flex items-center gap-1.5"><span className="size-[7px] rounded-xs bg-white/40" /> Open</span>
-        </span>
-      </div>
+      </figcaption>
     </figure>
   );
 }
