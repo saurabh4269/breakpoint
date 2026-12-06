@@ -1,3 +1,8 @@
+import { Agents } from "@/components/agents/agents";
+import { EventStream } from "@/components/event-stream";
+import { FlowDiagram } from "@/components/feed/flow-diagram";
+import { Ledger } from "@/components/feed/ledger";
+import { PaymentRequired } from "@/components/feed/payment-required";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { Hero } from "@/components/hero";
@@ -44,6 +49,36 @@ export default function Home() {
           lede="Paste any claim. The underwriter reads it, checks the ladder, and signs its answer. No broken rung, no repricing."
         >
           <RumourTest />
+        </Section>
+        <Section
+          id="feed"
+          index="04 · Buy the feed"
+          title="Agents pay per call, over x402"
+          lede="The signed feed costs 0.1 HBAR a call on Hedera testnet. Revenue tops up the bounties, so every sale buys more evidence."
+        >
+          <div className="mb-5 rounded-2xl border border-line bg-surface px-4 py-6 sm:px-8">
+            <FlowDiagram />
+          </div>
+          <div className="grid gap-5 lg:grid-cols-2">
+            <PaymentRequired />
+            <Ledger />
+          </div>
+        </Section>
+        <Section
+          id="agents"
+          index="05 · The agents"
+          title="Every agent has a name"
+          lede="Addresses, endpoints and Hedera accounts are read from ENS when this page loads. Nothing here is hard-coded."
+        >
+          <Agents />
+        </Section>
+        <Section
+          id="under-the-hood"
+          index="06 · Under the hood"
+          title="Watch it happen"
+          lede="Every commit, solve, top-up and report, as it lands on Hedera."
+        >
+          <EventStream />
         </Section>
       </main>
       <Footer />
