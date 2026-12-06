@@ -1,11 +1,10 @@
 // Live ENS (ENSv2, Sepolia) resolution of the Breakpoint agent fleet.
 // Everything is read at runtime through the Sepolia Universal Resolver with viem. The only input is
-// the parent name, taken from ens/names.json (or NEXT_PUBLIC_ENS_PARENT); the list of fleet members
+// the parent name (NEXT_PUBLIC_ENS_PARENT, default = the `parent` in ens/names.json); the list of fleet members
 // comes from the parent's `agent-fleet` text record, so adding an agent on chain adds it here.
 import { createPublicClient, http } from 'viem';
 import { normalize } from 'viem/ens';
 import { sepolia } from 'viem/chains';
-import names from '../../ens/names.json';
 
 export const ENS_CHAIN_ID = 11155111;
 export const ENS_RPC = 'https://ethereum-sepolia-rpc.publicnode.com';
@@ -13,7 +12,8 @@ export const HEDERA_CHAIN_ID = 296;
 /** ENSIP-11 coin type for EVM chain 296 (Hedera testnet). */
 export const HEDERA_COIN_TYPE = BigInt((0x80000000 | HEDERA_CHAIN_ID) >>> 0);
 
-export const ENS_PARENT: string = process.env.NEXT_PUBLIC_ENS_PARENT || (names as { parent: string }).parent;
+// Mirrors `parent` in ens/names.json. Not imported from there so the web app builds standalone on Vercel.
+export const ENS_PARENT: string = process.env.NEXT_PUBLIC_ENS_PARENT || 'breakpoint.eth';
 
 export const AGENT_TEXT_KEYS = [
   'description',
