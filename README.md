@@ -10,6 +10,18 @@ Breakpoint puts real money on keys nobody was given, on a ladder of difficulty. 
 
 > Nothing here says secp256k1, BN254 or BLS12-381 is broken. The rungs are small curves with the same equation shape. They measure compute and algorithms. Testnet only.
 
+## Sponsor integrations at a glance
+
+| Sponsor | What Breakpoint does with it | Start here |
+|---|---|---|
+| **Hedera** | Ladder contract and bounties on the EVM; underwriter with its own account earns over x402 (Blocky402) and spends on bounties, HCS and a news input bought from another team; every decision on HCS | [Economic model](#economic-model-hedera-most-profitable-agent) · [contracts/](contracts/) · [agents/](agents/README.md) |
+| **ENS** | The agent fleet is a subname tree on ENSv2 Sepolia; endpoints, signer, Hedera account and topic are read from ENS at runtime; a buyer starts from the name alone | [ens/README.md](ens/README.md) · [web/lib/ens.ts](web/lib/ens.ts) |
+| **Uniswap** | The custodian agent buys the feed and de-risks with a Trading API swap only on verified ladder evidence, never on a rumour | [agents/custodian/README.md](agents/custodian/README.md) |
+| **Bloxchain** | The custodian's treasury is a governed account: an allowlisted transfer completes, the rumour's "migrate to a quantum-safe vault" call is rejected on-chain | [governance/README.md](governance/README.md) |
+| **Tachi** | The same rung on Bitcoin signet: compact contract, ERC-20 bounty, an autonomous solver breaks it and claims; a call without a commitment is rejected | [tachi/README.md](tachi/README.md) |
+
+Developer feedback for every sponsor: [FEEDBACK.md](FEEDBACK.md).
+
 ## How it works
 
 ```
@@ -55,6 +67,10 @@ Revenue counts only payments from wallets that are not ours. Our demo buyer, tre
 | 36-bit rung broken by solver-2 (rho, 515,534 ops) | [reveal + payout](https://hashscan.io/testnet/tx/0xb9f663cea9cae5d7a3f70ecc26c19f2ff4a601851d92e5c3034f077e7735ec98) |
 | Underwriter declines to reprice a rumour | [HCS seq 2](https://hashscan.io/testnet/transaction/1796565612.186481939) |
 | Underwriter reprices after verified solves | [HCS seq 4](https://hashscan.io/testnet/transaction/1796565853.678965104) |
+| 40-bit BN254-shaped rung broken live by solver-2 | [reveal + payout](https://hashscan.io/testnet/tx/0xc978dce5457791ba23e0d207c6615fe90143eb227d1144fc351662458382c161) |
+| Custodian ignores the rumour, then de-risks on Uniswap after the 44-bit rung falls | [Uniswap swap (Sepolia)](https://sepolia.etherscan.io/tx/0xbf6d17414fdca81bb80f4a4f02034b0890574eb7b745f15b2da7187ad3784d5e) · [44-bit reveal](https://hashscan.io/testnet/tx/0x8efe3338b85f0b7f26e6423a66ffed2a70b8b11ddfe45e33fa3f57a3eb3f94f3) |
+| Bloxchain governed account: allowed vs rejected | [COMPLETED transfer](https://sepolia.etherscan.io/tx/0xe23cbd32b8e1cfb796201ee0d08580daced3f74d9fba8d61b5dba31de210422a) · [TargetNotWhitelisted revert](https://sepolia.etherscan.io/tx/0xd861f707b0d23a2a3bcec0e3ec9bf6c3d1055c4a5ca4f225ec1d478028e1a52c) |
+| Bitcoin rung on Tachi signet: rejected call, then commit and claim | [rejected](https://signet.tachibtcscan.com/tx/529fed35d102c90956b6594400b58dab09402d450d5e7ff90b804981331da2a9) · [claim](https://signet.tachibtcscan.com/tx/cc286cae12e6973841d2dca55b509ae2983a82f17e86697bb832a51865de00ba) |
 | ENS registration of `breakpoint.eth` | [Sepolia tx](https://sepolia.etherscan.io/tx/0x5e3aa485ac1728927a4128567aca1d3a058789d0e394128e5d229d034423fd40) · details in [ens/README.md](ens/README.md) |
 
 ## Pay for the feed from your own agent
@@ -115,7 +131,7 @@ cd web && npm install && npm run dev
 - **AI:** gpt-5-mini (Azure AI Foundry) classifies headlines and drafts the reason text. It never makes the decision. If it is unavailable, a keyword classifier is used and the report says so.
 - **Model estimates:** 30-day fall probabilities and Break Cover premiums assume a public attacker with one fast GPU (2^30 group operations per second) for 30 days. They are quotes for toy rungs.
 - **Runs locally, not on Vercel:** the underwriter watch loop (HCS publishing, bounty top-ups) and the solvers. On Vercel, `/api/feed` serves the latest committed signed report plus live ladder state.
-- **Not built:** a Break Cover contract (quotes only), ERC-8004 / HCS-14 identity.
+- **Demo stand-ins:** the custodian pays for the feed from our demo buyer account (internal); the Bloxchain "quantum-safe vault" is MockDAI standing in for the phishing target; the Tachi bounty is a test ERC-20 with no value.
 
 ## Security note
 
@@ -134,4 +150,4 @@ Built during the hackathon window with AI coding agents (Claude Code with parall
 
 ## Repo map
 
-`curves/` parameter generator · `contracts/` Ladder.sol, build, tests, deploy scripts · `solver/` solver agents · `agents/` underwriter and buyer · `ens/` ENS fleet · `web/` Next.js app and paid API · `docs/` spec and demo script
+`curves/` parameter generator · `contracts/` Ladder.sol, BreakCover.sol, build, tests, deploy scripts · `solver/` solver agents · `agents/` underwriter, buyer, custodian · `governance/` Bloxchain account · `tachi/` Bitcoin rung · `identity/` ERC-8004 · `ens/` ENS fleet · `web/` Next.js app and paid API · `docs/` spec and demo script
