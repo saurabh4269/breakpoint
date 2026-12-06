@@ -1,0 +1,277 @@
+{
+  "contract": "0x2be43dc2951ee377d3a7b9f259219afa12a69f3c",
+  "contractLink": "https://hashscan.io/testnet/contract/0x2be43dc2951ee377d3a7b9f259219afa12a69f3c",
+  "deployTx": "0x57e5570fe8c9c01b691e23917c966f6810fdf76b857b05ef338855c1f92e188f",
+  "deployTxLink": "https://hashscan.io/testnet/tx/0x57e5570fe8c9c01b691e23917c966f6810fdf76b857b05ef338855c1f92e188f",
+  "chainId": 296,
+  "ladder": "0x84299a97852df6e47c77f84d41beb6da245c4864",
+  "underwriter": "0x8761123c85C1961A71A7C5cAFd7238109C8e1A34",
+  "underwriterAccountId": "0.0.11763262",
+  "eip712": {
+    "name": "BreakCover",
+    "version": "1",
+    "chainId": 296,
+    "verifyingContract": "0x2be43dc2951ee377d3a7b9f259219afa12a69f3c"
+  },
+  "caps": {
+    "maxPayoutHbar": 1,
+    "maxExposureHbar": 3,
+    "maxTenorHours": 168,
+    "maxFallProb": 0.5,
+    "minPremiumHbar": 0.01,
+    "margin": 0.2
+  },
+  "trigger": "Pays the holder iff Ladder.getRung(rungId).solvedAt != 0 and solvedAt <= expiry. Read on-chain from the Ladder: no oracle, no human.",
+  "ledger": {
+    "note": "Premiums are paid into the BreakCover contract, not the underwriter account, so a ledger built from the underwriter account's transfers will not see them. They accrue in the contract as underwriter free collateral (withdrawable with withdrawFree). Figures read from the contract.",
+    "premiumsInTinybar": "1000000",
+    "lockedTinybar": "50000000",
+    "freeTinybar": "251000000",
+    "collateralDepositedTinybar": "300000000",
+    "paidOutTinybar": "0",
+    "contractBalanceTinybar": "301000000",
+    "exposureHbar": 0.5,
+    "exposureLimitHbar": 3,
+    "readAt": "2026-12-06T14:41:29.989Z"
+  },
+  "policies": [
+    {
+      "policyId": 0,
+      "buyTx": "0x1a686fb818e7ab4ee9abbc2e153f3a0ea2b579dd4fbaf96ebeb3b741f122a4a0",
+      "buyTxLink": "https://hashscan.io/testnet/tx/0x1a686fb818e7ab4ee9abbc2e153f3a0ea2b579dd4fbaf96ebeb3b741f122a4a0",
+      "quoteSource": "in-process underwriter (agents/underwriter/cover.ts)",
+      "fallProbWithinTenor": 0.000002494,
+      "buyGasUsed": "280167",
+      "holder": "0xB7e8542C850e4718246f7B35a18493cf7d4Df94A",
+      "rungId": 13,
+      "payoutTinybar": "50000000",
+      "premiumTinybar": "1000000",
+      "payoutHbar": 0.5,
+      "premiumHbar": 0.01,
+      "startedAt": 1796568072,
+      "expiry": 1796654470,
+      "expiryIso": "2026-12-07T14:41:10.000Z",
+      "status": "open",
+      "triggered": false,
+      "quoteHash": "0x07db3f9529183e15da9860a9a222fd1b39cd8bcd468b1f38210826a0d70abf5a",
+      "hcs": {
+        "txId": "0.0.11763262@1796568080.990240763",
+        "sequence": "22",
+        "hashscan": "https://hashscan.io/testnet/transaction/0.0.11763262@1796568080.990240763"
+      }
+    }
+  ],
+  "refusals": [
+    {
+      "at": "2026-12-06T14:41:10.365Z",
+      "request": {
+        "rungId": 5,
+        "payoutHbar": 0.5,
+        "tenorHours": 24,
+        "buyer": "0xB7e8542C850e4718246f7B35a18493cf7d4Df94A"
+      },
+      "reason": "uninsurable: generic compute will break a 52-bit rung within 24 h with probability 1. That is not a shortcut signal, so there is nothing to cover.",
+      "fallProbWithinTenor": 1,
+      "checks": [
+        {
+          "name": "rung open",
+          "ok": true,
+          "detail": "not solved on-chain"
+        },
+        {
+          "name": "tenor",
+          "ok": true,
+          "detail": "24 h (allowed 1 to 168 h)"
+        },
+        {
+          "name": "max payout",
+          "ok": true,
+          "detail": "0.5 HBAR (max 1 HBAR per policy)"
+        },
+        {
+          "name": "insurable",
+          "ok": false,
+          "detail": "P(fall within tenor) = 1 (max 0.5)"
+        },
+        {
+          "name": "total exposure",
+          "ok": true,
+          "detail": "0.00 HBAR open + 0.5 = 0.50 HBAR (max 3 HBAR)"
+        },
+        {
+          "name": "collateral",
+          "ok": true,
+          "detail": "3.00 HBAR free in the contract"
+        }
+      ],
+      "source": "agents/underwriter/cover.ts (same code as POST /api/cover/quote)"
+    }
+  ],
+  "claimChecks": [
+    {
+      "at": "2026-12-06T14:41:42.035Z",
+      "action": "claim",
+      "policyId": 0,
+      "reverted": true,
+      "reason": "not triggered",
+      "tx": "0xfc68df95280268d2c3f99f13259cbcb6e81b24ee329b55095491049f7f22532d",
+      "txLink": "https://hashscan.io/testnet/tx/0xfc68df95280268d2c3f99f13259cbcb6e81b24ee329b55095491049f7f22532d",
+      "mode": "sent on-chain"
+    }
+  ],
+  "abi": [
+    {
+      "inputs": [],
+      "name": "freeCollateral",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "policyId",
+          "type": "uint256"
+        }
+      ],
+      "name": "getPolicy",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "address",
+              "name": "holder",
+              "type": "address"
+            },
+            {
+              "internalType": "uint64",
+              "name": "expiry",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint64",
+              "name": "startedAt",
+              "type": "uint64"
+            },
+            {
+              "internalType": "enum BreakCover.Status",
+              "name": "status",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint256",
+              "name": "rungId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "payout",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "premium",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "quoteHash",
+              "type": "bytes32"
+            }
+          ],
+          "internalType": "struct BreakCover.Policy",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "locked",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "paidOut",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "policyCount",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "premiumsIn",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "policyId",
+          "type": "uint256"
+        }
+      ],
+      "name": "triggered",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        },
+        {
+          "internalType": "uint64",
+          "name": "",
+          "type": "uint64"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "updatedAt": "2026-12-06T14:41:42.038Z",
+  "disclaimer": "Testnet parametric contract on toy-sized curves. Not insurance. Says nothing about the security of secp256k1, BN254 or BLS12-381.",
+  "triggerRule": "Pays the holder iff Ladder.getRung(rungId).solvedAt != 0 and solvedAt <= expiry (read on-chain, no oracle, no human)."
+}
