@@ -1,0 +1,53 @@
+# Runs the underwriter's watch loop off any laptop. Each run watches the ladder every 15 s for about
+# 4.5 minutes; a new run is scheduled every 5 minutes (GitHub may start scheduled runs late).
+# State the loop writes (reports, funding and ledger cursors) is committed back so the next run continues.
+# Pushes do not deploy the website: the Vercel project is not connected to git.
+name: underwriter
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: underwriter
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            web/package-lock.json
+            agents/package-lock.json
+      - run: npm ci --no-audit --no-fund --ignore-scripts
+        working-directory: web
+      - run: npm ci --no-audit --no-fund
+        working-directory: agents
+      - name: Watch the ladder
+        working-directory: agents
+        env:
+          BP_UNDERWRITER_PRIVATE_KEY: ${{ secrets.BP_UNDERWRITER_PRIVATE_KEY }}
+          BP_UNDERWRITER_EVM_ADDRESS: ${{ secrets.BP_UNDERWRITER_EVM_ADDRESS }}
+          BP_BUYER_EVM_ADDRESS: ${{ secrets.BP_BUYER_EVM_ADDRESS }}
+          BP_UNDERWRITER_ACCOUNT_ID: "0.0.11763262"
+        run: npx tsx underwriter/loop.ts --watch --for 270
+      - name: Save state
+        if: always()
+        run: |
+          git add agents/underwriter/reports agents/underwriter/fund-state.json agents/underwriter/ledger-state.json web/lib/server/data
+          if git diff --cached --quiet; then echo "no state change"; exit 0; fi
+          git config user.name "breakpoint-underwriter"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "underwriter: state after scheduled run [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
+          exit 1

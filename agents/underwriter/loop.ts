@@ -3,6 +3,7 @@
 //   npx tsx underwriter/loop.ts --watch            poll every 15 s; reprice on new Solved; recycle feed revenue into bounties; ledger to HCS
 //   npx tsx underwriter/loop.ts --headline "..."   assess a headline and publish the decision (decline-reprice unless a rung was solved)
 //   npx tsx underwriter/loop.ts --buy-news         buy one fact from another team's agent (praeco, x402 on Hedera), assess it, publish
+//   npx tsx underwriter/loop.ts --watch --for 280  watch for 280 s, then exit (used by the GitHub Actions schedule)
 //   add --force to publish a fresh pricing report even with no change
 import { readLadder } from "./ladder.ts";
 import { assessLadder } from "./model.ts";
@@ -38,10 +39,13 @@ export async function pass(opts: { headline?: string; bought?: BoughtHeadline; f
   return out;
 }
 
-async function watch() {
-  console.log("underwriter watching ladder every 15 s");
+async function watch(forSeconds?: number) {
+  const until = forSeconds ? Date.now() + forSeconds * 1000 : Infinity;
+  console.log(`underwriter watching ladder every 15 s${forSeconds ? ` for ${forSeconds} s` : ""}`);
+  // A scheduled run lasts a few minutes, so publish the ledger summary about once an hour instead of every 40 ticks.
+  if (forSeconds && new Date().getUTCMinutes() < 5) await publishLedgerSummary({}).catch((e) => console.error("ledger summary error:", e?.message ?? e));
   let ticks = 0;
-  for (;;) {
+  while (Date.now() < until) {
     try {
       await pass();
       const pend = await pendingFeedRevenue();
@@ -50,14 +54,15 @@ async function watch() {
         console.log("revenue buys evidence:", JSON.stringify(f));
         if ((f as any).txHash) await publishLedgerSummary({ topUp: f });
       }
-      if (++ticks % 40 === 0) await publishLedgerSummary({});
+      if (!forSeconds && ++ticks % 40 === 0) await publishLedgerSummary({});
     } catch (e: any) { console.error("tick error:", e?.message ?? e); }
+    if (Date.now() + 15_000 >= until) break;
     await new Promise((r) => setTimeout(r, 15_000));
   }
 }
 
 if (process.argv[1]?.endsWith("loop.ts")) {
-  if (flag("--watch")) watch();
+  if (flag("--watch")) watch(val("--for") ? Number(val("--for")) : undefined).then(() => { if (val("--for")) process.exit(0); });
   else if (flag("--buy-news")) buyNews(val("--buy-news")?.startsWith("--") ? undefined : val("--buy-news")).then((b) => { console.log("bought input:", JSON.stringify({ text: b.text, source: b.source, paymentTx: b.paymentTx, hashscan: b.hashscan, tinybar: b.amountTinybar })); return pass({ bought: b, force: true }); }).then(() => process.exit(0)).catch((e) => { console.error(e); process.exit(1); });
   else pass({ headline: val("--headline"), force: flag("--force") }).then(() => process.exit(0)).catch((e) => { console.error(e); process.exit(1); });
 }
