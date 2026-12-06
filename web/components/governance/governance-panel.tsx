@@ -48,6 +48,10 @@ export function GovernancePanel() {
             on <ExtLink href={policy.target.etherscan}>{policy.target.name}</ExtLink>.
             The Owner signs the recipient into each transfer.
           </p>
+          <p className="mt-2 text-[12px] leading-relaxed text-ink-3">
+            The {policy.timeLockPeriodSeconds / 3600}-hour timelock applies to delayed execution.
+            The one-signature path used below executes immediately.
+          </p>
         </div>
       </Card>
 
