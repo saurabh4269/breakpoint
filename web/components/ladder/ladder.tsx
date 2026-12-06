@@ -39,7 +39,7 @@ export function Ladder() {
         sorted.map((r, i) => (
           <div key={r.rungId}>
             {i === frontierIdx ? <FrontierLine bits={r.bits} /> : null}
-            <RungRow rung={r} solved={rungHistory(events, r.rungId).solved} now={now} onOpen={() => setOpenId(r.rungId)} />
+            <RungRow rung={r} isFrontier={i === frontierIdx} solved={rungHistory(events, r.rungId).solved} now={now} onOpen={() => setOpenId(r.rungId)} />
           </div>
         ))
       )}
