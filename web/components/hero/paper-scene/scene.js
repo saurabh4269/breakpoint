@@ -6,11 +6,11 @@ import { paperTextures, paperMaterial, makeCard, prismFold, paperLights, enableS
 import { smootherstep } from './lib/paper-motion.js';
 
 const C = { mat: '#eeebe4', card: '#f6f3ec', cardB: '#e8e3d8', ink: '#2a221b', inkSoft: '#8c8172', red: '#d2412f', redDeep: '#b8321f', paperRed: '#e2402e', black: '#1c1712' };
-const S = 0.62;          // rung spacing
-const RAIL_X = 0.86;     // rail centre offset
-const RAIL_W = 0.2;
+const S = 0.6;          // rung spacing
+const RAIL_X = 1.3;     // rail centre offset
+const RAIL_W = 0.24;
 const RUNG_W = (RAIL_X - RAIL_W / 2) * 2 + 0.04;
-const RUNG_H = 0.28;
+const RUNG_H = 0.4;
 const LEAN = 0.16;       // the front frame leans back this much (radians)
 
 function monoFamily() {
@@ -77,7 +77,7 @@ export function mountLadderScene(stage, { rungs = [], reduce = false, onReady = 
     for (let i = 0; i <= 28; i++) { const a = 0.3 + (Math.PI * 2 - 0.6) * (i / 28); pts.push([Math.cos(a) * r, Math.sin(a) * r]); }
     pts.push([1.25, -0.1], [1.25, -0.3], [1.4, -0.3], [1.4, -0.1], [1.52, -0.1], [1.52, -0.26], [1.64, -0.26], [1.64, 0.1]);
     const key = card(pts, (P) => { P.fill(C.card); P.draw((g) => { g.strokeStyle = C.ink; g.lineWidth = 0.025; g.beginPath(); g.arc(-0.04, 0, 0.13, 0, 7); g.stroke(); printText(g, 'k', 0.82, 0.0, 0.16, C.ink, FONT); }); }, { seed: 7 });
-    key.rotation.x = -Math.PI / 2; key.rotation.z = 0.5; key.position.set(-2.4, 0.03, 1.5);
+    key.rotation.x = -Math.PI / 2; key.rotation.z = 0.35; key.position.set(-0.6, 0.03, 2.2);
     props.add(key);
   }
   const cube = (label, s, x, z, yaw, seed) => {
@@ -85,8 +85,8 @@ export function mountLadderScene(stage, { rungs = [], reduce = false, onReady = 
     const b = prismFold(rect(-s / 2, 0, s / 2, -s).map(([a, c]) => [a, c]), { h: s, roof: 'flat', paper, thickness: 0.04, edgeWidth: 0.03, center: true, seed, paints: { wall: [face, (P) => P.fill(C.cardB), face, (P) => P.fill(C.cardB)], roof: (P) => P.fill(C.cardB) } });
     b.position.set(x, 0, z); b.rotation.y = yaw; props.add(b);
   };
-  cube('128', 0.8, 2.4, -1.4, 0.35, 101);
-  cube('256', 0.62, 3.3, -0.2, -0.25, 111);
+  cube('128', 0.9, 2.9, -1.6, 0.35, 101);
+  cube('256', 0.7, 3.9, -0.3, -0.25, 111);
 
   // ---- the ladder (rebuilt when the live rungs change) -----------------------------------------------------------
   let ladder = null, hanging = [], frontierLight = null, ladderH = 4;
@@ -192,13 +192,13 @@ export function mountLadderScene(stage, { rungs = [], reduce = false, onReady = 
     const m = mobile(W, H);
     camera.aspect = W / H; camera.fov = m ? 30 : 24; camera.updateProjectionMatrix();
     const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-    const need = ladderH * (m ? 1.35 : 1.32);
-    view.dist = Math.max(need / (2 * t), (m ? 2.6 : 0) / (2 * t * camera.aspect) + need / (2 * t));
-    if (m && camera.aspect < 1) view.dist = Math.max(view.dist, (3.4 / camera.aspect) / (2 * t));
+    const need = ladderH * (m ? 1.18 : 1.3);
+    view.dist = need / (2 * t);
+    if (camera.aspect < 0.9) view.dist = Math.max(view.dist, (6 / camera.aspect) / (2 * t));
     view.pitch = m ? 0.34 : 0.3;
     const vh = 2 * view.dist * t, right = new THREE.Vector3(Math.cos(AZ), 0, -Math.sin(AZ));
     const shift = m ? 0 : vh * camera.aspect * 0.2;
-    view.tgt.set(0, ladderH * 0.5 - (m ? 0 : ladderH * 0.04), 0).addScaledVector(right, -shift);
+    view.tgt.set(0, ladderH * 0.52, 0).addScaledVector(right, -shift);
     focus.set(0, ladderH * 0.5, 0);
     post.o.hazeStart = view.dist + 8; post.o.hazeEnd = view.dist + 40; post.apply();
     renderer.setPixelRatio(pixelRatio(W, H)); renderer.setSize(W, H, false); post.setSize(W, H);
@@ -277,14 +277,14 @@ function matTexture(renderer, paper, FONT) {
   for (const [x, y] of [[-6, -6], [6, -6], [-6, 6], [6, 6], [-11, 0], [11, 0], [0, -11], [0, 9], [-3, 3]]) cross(cx + x * U, cy + y * U, U * 0.35);
   // the base mark under the ladder
   g.strokeStyle = 'rgba(210,65,47,.7)'; g.lineWidth = 3;
-  { const x = cx, y = cy + 0.2 * U, r = U * 0.5; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); g.beginPath(); g.moveTo(x - r * 1.7, y); g.lineTo(x - r * 0.6, y); g.moveTo(x + r * 0.6, y); g.lineTo(x + r * 1.7, y); g.stroke(); }
+  { const x = cx - 2.2 * U, y = cy + 1.2 * U, r = U * 0.4; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); g.beginPath(); g.moveTo(x - r * 1.7, y); g.lineTo(x - r * 0.6, y); g.moveTo(x + r * 0.6, y); g.lineTo(x + r * 1.7, y); g.stroke(); }
   g.fillStyle = 'rgba(42,33,26,.5)'; g.font = `${U * 0.3}px ${FONT}`;
   for (let i = -15; i <= 15; i += 5) if (i) { g.fillText(String(i), cx + i * U + 6, cy - 6); g.fillText(String(-i), cx + 6, cy + i * U - 6); }
   // pencil notes
   g.fillStyle = 'rgba(42,33,26,.62)'; g.font = `500 ${U * 0.42}px ${FONT}`;
-  g.save(); g.translate(cx - 4.6 * U, cy + 2.6 * U); g.rotate(-0.08); g.fillText('k·G = Q', 0, 0);
+  g.save(); g.translate(cx + 1.4 * U, cy + 2.9 * U); g.rotate(-0.06); g.fillText('k·G = Q', 0, 0);
   g.font = `${U * 0.26}px ${FONT}`; g.fillStyle = 'rgba(42,33,26,.5)'; g.fillText('find k, claim the bounty', 0, U * 0.5); g.restore();
-  g.save(); g.translate(cx + 1.6 * U, cy + 1.7 * U); g.rotate(0.04); g.font = `${U * 0.26}px ${FONT}`; g.fillStyle = 'rgba(42,33,26,.52)';
+  g.save(); g.translate(cx + 2.6 * U, cy + 0.9 * U); g.rotate(0.04); g.font = `${U * 0.26}px ${FONT}`; g.fillStyle = 'rgba(42,33,26,.52)';
   g.fillText('toy curves, one rung per key', 0, 0); g.fillStyle = 'rgba(210,65,47,.75)'; g.fillText('red = broken by plain compute', 0, U * 0.42); g.restore();
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
   return t;
