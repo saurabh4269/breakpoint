@@ -19,6 +19,7 @@ Method (see curves/README.md):
      use the prime subgroup of index 3 (#E = 3n) and G, Q are multiplied by 3.
   5. G and Q are derived exactly as Ladder.sol does it (try-and-increment from
      keccak256(abi.encodePacked(SEED, rungId, tag, ctr))) so anyone can cross-check.
+     Nobody was given k with k*G = Q, and the deployer could not choose Q.
 
 Usage: python3 curves/gen_params.py            # writes curves/params.json
 """
@@ -186,7 +187,8 @@ def find_rung(bits: int, b: int):
     rng = random.Random(int.from_bytes(SEED, "big") ^ bits ^ (b << 16))
     p = start + ((7 - start) % 12)
     while True:
-        if is_prime(p):
+        # b must be a non-residue for cofactor 1 (else (0, sqrt b) has order 3)
+        if (cofactor(b) > 1 or pow(b, (p - 1) // 2, p) == p - 1) and is_prime(p):
             n = curve_order(p, b, rng)
             if n and n != p and (cofactor(b) > 1 or n.bit_length() == bits):
                 return p, n
@@ -197,16 +199,21 @@ def main():
     out = {"seedString": SEED_STR, "seed": "0x" + SEED.hex(), "rungs": []}
     for rid, (bits, b) in enumerate(RUNGS):
         p, n = find_rung(bits, b)
-        h = cofactor(b)
+        h = 1
         gx, gy, gc = hash_to_curve(rid, b"G", p, b)
         qx, qy, qc = hash_to_curve(rid, b"Q", p, b)
-        if h > 1:  # cofactor clearing, mirrors Ladder.sol
+        if ec_mul(n, (gx, gy), p) is not None or ec_mul(n, (qx, qy), p) is not None:
+            # cofactor clearing (only b = 4 here), mirrors Ladder.sol
+            h = 3
             gx, gy = ec_mul(h, (gx, gy), p)
             qx, qy = ec_mul(h, (qx, qy), p)
-        assert ec_mul(n, (gx, gy), p) is None
+        # h stays 1 if both derived points already lie in the order-n subgroup
+        assert is_prime(n) and ec_mul(n, (gx, gy), p) is None and ec_mul(n, (qx, qy), p) is None
+        assert n > 4 * (isqrt(p) + 1)  # only one multiple of n fits in the Hasse interval
+        assert gx != qx
         out["rungs"].append({"rungId": rid, "bits": bits, "b": b, "shape": SHAPE[b],
                              "p": str(p), "n": str(n), "gx": str(gx), "gy": str(gy),
-                             "qx": str(qx), "qy": str(qy), "cofactor": h, "nBits": n.bit_length(),
+                             "qx": str(qx), "qy": str(qy), "cofactor": cofactor(b), "cofactorCleared": h > 1, "nBits": n.bit_length(),
                              "gCtr": gc, "qCtr": qc})
         print(f"rung {rid:2d}: {bits:3d}-bit b={b} p={p} n={n}", file=sys.stderr)
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "params.json")

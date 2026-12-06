@@ -24,8 +24,10 @@ Method:
 4. Keep `p` when `n` is prime (cofactor 1), `n ≠ p`, and `n` has the same bit length as `p`.
    Exception: for `b = 4`, `(0, 2)` is always a point of order 3, so a prime-order curve is impossible.
    That rung uses the prime subgroup of index 3 (`#E = 3n`, `n` ≈ 38.6 bits) and multiplies the derived
-   points by 3 (the contract does the same).
+   points by 3 (the contract does the same). BLS12-381 itself also uses a cofactor.
+   For `b = 7` and `b = 3` only primes where `b` is a quadratic non-residue can give prime order; others are skipped.
+6. Checks: `n` prime, `n·G = n·Q = O`, and `n > 4√p` so `n` is the only multiple of itself in the Hasse interval.
 5. `G` and `Q` are derived on-chain by `Ladder.sol` (try-and-increment on
-   `keccak256(abi.encodePacked(SEED, rungId, tag, ctr))`, `tag` = `"G"`/`"Q"`, even `y`), so nobody,
-   including the deployer, knows `k` with `k·G = Q`. `params.json` repeats them for cross-checking;
+   `keccak256(abi.encodePacked(SEED, rungId, tag, ctr))`, `tag` = `"G"`/`"Q"`, even `y`), so nobody was
+   given `k` with `k·G = Q` and the deployer could not choose `Q`. `params.json` repeats them for cross-checking;
    `keccak.py` is a pure-Python Keccak-256.

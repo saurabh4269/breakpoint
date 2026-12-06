@@ -14,6 +14,7 @@
       "qx": "105377499",
       "qy": "1626948272",
       "cofactor": 1,
+      "cofactorCleared": false,
       "nBits": 32,
       "gCtr": 1,
       "qCtr": 0
@@ -30,6 +31,7 @@
       "qx": "28566199546",
       "qy": "14516186450",
       "cofactor": 1,
+      "cofactorCleared": false,
       "nBits": 36,
       "gCtr": 1,
       "qCtr": 0
@@ -46,6 +48,7 @@
       "qx": "467364226728",
       "qy": "527477403360",
       "cofactor": 1,
+      "cofactorCleared": false,
       "nBits": 40,
       "gCtr": 0,
       "qCtr": 0
@@ -62,6 +65,7 @@
       "qx": "3772021671909",
       "qy": "11178442253892",
       "cofactor": 1,
+      "cofactorCleared": false,
       "nBits": 44,
       "gCtr": 0,
       "qCtr": 0
@@ -78,6 +82,7 @@
       "qx": "28508700709725",
       "qy": "37160281240996",
       "cofactor": 1,
+      "cofactorCleared": false,
       "nBits": 48,
       "gCtr": 2,
       "qCtr": 2
@@ -94,6 +99,7 @@
       "qx": "2866532410113471",
       "qy": "1238200093867834",
       "cofactor": 1,
+      "cofactorCleared": false,
       "nBits": 52,
       "gCtr": 0,
       "qCtr": 0
@@ -110,6 +116,7 @@
       "qx": "670022515121",
       "qy": "727819283808",
       "cofactor": 1,
+      "cofactorCleared": false,
       "nBits": 40,
       "gCtr": 0,
       "qCtr": 3
@@ -121,11 +128,12 @@
       "shape": "BLS12-381-shaped",
       "p": "643925855827",
       "n": "214641921049",
-      "gx": "548742487585",
-      "gy": "480849190575",
-      "qx": "120971453891",
-      "qy": "363726857255",
+      "gx": "377734857428",
+      "gy": "402752125428",
+      "qx": "251249540725",
+      "qy": "194954532782",
       "cofactor": 3,
+      "cofactorCleared": false,
       "nBits": 38,
       "gCtr": 0,
       "qCtr": 2
@@ -142,6 +150,7 @@
       "qx": "38060386963382044",
       "qy": "460604222658500",
       "cofactor": 1,
+      "cofactorCleared": false,
       "nBits": 56,
       "gCtr": 0,
       "qCtr": 1
@@ -158,6 +167,7 @@
       "qx": "8621101514596793650",
       "qy": "8773887250515848274",
       "cofactor": 1,
+      "cofactorCleared": false,
       "nBits": 64,
       "gCtr": 1,
       "qCtr": 0
@@ -174,6 +184,7 @@
       "qx": "3401090766452159606145",
       "qy": "3026184544745241273394",
       "cofactor": 1,
+      "cofactorCleared": false,
       "nBits": 72,
       "gCtr": 0,
       "qCtr": 2
@@ -190,6 +201,7 @@
       "qx": "59882680732037437741863",
       "qy": "676044350219387713132622",
       "cofactor": 1,
+      "cofactorCleared": false,
       "nBits": 80,
       "gCtr": 1,
       "qCtr": 0
@@ -206,6 +218,7 @@
       "qx": "36321461142244049652869407183",
       "qy": "33093521156925198146750775154",
       "cofactor": 1,
+      "cofactorCleared": false,
       "nBits": 96,
       "gCtr": 2,
       "qCtr": 1
@@ -222,6 +235,7 @@
       "qx": "1445629657559598535685343755820132",
       "qy": "3266967624245371921664515859198436",
       "cofactor": 1,
+      "cofactorCleared": false,
       "nBits": 112,
       "gCtr": 0,
       "qCtr": 0
@@ -238,6 +252,7 @@
       "qx": "165212267561547426091679804338200940165",
       "qy": "161276311672694467057254582361708423952",
       "cofactor": 1,
+      "cofactorCleared": false,
       "nBits": 128,
       "gCtr": 1,
       "qCtr": 1
