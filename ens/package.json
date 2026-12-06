@@ -1,0 +1,14 @@
+{
+  "name": "breakpoint-ens",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "register": "node register.mjs",
+    "records": "node set-records.mjs",
+    "verify": "node verify.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "viem": "^2.58.10"
+  }
+}

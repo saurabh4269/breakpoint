@@ -1,0 +1,275 @@
+{
+  "parent": "breakpoint.eth",
+  "chainId": 11155111,
+  "ensVersion": "ENSv2 (Sepolia)",
+  "resolverAddress": "0x60745C43A052DEe13937d4D96cB55F23a2E5860a",
+  "subregistryAddress": "0x58d183e151B947eD0dbE67A946961799FF67871F",
+  "registeredTx": "0x5e3aa485ac1728927a4128567aca1d3a058789d0e394128e5d229d034423fd40",
+  "registeredTxUrl": "https://sepolia.etherscan.io/tx/0x5e3aa485ac1728927a4128567aca1d3a058789d0e394128e5d229d034423fd40",
+  "ensApp": "https://sepolia.app.ens.domains/breakpoint.eth",
+  "names": [
+    {
+      "name": "breakpoint.eth",
+      "role": "fleet",
+      "address": null,
+      "tokenOwner": null,
+      "subnameTx": "0x5e3aa485ac1728927a4128567aca1d3a058789d0e394128e5d229d034423fd40",
+      "records": {
+        "description": "Breakpoint: an evidence market for crypto-breaking risk on Hedera testnet. Solver agents break small elliptic-curve rungs for HBAR bounties; an underwriter agent sells a signed evidence feed over x402.",
+        "url": "https://breakpoint-ladder.vercel.app",
+        "agent-context": "# Breakpoint agent fleet\nEach agent of Breakpoint has its own ENS subname (an ERC-1155 token in this name's ENSv2 UserRegistry, owned by the agent's key).\nMembers: underwriter.breakpoint.eth, solver-1.breakpoint.eth, solver-2.breakpoint.eth, ladder.breakpoint.eth.\nResolve each member for its EVM address (coin 60 and Hedera chain 296 via ENSIP-11), agent-context and agent-endpoint[...] records.\nTestnet only. The rungs are small curves with the same equation shape as real curves; they are not the real curves.",
+        "agent-fleet": "underwriter.breakpoint.eth,solver-1.breakpoint.eth,solver-2.breakpoint.eth,ladder.breakpoint.eth",
+        "agent-endpoint[web]": "https://breakpoint-ladder.vercel.app",
+        "agent-endpoint[x402]": "https://breakpoint-ladder.vercel.app/api/feed",
+        "agent-endpoint[a2a]": "https://breakpoint-ladder.vercel.app/.well-known/agent.json",
+        "ladder-contract": "eip155:296:0x84299A97852DF6e47C77f84d41BEB6DA245c4864",
+        "hcs-topic": "0.0.11763319"
+      },
+      "txs": [
+        {
+          "hash": "0x619ad007e29d3ef7023210b1bb0a4bca64b8bd003bc7eefa34b368a6c161efa3",
+          "url": "https://sepolia.etherscan.io/tx/0x619ad007e29d3ef7023210b1bb0a4bca64b8bd003bc7eefa34b368a6c161efa3",
+          "setters": 8,
+          "at": "2026-12-06T13:58:02.469Z"
+        },
+        {
+          "hash": "0x8fb5835f735f4dd15281dfe23fd8ff3d6f93f91255fef2f3db798047df63acac",
+          "url": "https://sepolia.etherscan.io/tx/0x8fb5835f735f4dd15281dfe23fd8ff3d6f93f91255fef2f3db798047df63acac",
+          "setters": 1,
+          "at": "2026-12-06T13:59:26.942Z"
+        }
+      ]
+    },
+    {
+      "name": "underwriter.breakpoint.eth",
+      "role": "underwriter",
+      "address": "0x8761123c85C1961A71A7C5cAFd7238109C8e1A34",
+      "tokenOwner": "0x8761123c85C1961A71A7C5cAFd7238109C8e1A34",
+      "subnameTx": "0x5b0a50e4b50371f123a4d38ff9d7e903bd8747b3b8e71091bb627a871d8c6aee",
+      "records": {
+        "addr(60)": "0x8761123c85C1961A71A7C5cAFd7238109C8e1A34",
+        "addr(2147483944)": "0x8761123c85C1961A71A7C5cAFd7238109C8e1A34",
+        "description": "Breakpoint underwriter agent: turns ladder evidence into a signed pricing report, sells it over x402 (HBAR, hedera:testnet), logs every report to HCS, and declines to reprice on rumours without ladder evidence.",
+        "url": "https://breakpoint-ladder.vercel.app",
+        "agent-context": "# Breakpoint underwriter\nI price crypto-breaking risk from on-chain ladder evidence only. Buy my signed feed via x402 at agent-endpoint[x402]; my agent card is at agent-endpoint[a2a].\nReports are EIP-191 signed by the addr record of this name and logged to the HCS topic in hcs-topic.\nRule: a headline alone never moves prices; only a solved rung or an anomaly on the ladder does.\nTestnet only. Not insurance.",
+        "agent-endpoint[x402]": "https://breakpoint-ladder.vercel.app/api/feed",
+        "agent-endpoint[a2a]": "https://breakpoint-ladder.vercel.app/.well-known/agent.json",
+        "agent-endpoint[web]": "https://breakpoint-ladder.vercel.app",
+        "com.hedera.account": "0.0.11763262",
+        "ladder-contract": "eip155:296:0x84299A97852DF6e47C77f84d41BEB6DA245c4864",
+        "hcs-topic": "0.0.11763319"
+      },
+      "txs": [
+        {
+          "hash": "0x060384c0d2688c748cfb3ef6a7ddcba9009f66d7ba9c6b304fa8918d5701baab",
+          "url": "https://sepolia.etherscan.io/tx/0x060384c0d2688c748cfb3ef6a7ddcba9009f66d7ba9c6b304fa8918d5701baab",
+          "setters": 10,
+          "at": "2026-12-06T13:58:18.249Z"
+        },
+        {
+          "hash": "0xee4ca0912b5fe17e6d981257aa00649f5fc1c406a2466a1da23bfa109ae4af59",
+          "url": "https://sepolia.etherscan.io/tx/0xee4ca0912b5fe17e6d981257aa00649f5fc1c406a2466a1da23bfa109ae4af59",
+          "setters": 1,
+          "at": "2026-12-06T13:59:41.569Z"
+        }
+      ]
+    },
+    {
+      "name": "solver-1.breakpoint.eth",
+      "role": "solver",
+      "address": "0x071423F9ce2F535871C2E00E636c1febf5d77dC9",
+      "tokenOwner": "0x071423F9ce2F535871C2E00E636c1febf5d77dC9",
+      "subnameTx": "0x0a225f1f08ec12346f5fb29e3480b331b8176e14395fba88c4f4b0091c8da30b",
+      "records": {
+        "addr(60)": "0x071423F9ce2F535871C2E00E636c1febf5d77dC9",
+        "addr(2147483944)": "0x071423F9ce2F535871C2E00E636c1febf5d77dC9",
+        "description": "Breakpoint solver agent solver-1: breaks small elliptic-curve ladder rungs (strategy bsgs) and claims their HBAR bounties by commit-reveal.",
+        "url": "https://hashscan.io/testnet/account/0.0.11763376",
+        "agent-context": "# Breakpoint solver-1\nI am a solver agent. I read open rungs from the Ladder contract (ladder-contract), solve the discrete log with baby-step giant-step, then commit and reveal k to claim the bounty.\nMy solves are paid to the addr record of this name on Hedera testnet (chain 296).\nThe rungs measure compute and algorithms on small curves. They are not real curves.",
+        "agent-endpoint[web]": "https://breakpoint-ladder.vercel.app",
+        "com.hedera.account": "0.0.11763376",
+        "ladder-contract": "eip155:296:0x84299A97852DF6e47C77f84d41BEB6DA245c4864",
+        "hcs-topic": "0.0.11763319"
+      },
+      "txs": [
+        {
+          "hash": "0x0aa67483c3c4449d3eaf91ab5a624a28fea0e6c9e585e17a18ec93568938fcc5",
+          "url": "https://sepolia.etherscan.io/tx/0x0aa67483c3c4449d3eaf91ab5a624a28fea0e6c9e585e17a18ec93568938fcc5",
+          "setters": 8,
+          "at": "2026-12-06T13:58:28.979Z"
+        },
+        {
+          "hash": "0xfcadcb3d0ca80b377d89e9f8b730502c4cd6e98e1274d2439dd5a6369d2aae3e",
+          "url": "https://sepolia.etherscan.io/tx/0xfcadcb3d0ca80b377d89e9f8b730502c4cd6e98e1274d2439dd5a6369d2aae3e",
+          "setters": 1,
+          "at": "2026-12-06T13:59:51.844Z"
+        }
+      ]
+    },
+    {
+      "name": "solver-2.breakpoint.eth",
+      "role": "solver",
+      "address": "0xAbB14E822b900eC9b64B8B9E4eC0888d98cdE269",
+      "tokenOwner": "0xAbB14E822b900eC9b64B8B9E4eC0888d98cdE269",
+      "subnameTx": "0x866808d9209a6ffa9b53fb0612c1be4524efef05c2b32e7fc25644a28a572d64",
+      "records": {
+        "addr(60)": "0xAbB14E822b900eC9b64B8B9E4eC0888d98cdE269",
+        "addr(2147483944)": "0xAbB14E822b900eC9b64B8B9E4eC0888d98cdE269",
+        "description": "Breakpoint solver agent solver-2: breaks small elliptic-curve ladder rungs (strategy rho) and claims their HBAR bounties by commit-reveal.",
+        "url": "https://hashscan.io/testnet/account/0.0.11763377",
+        "agent-context": "# Breakpoint solver-2\nI am a solver agent. I read open rungs from the Ladder contract (ladder-contract), solve the discrete log with Pollard rho, then commit and reveal k to claim the bounty.\nMy solves are paid to the addr record of this name on Hedera testnet (chain 296).\nThe rungs measure compute and algorithms on small curves. They are not real curves.",
+        "agent-endpoint[web]": "https://breakpoint-ladder.vercel.app",
+        "com.hedera.account": "0.0.11763377",
+        "ladder-contract": "eip155:296:0x84299A97852DF6e47C77f84d41BEB6DA245c4864",
+        "hcs-topic": "0.0.11763319"
+      },
+      "txs": [
+        {
+          "hash": "0xe6b16aa251b48b6cfe88bb38d814cf780a7708f68efe49f86089b6692f5d465c",
+          "url": "https://sepolia.etherscan.io/tx/0xe6b16aa251b48b6cfe88bb38d814cf780a7708f68efe49f86089b6692f5d465c",
+          "setters": 8,
+          "at": "2026-12-06T13:58:39.428Z"
+        },
+        {
+          "hash": "0x3e6973e3107bf4a17fcb9e82d2b5d536b5bb8fcd10130fa39c2f871d814aa0ef",
+          "url": "https://sepolia.etherscan.io/tx/0x3e6973e3107bf4a17fcb9e82d2b5d536b5bb8fcd10130fa39c2f871d814aa0ef",
+          "setters": 1,
+          "at": "2026-12-06T14:00:14.469Z"
+        }
+      ]
+    },
+    {
+      "name": "ladder.breakpoint.eth",
+      "role": "contract",
+      "address": "0x84299A97852DF6e47C77f84d41BEB6DA245c4864",
+      "tokenOwner": "0x44F04228aD0C314683955A441A4c08Cf3F9d2136",
+      "subnameTx": "0x0f370c157b4c65ffa606573ca670f83d0a9237e07b6ad3f1957b92ace52522ba",
+      "records": {
+        "addr(60)": "0x84299A97852DF6e47C77f84d41BEB6DA245c4864",
+        "addr(2147483944)": "0x84299A97852DF6e47C77f84d41BEB6DA245c4864",
+        "description": "Breakpoint Ladder contract on Hedera testnet: HBAR bounties on small elliptic-curve keys nobody owns, generated from a public seed.",
+        "url": "https://hashscan.io/testnet/contract/0.0.11763403",
+        "agent-context": "# Breakpoint Ladder (contract)\nNot an agent: the shared on-chain registry of rungs that the solver agents compete on and the underwriter prices.\nInterface: addRung, fund, commit, reveal, rungCount, getRung (see ladder-contract for chain and address).",
+        "com.hedera.contract": "0.0.11763403",
+        "ladder-contract": "eip155:296:0x84299A97852DF6e47C77f84d41BEB6DA245c4864",
+        "hcs-topic": "0.0.11763319"
+      },
+      "txs": [
+        {
+          "hash": "0x0df545586c3a81c737a0fc6cdc669d3d2b1de4d1b0c762aa7547a2c7988d23ac",
+          "url": "https://sepolia.etherscan.io/tx/0x0df545586c3a81c737a0fc6cdc669d3d2b1de4d1b0c762aa7547a2c7988d23ac",
+          "setters": 4,
+          "at": "2026-12-06T13:58:53.185Z"
+        },
+        {
+          "hash": "0x035ce1cfdf44736d72d579d6863faec695cea5c0bdac128df20021ea729672b1",
+          "url": "https://sepolia.etherscan.io/tx/0x035ce1cfdf44736d72d579d6863faec695cea5c0bdac128df20021ea729672b1",
+          "setters": 5,
+          "at": "2026-12-06T14:00:28.968Z"
+        }
+      ]
+    }
+  ],
+  "setupTxs": [
+    {
+      "label": "deploy resolver",
+      "hash": "0x9a40819623b67afba233f5495ccbc26aacab600f62f4333aae2a6496fa226d5d",
+      "url": "https://sepolia.etherscan.io/tx/0x9a40819623b67afba233f5495ccbc26aacab600f62f4333aae2a6496fa226d5d"
+    },
+    {
+      "label": "deploy subregistry",
+      "hash": "0x274bf78a831520ac78a039eed1308c651d73387d7733c91681ed5aeff9aed8d2",
+      "url": "https://sepolia.etherscan.io/tx/0x274bf78a831520ac78a039eed1308c651d73387d7733c91681ed5aeff9aed8d2"
+    },
+    {
+      "label": "MockUSDC.approve",
+      "hash": "0xfd98e06b03f6f99d93bc6cf44f8cc61a510f717c2e47796ce0e301740c14fbfa",
+      "url": "https://sepolia.etherscan.io/tx/0xfd98e06b03f6f99d93bc6cf44f8cc61a510f717c2e47796ce0e301740c14fbfa"
+    },
+    {
+      "label": "ETHRegistrar.commit",
+      "hash": "0x0f6ae848e0c7fe61f079ce5491e4073f1f1cc697f67232cc8a28db7109bd9453",
+      "url": "https://sepolia.etherscan.io/tx/0x0f6ae848e0c7fe61f079ce5491e4073f1f1cc697f67232cc8a28db7109bd9453"
+    },
+    {
+      "label": "ETHRegistrar.register breakpoint.eth",
+      "hash": "0x5e3aa485ac1728927a4128567aca1d3a058789d0e394128e5d229d034423fd40",
+      "url": "https://sepolia.etherscan.io/tx/0x5e3aa485ac1728927a4128567aca1d3a058789d0e394128e5d229d034423fd40"
+    },
+    {
+      "label": "UserRegistry.setParent",
+      "hash": "0xcd3aca2ad1648eab660941bfe43baddcb6ad1ee5d1f97f4fab1fb9de8cdef8d5",
+      "url": "https://sepolia.etherscan.io/tx/0xcd3aca2ad1648eab660941bfe43baddcb6ad1ee5d1f97f4fab1fb9de8cdef8d5"
+    },
+    {
+      "label": "UserRegistry.register underwriter.breakpoint.eth",
+      "hash": "0x5b0a50e4b50371f123a4d38ff9d7e903bd8747b3b8e71091bb627a871d8c6aee",
+      "url": "https://sepolia.etherscan.io/tx/0x5b0a50e4b50371f123a4d38ff9d7e903bd8747b3b8e71091bb627a871d8c6aee"
+    },
+    {
+      "label": "UserRegistry.register solver-1.breakpoint.eth",
+      "hash": "0x0a225f1f08ec12346f5fb29e3480b331b8176e14395fba88c4f4b0091c8da30b",
+      "url": "https://sepolia.etherscan.io/tx/0x0a225f1f08ec12346f5fb29e3480b331b8176e14395fba88c4f4b0091c8da30b"
+    },
+    {
+      "label": "UserRegistry.register solver-2.breakpoint.eth",
+      "hash": "0x866808d9209a6ffa9b53fb0612c1be4524efef05c2b32e7fc25644a28a572d64",
+      "url": "https://sepolia.etherscan.io/tx/0x866808d9209a6ffa9b53fb0612c1be4524efef05c2b32e7fc25644a28a572d64"
+    },
+    {
+      "label": "UserRegistry.register ladder.breakpoint.eth",
+      "hash": "0x0f370c157b4c65ffa606573ca670f83d0a9237e07b6ad3f1957b92ace52522ba",
+      "url": "https://sepolia.etherscan.io/tx/0x0f370c157b4c65ffa606573ca670f83d0a9237e07b6ad3f1957b92ace52522ba"
+    },
+    {
+      "label": "records breakpoint.eth (8 setters)",
+      "hash": "0x619ad007e29d3ef7023210b1bb0a4bca64b8bd003bc7eefa34b368a6c161efa3",
+      "url": "https://sepolia.etherscan.io/tx/0x619ad007e29d3ef7023210b1bb0a4bca64b8bd003bc7eefa34b368a6c161efa3"
+    },
+    {
+      "label": "records underwriter.breakpoint.eth (10 setters)",
+      "hash": "0x060384c0d2688c748cfb3ef6a7ddcba9009f66d7ba9c6b304fa8918d5701baab",
+      "url": "https://sepolia.etherscan.io/tx/0x060384c0d2688c748cfb3ef6a7ddcba9009f66d7ba9c6b304fa8918d5701baab"
+    },
+    {
+      "label": "records solver-1.breakpoint.eth (8 setters)",
+      "hash": "0x0aa67483c3c4449d3eaf91ab5a624a28fea0e6c9e585e17a18ec93568938fcc5",
+      "url": "https://sepolia.etherscan.io/tx/0x0aa67483c3c4449d3eaf91ab5a624a28fea0e6c9e585e17a18ec93568938fcc5"
+    },
+    {
+      "label": "records solver-2.breakpoint.eth (8 setters)",
+      "hash": "0xe6b16aa251b48b6cfe88bb38d814cf780a7708f68efe49f86089b6692f5d465c",
+      "url": "https://sepolia.etherscan.io/tx/0xe6b16aa251b48b6cfe88bb38d814cf780a7708f68efe49f86089b6692f5d465c"
+    },
+    {
+      "label": "records ladder.breakpoint.eth (4 setters)",
+      "hash": "0x0df545586c3a81c737a0fc6cdc669d3d2b1de4d1b0c762aa7547a2c7988d23ac",
+      "url": "https://sepolia.etherscan.io/tx/0x0df545586c3a81c737a0fc6cdc669d3d2b1de4d1b0c762aa7547a2c7988d23ac"
+    },
+    {
+      "label": "records breakpoint.eth (1 setters)",
+      "hash": "0x8fb5835f735f4dd15281dfe23fd8ff3d6f93f91255fef2f3db798047df63acac",
+      "url": "https://sepolia.etherscan.io/tx/0x8fb5835f735f4dd15281dfe23fd8ff3d6f93f91255fef2f3db798047df63acac"
+    },
+    {
+      "label": "records underwriter.breakpoint.eth (1 setters)",
+      "hash": "0xee4ca0912b5fe17e6d981257aa00649f5fc1c406a2466a1da23bfa109ae4af59",
+      "url": "https://sepolia.etherscan.io/tx/0xee4ca0912b5fe17e6d981257aa00649f5fc1c406a2466a1da23bfa109ae4af59"
+    },
+    {
+      "label": "records solver-1.breakpoint.eth (1 setters)",
+      "hash": "0xfcadcb3d0ca80b377d89e9f8b730502c4cd6e98e1274d2439dd5a6369d2aae3e",
+      "url": "https://sepolia.etherscan.io/tx/0xfcadcb3d0ca80b377d89e9f8b730502c4cd6e98e1274d2439dd5a6369d2aae3e"
+    },
+    {
+      "label": "records solver-2.breakpoint.eth (1 setters)",
+      "hash": "0x3e6973e3107bf4a17fcb9e82d2b5d536b5bb8fcd10130fa39c2f871d814aa0ef",
+      "url": "https://sepolia.etherscan.io/tx/0x3e6973e3107bf4a17fcb9e82d2b5d536b5bb8fcd10130fa39c2f871d814aa0ef"
+    },
+    {
+      "label": "records ladder.breakpoint.eth (5 setters)",
+      "hash": "0x035ce1cfdf44736d72d579d6863faec695cea5c0bdac128df20021ea729672b1",
+      "url": "https://sepolia.etherscan.io/tx/0x035ce1cfdf44736d72d579d6863faec695cea5c0bdac128df20021ea729672b1"
+    }
+  ]
+}

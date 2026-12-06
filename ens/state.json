@@ -1,0 +1,128 @@
+{
+  "txs": [
+    {
+      "label": "deploy resolver",
+      "hash": "0x9a40819623b67afba233f5495ccbc26aacab600f62f4333aae2a6496fa226d5d",
+      "url": "https://sepolia.etherscan.io/tx/0x9a40819623b67afba233f5495ccbc26aacab600f62f4333aae2a6496fa226d5d"
+    },
+    {
+      "label": "deploy subregistry",
+      "hash": "0x274bf78a831520ac78a039eed1308c651d73387d7733c91681ed5aeff9aed8d2",
+      "url": "https://sepolia.etherscan.io/tx/0x274bf78a831520ac78a039eed1308c651d73387d7733c91681ed5aeff9aed8d2"
+    },
+    {
+      "label": "MockUSDC.approve",
+      "hash": "0xfd98e06b03f6f99d93bc6cf44f8cc61a510f717c2e47796ce0e301740c14fbfa",
+      "url": "https://sepolia.etherscan.io/tx/0xfd98e06b03f6f99d93bc6cf44f8cc61a510f717c2e47796ce0e301740c14fbfa"
+    },
+    {
+      "label": "ETHRegistrar.commit",
+      "hash": "0x0f6ae848e0c7fe61f079ce5491e4073f1f1cc697f67232cc8a28db7109bd9453",
+      "url": "https://sepolia.etherscan.io/tx/0x0f6ae848e0c7fe61f079ce5491e4073f1f1cc697f67232cc8a28db7109bd9453"
+    },
+    {
+      "label": "ETHRegistrar.register breakpoint.eth",
+      "hash": "0x5e3aa485ac1728927a4128567aca1d3a058789d0e394128e5d229d034423fd40",
+      "url": "https://sepolia.etherscan.io/tx/0x5e3aa485ac1728927a4128567aca1d3a058789d0e394128e5d229d034423fd40"
+    },
+    {
+      "label": "UserRegistry.setParent",
+      "hash": "0xcd3aca2ad1648eab660941bfe43baddcb6ad1ee5d1f97f4fab1fb9de8cdef8d5",
+      "url": "https://sepolia.etherscan.io/tx/0xcd3aca2ad1648eab660941bfe43baddcb6ad1ee5d1f97f4fab1fb9de8cdef8d5"
+    },
+    {
+      "label": "UserRegistry.register underwriter.breakpoint.eth",
+      "hash": "0x5b0a50e4b50371f123a4d38ff9d7e903bd8747b3b8e71091bb627a871d8c6aee",
+      "url": "https://sepolia.etherscan.io/tx/0x5b0a50e4b50371f123a4d38ff9d7e903bd8747b3b8e71091bb627a871d8c6aee"
+    },
+    {
+      "label": "UserRegistry.register solver-1.breakpoint.eth",
+      "hash": "0x0a225f1f08ec12346f5fb29e3480b331b8176e14395fba88c4f4b0091c8da30b",
+      "url": "https://sepolia.etherscan.io/tx/0x0a225f1f08ec12346f5fb29e3480b331b8176e14395fba88c4f4b0091c8da30b"
+    },
+    {
+      "label": "UserRegistry.register solver-2.breakpoint.eth",
+      "hash": "0x866808d9209a6ffa9b53fb0612c1be4524efef05c2b32e7fc25644a28a572d64",
+      "url": "https://sepolia.etherscan.io/tx/0x866808d9209a6ffa9b53fb0612c1be4524efef05c2b32e7fc25644a28a572d64"
+    },
+    {
+      "label": "UserRegistry.register ladder.breakpoint.eth",
+      "hash": "0x0f370c157b4c65ffa606573ca670f83d0a9237e07b6ad3f1957b92ace52522ba",
+      "url": "https://sepolia.etherscan.io/tx/0x0f370c157b4c65ffa606573ca670f83d0a9237e07b6ad3f1957b92ace52522ba"
+    },
+    {
+      "label": "records breakpoint.eth (8 setters)",
+      "hash": "0x619ad007e29d3ef7023210b1bb0a4bca64b8bd003bc7eefa34b368a6c161efa3",
+      "url": "https://sepolia.etherscan.io/tx/0x619ad007e29d3ef7023210b1bb0a4bca64b8bd003bc7eefa34b368a6c161efa3"
+    },
+    {
+      "label": "records underwriter.breakpoint.eth (10 setters)",
+      "hash": "0x060384c0d2688c748cfb3ef6a7ddcba9009f66d7ba9c6b304fa8918d5701baab",
+      "url": "https://sepolia.etherscan.io/tx/0x060384c0d2688c748cfb3ef6a7ddcba9009f66d7ba9c6b304fa8918d5701baab"
+    },
+    {
+      "label": "records solver-1.breakpoint.eth (8 setters)",
+      "hash": "0x0aa67483c3c4449d3eaf91ab5a624a28fea0e6c9e585e17a18ec93568938fcc5",
+      "url": "https://sepolia.etherscan.io/tx/0x0aa67483c3c4449d3eaf91ab5a624a28fea0e6c9e585e17a18ec93568938fcc5"
+    },
+    {
+      "label": "records solver-2.breakpoint.eth (8 setters)",
+      "hash": "0xe6b16aa251b48b6cfe88bb38d814cf780a7708f68efe49f86089b6692f5d465c",
+      "url": "https://sepolia.etherscan.io/tx/0xe6b16aa251b48b6cfe88bb38d814cf780a7708f68efe49f86089b6692f5d465c"
+    },
+    {
+      "label": "records ladder.breakpoint.eth (4 setters)",
+      "hash": "0x0df545586c3a81c737a0fc6cdc669d3d2b1de4d1b0c762aa7547a2c7988d23ac",
+      "url": "https://sepolia.etherscan.io/tx/0x0df545586c3a81c737a0fc6cdc669d3d2b1de4d1b0c762aa7547a2c7988d23ac"
+    },
+    {
+      "label": "records breakpoint.eth (1 setters)",
+      "hash": "0x8fb5835f735f4dd15281dfe23fd8ff3d6f93f91255fef2f3db798047df63acac",
+      "url": "https://sepolia.etherscan.io/tx/0x8fb5835f735f4dd15281dfe23fd8ff3d6f93f91255fef2f3db798047df63acac"
+    },
+    {
+      "label": "records underwriter.breakpoint.eth (1 setters)",
+      "hash": "0xee4ca0912b5fe17e6d981257aa00649f5fc1c406a2466a1da23bfa109ae4af59",
+      "url": "https://sepolia.etherscan.io/tx/0xee4ca0912b5fe17e6d981257aa00649f5fc1c406a2466a1da23bfa109ae4af59"
+    },
+    {
+      "label": "records solver-1.breakpoint.eth (1 setters)",
+      "hash": "0xfcadcb3d0ca80b377d89e9f8b730502c4cd6e98e1274d2439dd5a6369d2aae3e",
+      "url": "https://sepolia.etherscan.io/tx/0xfcadcb3d0ca80b377d89e9f8b730502c4cd6e98e1274d2439dd5a6369d2aae3e"
+    },
+    {
+      "label": "records solver-2.breakpoint.eth (1 setters)",
+      "hash": "0x3e6973e3107bf4a17fcb9e82d2b5d536b5bb8fcd10130fa39c2f871d814aa0ef",
+      "url": "https://sepolia.etherscan.io/tx/0x3e6973e3107bf4a17fcb9e82d2b5d536b5bb8fcd10130fa39c2f871d814aa0ef"
+    },
+    {
+      "label": "records ladder.breakpoint.eth (5 setters)",
+      "hash": "0x035ce1cfdf44736d72d579d6863faec695cea5c0bdac128df20021ea729672b1",
+      "url": "https://sepolia.etherscan.io/tx/0x035ce1cfdf44736d72d579d6863faec695cea5c0bdac128df20021ea729672b1"
+    }
+  ],
+  "resolver": "0x60745C43A052DEe13937d4D96cB55F23a2E5860a",
+  "subregistry": "0x58d183e151B947eD0dbE67A946961799FF67871F",
+  "label": "breakpoint",
+  "parent": "breakpoint.eth",
+  "registeredTx": "0x5e3aa485ac1728927a4128567aca1d3a058789d0e394128e5d229d034423fd40",
+  "parentSet": true,
+  "subnames": {
+    "underwriter": {
+      "owner": "0x8761123c85C1961A71A7C5cAFd7238109C8e1A34",
+      "tx": "0x5b0a50e4b50371f123a4d38ff9d7e903bd8747b3b8e71091bb627a871d8c6aee"
+    },
+    "solver-1": {
+      "owner": "0x071423F9ce2F535871C2E00E636c1febf5d77dC9",
+      "tx": "0x0a225f1f08ec12346f5fb29e3480b331b8176e14395fba88c4f4b0091c8da30b"
+    },
+    "solver-2": {
+      "owner": "0xAbB14E822b900eC9b64B8B9E4eC0888d98cdE269",
+      "tx": "0x866808d9209a6ffa9b53fb0612c1be4524efef05c2b32e7fc25644a28a572d64"
+    },
+    "ladder": {
+      "owner": "0x44F04228aD0C314683955A441A4c08Cf3F9d2136",
+      "tx": "0x0f370c157b4c65ffa606573ca670f83d0a9237e07b6ad3f1957b92ace52522ba"
+    }
+  }
+}
