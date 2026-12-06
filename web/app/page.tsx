@@ -27,6 +27,7 @@ export default function Home() {
         <Hero />
         <Section
           id="ladder"
+          index="01 · The ladder"
           title="The bounty ladder"
           lede="Each toy curve has a public target. Reveal its key to claim the bounty."
           compact
@@ -35,6 +36,7 @@ export default function Home() {
         </Section>
         <Section
           id="underwriter"
+          index="02 · The underwriter"
           title="The underwriter"
           lede="The agent reads the ladder and publishes signed quotes to a public Hedera topic."
         >
@@ -48,6 +50,7 @@ export default function Home() {
         </Section>
         <Section
           id="rumour"
+          index="03 · The rumour test"
           title="Test a claim"
           lede="Paste a headline. The underwriter checks it against the ladder and signs its decision."
         >
@@ -55,15 +58,12 @@ export default function Home() {
         </Section>
         <Section
           id="feed"
+          index="04 · Buy the feed"
           title="The x402 feed"
           lede="Agents pay in testnet HBAR for signed reports. Half of each sale funds the next open bounty."
         >
-          <div className="mb-5 rounded-2xl border border-line bg-surface px-4 py-6 sm:px-8">
-            <div className="mx-auto max-w-[860px]">
-              <FlowDiagram />
-            </div>
-          </div>
-          <div className="grid gap-5 lg:grid-cols-2 [&>*]:min-w-0">
+          <FlowDiagram />
+          <div className="grid items-start gap-5 lg:grid-cols-2">
             <PaymentRequired />
             <Ledger />
           </div>
@@ -71,13 +71,14 @@ export default function Home() {
         <Section
           id="cover"
           index="05 · Break Cover"
-          title="Cover that pays only on a real shortcut"
-          lede="The underwriter writes testnet parametric cover on Hedera. A policy pays if a named rung falls before its expiry, read straight from the Ladder contract. It refuses rungs that plain compute will break, so cover only sells where a fall would mean a new attack. Testnet only, not insurance."
+          title="Break Cover"
+          lede="A Hedera testnet contract pays if the ladder records a solve for the covered rung by expiry. The underwriter refuses rungs that plain compute will break."
         >
           <CoverPanel />
         </Section>
         <Section
           id="act"
+          index="06 · Evidence in, action out"
           title="The custodian"
           lede="The custodian buys the feed and trades on verified solves. Bloxchain enforces the treasury’s transfer policy on-chain."
         >
@@ -88,6 +89,7 @@ export default function Home() {
         </Section>
         <Section
           id="bitcoin"
+          index="07 · On Bitcoin"
           title="Breakpoint on Bitcoin"
           lede="An agent solved a toy rung and claimed its bounty on Tachi’s Bitcoin signet EVM."
         >
@@ -95,6 +97,7 @@ export default function Home() {
         </Section>
         <Section
           id="agents"
+          index="08 · The agents"
           title="Agent identities"
           lede="ENS records resolve agent addresses, service endpoints, and Hedera accounts."
         >
@@ -105,6 +108,7 @@ export default function Home() {
         </Section>
         <Section
           id="under-the-hood"
+          index="09 · Under the hood"
           title="On-chain activity"
           lede="Commits, solves, bounty top-ups, and pricing reports from Hedera."
         >

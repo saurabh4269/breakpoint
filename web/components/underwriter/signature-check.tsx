@@ -4,6 +4,7 @@ import { BadgeCheck, CircleAlert, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { short } from "@/lib/format";
 import { verifyReport, type PublicReport } from "@/lib/reports";
+import { Pill } from "../ui/pill";
 
 /** Verifies the EIP-191 signature over reportHash in this browser with viem. */
 export function SignatureCheck({ report, compact = false }: { report: PublicReport; compact?: boolean }) {
@@ -21,23 +22,21 @@ export function SignatureCheck({ report, compact = false }: { report: PublicRepo
     };
   }, [report]);
 
-  if (state === "checking")
+  if (state === "checking") {
+    return <Pill compact={compact}><Loader2 className="size-3.5 shrink-0 motion-safe:animate-spin" aria-hidden="true" /> Checking signature…</Pill>;
+  }
+  if (state === "valid") {
     return (
-      <span className="inline-flex items-center gap-1.5 text-[12.5px] text-ink-3">
-        <Loader2 className="size-3.5 animate-spin" /> Checking signature…
-      </span>
+      <Pill tone="verified" compact={compact}>
+        <BadgeCheck className="size-3.5 shrink-0" aria-hidden="true" /> Signature verified
+        {compact ? null : <span className="font-mono">{short(report.signer ?? "")}</span>}
+      </Pill>
     );
-  if (state === "valid")
-    return (
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#bfe5d0] bg-verified-soft px-2.5 py-1 text-[12.5px] font-medium text-verified">
-        <BadgeCheck className="size-4" />
-        Signature valid{compact ? "" : <span className="font-normal"> · signer <span className="font-mono">{short(report.signer ?? "")}</span></span>}
-      </span>
-    );
+  }
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#f9c9bb] bg-broken-soft px-2.5 py-1 text-[12.5px] font-medium text-broken">
-      <CircleAlert className="size-4" />
-      {state === "unsigned" ? "Unsigned" : "Signature does not match"}
-    </span>
+    <Pill tone={state === "invalid" ? "broken" : "neutral"} compact={compact}>
+      <CircleAlert className="size-3.5 shrink-0" aria-hidden="true" />
+      {state === "unsigned" ? "Unsigned" : "Signature mismatch"}
+    </Pill>
   );
 }

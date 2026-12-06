@@ -11,9 +11,10 @@ import { SignatureCheck } from "./signature-check";
 
 export function ReportCard() {
   const { data: r, error } = useLatestReport();
+  const proof = r?.hashscan ?? "/api/reports";
   return (
     <Card raised>
-      <CardHeader title="Latest signed report" right={r ? <SignatureCheck report={r} /> : null} />
+      <CardHeader title="Latest signed report" right={r ? <SignatureCheck report={r} compact /> : null} />
       {r === undefined ? (
         error ? (
           <Empty>Reports are not available yet.</Empty>
@@ -27,34 +28,34 @@ export function ReportCard() {
       ) : r === null ? (
         <Empty>No report published yet. The underwriter posts one to HCS on every ladder change.</Empty>
       ) : (
-        <div className="p-5">
+        <div className="p-4 sm:p-5">
           <div className="flex flex-wrap items-center gap-3">
             <DecisionBadge decision={r.decision} />
             {r.ts ? <span className="font-mono text-[12px] text-ink-3">{fmtTs(r.ts)}</span> : null}
           </div>
-          <p className="mt-4 text-[16px] leading-relaxed text-ink">{r.reason}</p>
-          <dl className="mt-6 divide-y divide-line rounded-xl border border-line bg-bg text-[13px]">
-            <Row k="Ladder state hash" v={r.stateHash ? <span className="font-mono text-[12px]">{short(r.stateHash, 10, 6)}</span> : "–"} />
-            <Row k="Report hash" v={r.reportHash ? <span className="font-mono text-[12px]">{short(r.reportHash, 10, 6)}</span> : "–"} />
-            <Row k="Signer" v={r.signer ? <span className="font-mono text-[12px]">{short(r.signer, 10, 6)}</span> : "–"} />
+          <p className="mt-3 text-[15px] leading-relaxed text-ink">{r.reason}</p>
+          <dl className="mt-5 divide-y divide-line rounded-xl border border-line bg-bg text-[13px]">
+            <Row k="Ladder state hash" v={r.stateHash ? <ExtLink href={proof} mono title={r.stateHash}>{short(r.stateHash, 10, 6)}</ExtLink> : "Unavailable"} />
+            <Row k="Report hash" v={r.reportHash ? <ExtLink href={proof} mono title={r.reportHash}>{short(r.reportHash, 10, 6)}</ExtLink> : "Unavailable"} />
+            <Row k="Signer" v={r.signer ? <ExtLink href={hashscan.account(r.signer)} mono title={r.signer}>{short(r.signer, 10, 6)}</ExtLink> : "Unavailable"} />
             <Row
               k="Published on HCS"
               v={
                 r.topicId || topic ? (
-                  <span className="flex items-center gap-3">
+                  <span className="inline-flex flex-wrap items-center justify-end gap-2">
                     <ExtLink href={hashscan.topic(r.topicId ?? topic!.topicId)} mono>
                       {r.topicId ?? topic!.topicId}
                     </ExtLink>
-                    {r.sequence !== undefined ? <span className="font-mono text-[12px] text-ink-3">#{r.sequence}</span> : null}
+                    {r.sequence !== undefined ? <ExtLink href={proof} mono>#{r.sequence}</ExtLink> : null}
                   </span>
                 ) : (
-                  "–"
+                  "Unavailable"
                 )
               }
             />
           </dl>
           <p className="mt-3 text-[12px] text-ink-3">
-            Checked in your browser: viem recovers the signer from the EIP-191 signature over the report hash.
+            Your browser checks the EIP-191 signature against the report signer.
           </p>
         </div>
       )}
@@ -64,9 +65,9 @@ export function ReportCard() {
 
 function Row({ k, v }: { k: string; v: React.ReactNode }) {
   return (
-    <div className="flex items-center justify-between gap-4 px-4 py-2.5">
+    <div className="flex items-center justify-between gap-2 px-3 py-2.5 sm:px-4">
       <dt className="text-ink-3">{k}</dt>
-      <dd className="min-w-0 truncate text-right text-ink">{v}</dd>
+      <dd className="min-w-0 break-words text-right text-ink">{v}</dd>
     </div>
   );
 }

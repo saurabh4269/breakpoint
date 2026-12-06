@@ -3,7 +3,7 @@ export function JsonView({ value, highlight = [] }: { value: unknown; highlight?
   const text = JSON.stringify(value, null, 2);
   const parts = text.split(/("(?:\\.|[^"\\])*"(?:\s*:)?|\b-?\d+(?:\.\d+)?\b|\btrue\b|\bfalse\b|\bnull\b)/g);
   return (
-    <pre className="max-h-[360px] overflow-auto rounded-xl bg-ink p-4 font-mono text-[11.5px] leading-relaxed text-[#9a9aa0]">
+    <pre tabIndex={0} aria-label="JSON response" className="max-h-[360px] overflow-y-auto rounded-lg bg-ink p-3 font-mono text-[12px] leading-relaxed break-words whitespace-pre-wrap text-[#b9bcb6]">
       {parts.map((p, i) => {
         if (/^".*":$/.test(p)) {
           const key = p.slice(1, -2);

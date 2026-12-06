@@ -1,63 +1,36 @@
-const NODES = [
-  { x: 80, label: "Buyers", sub: "agents, funds, desks" },
-  { x: 330, label: "Underwriter", sub: "signs the feed" },
-  { x: 580, label: "Bounties", sub: "on the Ladder" },
-  { x: 830, label: "Solvers", sub: "break rungs" },
+import { ArrowRight, CircleDollarSign, FileCheck2, Flag, KeyRound, Repeat2 } from "lucide-react";
+import { Card } from "../ui/card";
+
+const STEPS = [
+  { label: "Agents pay", detail: "0.1 HBAR over x402", href: "#feed-endpoint", Icon: CircleDollarSign },
+  { label: "Underwriter delivers", detail: "The buyer gets signed prices", href: "#underwriter", Icon: FileCheck2 },
+  { label: "Bounty grows", detail: "Feed revenue funds the ladder", href: "#ladder", Icon: Flag },
+  { label: "Solvers reveal keys", detail: "The contract verifies each solve", href: "#ladder", Icon: KeyRound },
 ];
 
-const EDGES = [
-  { from: 0, to: 1, label: "0.1 HBAR · x402" },
-  { from: 1, to: 2, label: "tops up" },
-  { from: 2, to: 3, label: "pays out" },
-];
-
-/** The money loop: revenue buys evidence, evidence makes the feed worth buying. */
 export function FlowDiagram() {
   return (
-    <svg viewBox="0 0 910 200" className="h-auto w-full" role="img" aria-label="Buyers pay the underwriter, who funds bounties, which pay solvers, whose evidence feeds the report buyers pay for">
-      <defs>
-        <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
-          <path d="M0 0 L8 4 L0 8 z" fill="#0B0B0C" />
-        </marker>
-        <marker id="arrow-accent" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
-          <path d="M0 0 L8 4 L0 8 z" fill="#F04A23" />
-        </marker>
-      </defs>
-      {EDGES.map((e) => {
-        const x1 = NODES[e.from].x + 72;
-        const x2 = NODES[e.to].x - 76;
-        return (
-          <g key={e.label}>
-            <line x1={x1} y1={70} x2={x2} y2={70} stroke="#0B0B0C" strokeWidth="1.25" className="flow-line" markerEnd="url(#arrow)" />
-            <text x={(x1 + x2) / 2} y={58} textAnchor="middle" fontSize="11" fill="#4A4A50">
-              {e.label}
-            </text>
-          </g>
-        );
-      })}
-      <path
-        d={`M ${NODES[3].x} 100 V 160 Q ${NODES[3].x} 172 ${NODES[3].x - 12} 172 H ${NODES[0].x + 12} Q ${NODES[0].x} 172 ${NODES[0].x} 160 V 104`}
-        fill="none"
-        stroke="#F04A23"
-        strokeWidth="1.25"
-        className="flow-line"
-        markerEnd="url(#arrow-accent)"
-      />
-      <rect x={455 - 190} y={162} width={380} height={20} fill="#FFFFFF" />
-      <text x={(NODES[0].x + NODES[3].x) / 2} y={176} textAnchor="middle" fontSize="11.5" fill="#F04A23" fontWeight="500">
-        solved rungs become on-chain evidence in the next signed report
-      </text>
-      {NODES.map((n) => (
-        <g key={n.label}>
-          <rect x={n.x - 66} y={42} width={132} height={56} rx={14} fill="#FFFFFF" stroke="#D9D9D5" />
-          <text x={n.x} y={66} textAnchor="middle" fontSize="13.5" fontWeight="600" fill="#0B0B0C">
-            {n.label}
-          </text>
-          <text x={n.x} y={84} textAnchor="middle" fontSize="11" fill="#8A8A90">
-            {n.sub}
-          </text>
-        </g>
-      ))}
-    </svg>
+    <Card className="mb-5 px-4 py-4 sm:px-5">
+      <ol aria-label="How feed sales fund evidence" className="grid gap-y-5 sm:grid-cols-4 sm:gap-x-5">
+        {STEPS.map(({ label, detail, href, Icon }, index) => (
+          <li key={label} className="relative min-w-0">
+            <a href={href} className="flex h-full items-start gap-3 rounded-xl border border-line bg-bg p-3 transition-colors hover:border-line-strong hover:bg-sunken/65 sm:flex-col sm:gap-2.5 lg:flex-row lg:gap-3">
+              <span className="record-icon"><Icon className="size-4" aria-hidden="true" /></span>
+              <span className="min-w-0">
+                <span className="block text-[13px] font-semibold">{label}</span>
+                <span className="mt-0.5 block text-[12px] leading-snug text-ink-3">{detail}</span>
+              </span>
+            </a>
+            {index < STEPS.length - 1 ? (
+              <ArrowRight className="pointer-events-none absolute -bottom-[18px] left-[21px] size-4 rotate-90 text-broken sm:top-1/2 sm:right-[-18px] sm:bottom-auto sm:left-auto sm:-translate-y-1/2 sm:rotate-0" aria-hidden="true" />
+            ) : null}
+          </li>
+        ))}
+      </ol>
+      <div className="mt-3 flex items-center gap-2 border-t border-line pt-3 text-[12px] text-ink-2">
+        <Repeat2 className="size-4 shrink-0 text-broken" aria-hidden="true" />
+        The next signed report includes the new evidence.
+      </div>
+    </Card>
   );
 }
