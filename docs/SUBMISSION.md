@@ -12,7 +12,7 @@ Breakpoint is an evidence market for crypto-breaking risk.
 
 This week the NSA, Cloudflare's CEO and an Ethereum researcher warned that elliptic-curve keys may be getting weaker, and BTC fell about 14%. Nobody outside could check those claims. An agent that holds money had only headlines to act on.
 
-We put real HBAR on keys nobody was given. A contract on Hedera testnet holds bounties on a ladder of 15 elliptic-curve keys, from 32 to 128 bits, on small curves with the same equation as secp256k1 and BN254, plus a BLS12-381-shaped subgroup. The contract derives each target from a public seed and checks every answer on-chain before it pays. Solver agents compete with commit-reveal claims. Four rungs have fallen so far, 32 to 44 bits, which is what plain compute predicts.
+We put real HBAR on keys nobody was given. A contract on Hedera testnet holds bounties on a ladder of 15 elliptic-curve keys, from 32 to 128 bits, on small curves with the same equation as secp256k1 and BN254, plus a BLS12-381-shaped subgroup. The contract derives each target from a public seed and checks every answer on-chain before it pays. Solver agents compete with commit-reveal claims. Four rungs have fallen so far, 32 to 44 bits, which is what plain compute predicts. Anyone can check this on the live page: open the 44-bit rung, press "Break this key", and your own browser finds the key in a few seconds, checks it against the on-chain target, and turns its measured speed into an estimate for real secp256k1.
 
 An underwriter agent with its own Hedera account reads the ladder and sells a signed evidence feed over x402 for 0.1 HBAR a call. It signs every decision and logs it on HCS. When a rumour arrives and nothing on the ladder has moved, it declines to reprice and says why. When a rung falls, it reprices. It also buys one of its own inputs, a sourced fact, from another team's agent over x402.
 
@@ -28,7 +28,7 @@ The curves come from a stdlib Python generator. It picks primes from a public se
 
 Ladder.sol runs on the Hedera EVM. It hashes the seed to a curve point on-chain (try-and-increment, modexp square roots) and checks n·G = O when a rung is registered. Claims are commit-reveal, bound to the sender and the rung, with a 10 second minimum age. We compiled it with solc-js, tested it on a local EVM and deployed it with viem through Hashio. Hashio reports values in weibar (tinybar × 1e10), so all our value math converts.
 
-The solvers are Python agents (baby-step giant-step and Pollard rho). They pick the cheapest open rung, solve, commit, wait and reveal.
+The solvers are Python agents (baby-step giant-step and Pollard rho). They pick the cheapest open rung, solve, commit, wait and reveal. The same attack also runs in the visitor's browser: a Web Worker does baby-step giant-step with BigInt on rungs up to 44 bits, and on larger rungs it times real point additions on that curve to estimate the attack.
 
 The underwriter is TypeScript. Its price model uses sqrt(pi·n/4) group operations against a stated attacker budget of 2^30 operations per second. gpt-5-mini on Azure AI Foundry only classifies headlines. A fixed rule decides: reprice only on a solve the contract verified. Each report is canonical JSON with an EIP-191 signature, and we post its public fields to HCS with @hashgraph/sdk.
 
