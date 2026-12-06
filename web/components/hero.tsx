@@ -74,7 +74,7 @@ function CornerLabels({ frontier, rungs }: { frontier: number | undefined; rungs
       <span>Hedera testnet</span>
       <span className="flex flex-col items-end gap-0.5 text-right">
         <span>{now ? `${now} UTC` : "\u00a0"}</span>
-        {frontier ? <span className="text-[#c8402e]">frontier {frontier} bits</span> : rungs ? <span>no solves yet</span> : null}
+        {frontier ? <span className="text-broken">frontier {frontier} bits</span> : rungs ? <span>no solves yet</span> : null}
       </span>
     </div>
   );

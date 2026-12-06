@@ -16,14 +16,22 @@ function webglOK() {
 }
 
 /**
- * The three.js paper ladder. The SVG ladder paints first and stays while three.js loads, on no WebGL and on any
- * error; the live scene fades in over it once its first frame is drawn.
+ * The three.js paper ladder. It fades in on blank paper once its first frame is drawn. The SVG ladder is shown
+ * only when WebGL is missing or the scene fails.
  */
 export function PaperStage({ rungs, className }: { rungs: LadderRung[] | undefined; className?: string }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<SceneHandle | null>(null);
   const rungsRef = useRef(rungs);
   const [ready, setReady] = useState(false);
+  // The SVG ladder is only a fallback (no WebGL, or the scene failed). While three.js loads, the paper stays blank
+  // and the live scene fades in, so the visitor never sees one ladder swap for another.
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    // Warm the scene chunk at once, before rung data arrives.
+    import("./paper-scene/scene.js").catch(() => {});
+  }, []);
   const hasRungs = !!rungs;
 
   useEffect(() => {
@@ -33,7 +41,11 @@ export function PaperStage({ rungs, className }: { rungs: LadderRung[] | undefin
 
   useEffect(() => {
     const stage = stageRef.current;
-    if (!stage || !hasRungs || !webglOK()) return;
+    if (!stage || !hasRungs) return;
+    if (!webglOK()) {
+      setFailed(true);
+      return;
+    }
     let cancelled = false;
     let visible = true;
     let io: IntersectionObserver | null = null;
@@ -56,6 +68,7 @@ export function PaperStage({ rungs, className }: { rungs: LadderRung[] | undefin
           return;
         }
         sceneRef.current = handle;
+        stage.querySelector("canvas")?.addEventListener("webglcontextlost", () => { if (!cancelled) { setReady(false); setFailed(true); } });
         io = new IntersectionObserver((entries) => {
           visible = entries.some((e) => e.isIntersecting);
           sync();
@@ -66,7 +79,10 @@ export function PaperStage({ rungs, className }: { rungs: LadderRung[] | undefin
         console.error("paper scene failed, keeping the SVG ladder", err);
         sceneRef.current?.dispose();
         sceneRef.current = null;
-        if (!cancelled) setReady(false);
+        if (!cancelled) {
+          setReady(false);
+          setFailed(true);
+        }
       }
     })();
 
@@ -82,13 +98,16 @@ export function PaperStage({ rungs, className }: { rungs: LadderRung[] | undefin
 
   return (
     <div className={className}>
+      {failed ? (
+        <div className="absolute inset-y-0 right-0 flex w-full items-center justify-center md:w-[52%]">
+          <PaperLadder rungs={rungs} className="h-[86%] w-auto max-w-full" />
+        </div>
+      ) : null}
       <div
-        className={`absolute inset-y-0 right-0 flex w-full items-center justify-center transition-opacity duration-700 md:w-[52%] ${ready ? "opacity-0" : "opacity-100"}`}
-        aria-hidden={ready}
-      >
-        <PaperLadder rungs={rungs} className="h-[86%] w-auto max-w-full" />
-      </div>
-      <div ref={stageRef} className="absolute inset-0" aria-hidden="true" />
+        ref={stageRef}
+        className={`absolute inset-0 transition-opacity duration-700 ease-out ${ready ? "opacity-100" : "opacity-0"}`}
+        aria-hidden="true"
+      />
     </div>
   );
 }

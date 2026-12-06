@@ -241,6 +241,7 @@ export function mountLadderScene(stage, { rungs = [], reduce = false, onReady = 
 
   still();
 
+  let lastSig = (rungs || []).map((r) => `${r.rungId}:${r.bits}:${r.solver ? 1 : 0}`).join('|');
   return {
     setRunning(v) {
       const want = !!v && !reduce;
@@ -248,7 +249,14 @@ export function mountLadderScene(stage, { rungs = [], reduce = false, onReady = 
       running = want;
       if (running && !raf) raf = requestAnimationFrame(tick);
     },
-    setRungs(list) { if (disposed) return; buildLadder(list); frame(); if (!running) still(); },
+    setRungs(list) {
+      if (disposed) return;
+      // Polls return the same rungs most of the time: rebuild only when ids, bits or solve states change.
+      const sig = (list || []).map((r) => `${r.rungId}:${r.bits}:${r.solver ? 1 : 0}`).join('|');
+      if (sig === lastSig) return;
+      lastSig = sig;
+      buildLadder(list); frame(); if (!running) still();
+    },
     dispose() {
       disposed = true; running = false;
       if (raf) cancelAnimationFrame(raf);
@@ -285,7 +293,7 @@ function matTexture(renderer, paper, FONT) {
   g.save(); g.translate(cx + 1.4 * U, cy + 2.9 * U); g.rotate(-0.06); g.fillText('k·G = Q', 0, 0);
   g.font = `${U * 0.26}px ${FONT}`; g.fillStyle = 'rgba(42,33,26,.5)'; g.fillText('find k, claim the bounty', 0, U * 0.5); g.restore();
   g.save(); g.translate(cx + 2.6 * U, cy + 0.9 * U); g.rotate(0.04); g.font = `${U * 0.26}px ${FONT}`; g.fillStyle = 'rgba(42,33,26,.52)';
-  g.fillText('toy curves, one rung per key', 0, 0); g.fillStyle = 'rgba(210,65,47,.75)'; g.fillText('red = broken by plain compute', 0, U * 0.42); g.restore();
+  g.fillText('toy curves, one rung per key', 0, 0); g.fillStyle = 'rgba(210,65,47,.75)'; g.fillText('red = verified solve', 0, U * 0.42); g.restore();
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
   return t;
 }
