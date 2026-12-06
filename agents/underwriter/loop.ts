@@ -1,0 +1,59 @@
+// Underwriter loop. Usage:
+//   npx tsx underwriter/loop.ts                    one pass: publish a report if the ladder changed (or none exists yet)
+//   npx tsx underwriter/loop.ts --watch            poll every 15 s; reprice on new Solved; recycle feed revenue into bounties; ledger to HCS
+//   npx tsx underwriter/loop.ts --headline "..."   assess a headline and publish the decision (decline-reprice unless a rung was solved)
+//   add --force to publish a fresh pricing report even with no change
+import { readLadder } from "./ladder.ts";
+import { assessLadder } from "./model.ts";
+import { classify, decide } from "./assess.ts";
+import { buildReport, latestReport, publishReport } from "./report.ts";
+import { fundNextRung, pendingFeedRevenue } from "./fund.ts";
+import { publishLedgerSummary } from "./ledger.ts";
+
+const args = process.argv.slice(2);
+const flag = (f: string) => args.includes(f);
+const val = (f: string) => { const i = args.indexOf(f); return i >= 0 ? args[i + 1] : undefined; };
+
+function solvedSet(rungs: any[]) { return rungs.filter((r) => r.solvedAt && r.solvedAt > 0).map((r) => r.rungId as number); }
+
+export async function pass(opts: { headline?: string; force?: boolean } = {}) {
+  const state = await readLadder();
+  const assessment = assessLadder(state.rungs);
+  const last = latestReport();
+  const prevSolved: number[] = last?.ladder?.rungs ? last.ladder.rungs.filter((r: any[]) => r[3] === "s").map((r: any[]) => r[0]) : [];
+  const nowSolved = solvedSet(state.rungs);
+  const newSolves = last ? nowSolved.filter((id) => !prevSolved.includes(id)) : [];
+  const ladderChanged = !last || last.ladder?.stateHash !== state.stateHash;
+  let cls = null;
+  if (opts.headline) cls = await classify(opts.headline);
+  let { decision, reason } = decide({ newSolves, assessment, headline: opts.headline, cls });
+  if (!last && !opts.headline) { decision = "reprice"; reason = `Initial pricing report: ${state.rungs.length} rungs read from the Ladder contract, ${nowSolved.length} solved on-chain, frontier ${assessment.frontierBits} bits.`; }
+  if (!opts.headline && !opts.force && decision === "hold" && !ladderChanged) return { decision, reason, published: false };
+  const report = await buildReport({ state, assessment, decision, reason, headlines: opts.headline ? [opts.headline] : [], cls, prevReportHash: last?.reportHash ?? null });
+  const out = await publishReport(report);
+  console.log(JSON.stringify({ decision, reason, reportHash: out.reportHash, hcs: out.hcs, classifier: cls?.classifier }, null, 2));
+  return out;
+}
+
+async function watch() {
+  console.log("underwriter watching ladder every 15 s");
+  let ticks = 0;
+  for (;;) {
+    try {
+      await pass();
+      const pend = await pendingFeedRevenue();
+      if (pend.total > 0) {
+        const f = await fundNextRung();
+        console.log("revenue buys evidence:", JSON.stringify(f));
+        if ((f as any).txHash) await publishLedgerSummary({ topUp: f });
+      }
+      if (++ticks % 40 === 0) await publishLedgerSummary({});
+    } catch (e: any) { console.error("tick error:", e?.message ?? e); }
+    await new Promise((r) => setTimeout(r, 15_000));
+  }
+}
+
+if (process.argv[1]?.endsWith("loop.ts")) {
+  if (flag("--watch")) watch();
+  else pass({ headline: val("--headline"), force: flag("--force") }).then(() => process.exit(0)).catch((e) => { console.error(e); process.exit(1); });
+}

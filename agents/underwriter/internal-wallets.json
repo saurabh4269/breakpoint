@@ -1,0 +1,46 @@
+{
+  "note": "Our own wallets. Payments from these are internal and never counted as revenue. Public addresses only.",
+  "facilitatorFeePayer": "0.0.7162784",
+  "wallets": [
+    {
+      "label": "treasury",
+      "evm": "0xfe2e267fb6cb69a9e26ef2022cb67d9359d89a43",
+      "accountId": "0.0.11763258"
+    },
+    {
+      "label": "underwriter",
+      "evm": "0x8761123c85c1961a71a7c5cafd7238109c8e1a34",
+      "accountId": "0.0.11763262"
+    },
+    {
+      "label": "solver-1",
+      "evm": "0x071423f9ce2f535871c2e00e636c1febf5d77dc9",
+      "accountId": null
+    },
+    {
+      "label": "solver-2",
+      "evm": "0xabb14e822b900ec9b64b8b9e4ec0888d98cde269",
+      "accountId": null
+    },
+    {
+      "label": "buyer (our demo buyer)",
+      "evm": "0xb7e8542c850e4718246f7b35a18493cf7d4df94a",
+      "accountId": null
+    },
+    {
+      "label": "funder",
+      "evm": "0xa4dbc4235d838c5b1123a471a38030f3702de69a",
+      "accountId": "0.0.11762203"
+    },
+    {
+      "label": "funder-2",
+      "evm": "0xa1674d557a762edf59f16706f5b35fc3b187d666",
+      "accountId": "0.0.11762581"
+    },
+    {
+      "label": "funder-3",
+      "evm": "0x31122782f83b0b00cacd38f42fed721193b979d1",
+      "accountId": "0.0.11762778"
+    }
+  ]
+}
