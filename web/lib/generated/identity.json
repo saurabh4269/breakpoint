@@ -44,8 +44,8 @@
         "claimedEnsOnChain": "underwriter.breakpoint.eth",
         "registrationFileServed": true,
         "registrationFileLinksBack": true,
-        "registrationFileCheckedAt": "http://localhost:3200/agents/underwriter.json",
-        "checkedAt": "2026-12-06T14:41:16.684Z"
+        "registrationFileCheckedAt": "https://breakpoint-ladder.vercel.app/agents/underwriter.json",
+        "checkedAt": "2026-12-06T14:43:57.947Z"
       }
     },
     {
@@ -90,8 +90,8 @@
         "claimedEnsOnChain": "solver-1.breakpoint.eth",
         "registrationFileServed": true,
         "registrationFileLinksBack": true,
-        "registrationFileCheckedAt": "http://localhost:3200/agents/solver-1.json",
-        "checkedAt": "2026-12-06T14:41:17.289Z"
+        "registrationFileCheckedAt": "https://breakpoint-ladder.vercel.app/agents/solver-1.json",
+        "checkedAt": "2026-12-06T14:43:59.374Z"
       }
     },
     {
@@ -158,8 +158,8 @@
         "claimedEnsOnChain": "solver-2.breakpoint.eth",
         "registrationFileServed": true,
         "registrationFileLinksBack": true,
-        "registrationFileCheckedAt": "http://localhost:3200/agents/solver-2.json",
-        "checkedAt": "2026-12-06T14:41:18.155Z"
+        "registrationFileCheckedAt": "https://breakpoint-ladder.vercel.app/agents/solver-2.json",
+        "checkedAt": "2026-12-06T14:44:00.669Z"
       }
     }
   ]
