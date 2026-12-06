@@ -18,6 +18,8 @@ An underwriter agent with its own Hedera account reads the ladder, compares each
 
 Every agent has an ENS name on ENSv2 Sepolia (`underwriter.breakpoint.eth`, `solver-1`, `solver-2`, `ladder`), as real subname tokens with endpoint, signer, Hedera account and HCS topic records. A buyer can start from the name alone: resolve the endpoint and signer, pay over x402, and verify the signature against the ENS address.
 
+The evidence is used, not just sold. A custodian agent buys the feed, ignores the "migrate now" rumour, and only after a real 44-bit solve moves a small slice of ETH into USDC with a Uniswap Trading API swap. Its treasury sits in a Bloxchain governed account, which completed an allowlisted transfer and rejected the rumour's "quantum-safe vault" migration on-chain. The underwriter also writes Break Cover on Hedera: a parametric contract that pays if a named rung falls before expiry, read straight from the Ladder. It refuses rungs that plain compute will break, so it only sells cover where a fall would mean a new attack. The same rung also runs on Bitcoin through Tachi signet, where an agent broke and claimed it. Each agent owns an ERC-8004 identity NFT on Hedera, linked both ways with its ENS name through ENSIP-25.
+
 Nothing here says a real curve is broken. The rungs measure compute and algorithms; the signal is a rung falling far faster than generic cost predicts. Testnet only.
 
 ## How it's made
