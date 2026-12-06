@@ -11,3 +11,4 @@ cache/
 artifacts/
 dist/
 .DS_Store
+.playwright-mcp/
