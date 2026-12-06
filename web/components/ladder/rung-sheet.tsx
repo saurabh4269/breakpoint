@@ -1,8 +1,8 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { deployment, hashscan, SEED_PHRASE, walletName } from "@/lib/config";
 import { clock, duration, hbar, pct } from "@/lib/format";
 import type { LadderEvent, LadderRung } from "@/lib/ladder";
@@ -18,115 +18,126 @@ export function RungSheet({ rung, events, onClose }: { rung: LadderRung; events:
   const h = rungHistory(events, rung.rungId);
   const work = expectedWorkBits(rung.n);
   const prob = rung.solver ? 1 : fallProbability(work, attackerBudgetBits(0));
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+    const dialog = dialogRef.current;
+    const trigger = document.activeElement;
+    const overflow = document.documentElement.style.overflow;
+    dialog?.showModal();
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      dialog?.close();
+      document.documentElement.style.overflow = overflow;
+      if (trigger instanceof HTMLElement && trigger.isConnected) trigger.focus();
+    };
+  }, []);
 
   return (
-    <>
-      <motion.div
-        className="fixed inset-0 z-40 bg-ink/20 backdrop-blur-[2px]"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        onClick={onClose}
-      />
-      <motion.aside
-        role="dialog"
-        aria-label={`Rung ${rung.rungId}`}
-        className="fixed inset-y-0 right-0 z-50 flex w-full max-w-[560px] flex-col border-l border-line bg-surface shadow-[var(--shadow-sheet)]"
-        initial={{ x: "100%" }}
-        animate={{ x: 0 }}
-        exit={{ x: "100%" }}
-        transition={{ type: "spring", stiffness: 380, damping: 40 }}
-      >
-        <div className="flex items-start justify-between gap-4 border-b border-line px-6 py-5">
-          <div>
-            <div className="font-mono text-[12px] text-ink-3">Rung #{rung.rungId}</div>
-            <div className="mt-1 flex flex-wrap items-center gap-2">
-              <span className="text-[22px] font-semibold tracking-[-0.02em]">{rung.bits}-bit curve</span>
-              <ShapeChip b={rung.b} />
-              {rung.solver ? <Pill tone="broken">Broken</Pill> : <Pill tone="verified">Open</Pill>}
-            </div>
+    <motion.dialog
+      ref={dialogRef}
+      aria-labelledby="rung-sheet-title"
+      className="rung-sheet fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-[560px] flex-col border-l border-line bg-surface text-ink shadow-[var(--shadow-sheet)] open:flex"
+      initial={reduceMotion ? false : { x: "100%" }}
+      animate={{ x: 0 }}
+      exit={reduceMotion ? undefined : { x: "100%" }}
+      transition={{ duration: 0.24, ease: [0.23, 1, 0.32, 1] }}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <div className="flex items-start justify-between gap-4 border-b border-line px-4 py-4 sm:px-6 sm:py-5">
+        <div>
+          <div className="font-mono text-[12px] text-ink-3">Rung #{rung.rungId}</div>
+          <div className="mt-1 flex flex-wrap items-center gap-2">
+            <h2 id="rung-sheet-title" className="text-[22px] font-semibold tracking-[-0.03em]">{rung.bits}-bit curve</h2>
+            <ShapeChip b={rung.b} />
+            {rung.solver ? <Pill tone="broken">Broken</Pill> : <Pill tone="verified">Open</Pill>}
           </div>
-          <button type="button" onClick={onClose} aria-label="Close" className="press rounded-lg p-1.5 text-ink-3 hover:bg-sunken hover:text-ink">
-            <X className="size-5" />
-          </button>
+        </div>
+        <button type="button" onClick={onClose} aria-label="Close rung details" className="press grid size-10 shrink-0 place-items-center rounded-lg text-ink-3 hover:bg-sunken hover:text-ink">
+          <X className="size-5" />
+        </button>
+      </div>
+
+      <div className="min-h-0 flex-1 space-y-6 overflow-y-auto overscroll-contain px-4 py-5 sm:px-6 sm:py-6">
+        <div className="grid grid-cols-3 gap-2 sm:gap-3">
+          <Fact label="Expected work" value={<Pow bits={work} />} sub="group operations" />
+          <Fact label="Bounty" value={hbar(h.solved ? (h.solved.args.bounty as bigint) : rung.bountyTinybar)} sub={rung.solver ? "HBAR paid" : "HBAR"} />
+          <Fact label="30-day fall odds" value={rung.solver ? "Fell" : pct(prob)} sub="model estimate" />
         </div>
 
-        <div className="flex-1 space-y-7 overflow-y-auto px-6 py-6">
-          <div className="grid grid-cols-3 gap-3">
-            <Fact label="Expected work" value={<Pow bits={work} />} sub="group operations" />
-            <Fact label="Bounty" value={hbar(h.solved ? (h.solved.args.bounty as bigint) : rung.bountyTinybar)} sub={rung.solver ? "HBAR paid" : "HBAR"} />
-            <Fact label="30-day fall odds" value={rung.solver ? "Fell" : pct(prob)} sub="model estimate" />
-          </div>
+        <Block title="The curve">
+          <p className="font-mono text-[13px] text-ink">
+            y² = x³ + {rung.b} (mod p)
+          </p>
+          <p className="mt-2 text-[13px] leading-relaxed text-ink-2">
+            This toy curve uses the same equation shape as its production counterpart, with much smaller numbers.
+          </p>
+        </Block>
 
-          <Block title="The curve">
-            <p className="font-mono text-[13px] text-ink">
-              y² = x³ + {rung.b} (mod p)
-            </p>
-            <p className="mt-2 text-[13px] leading-relaxed text-ink-2">
-              Same equation shape as the real curve, much smaller numbers. It measures compute and algorithms, not the real curve.
-            </p>
-          </Block>
+        <Block title="Parameters">
+          <Param name="p" value={rung.p} />
+          <Param name="n" value={rung.n} hint="prime group order, checked on-chain (n·G = O)" />
+          <Param name="b" value={String(rung.b)} />
+          {rung.cofactor > 1 ? (
+            <Param name="h" value={String(rung.cofactor)} hint={`cofactor: the curve has ${rung.cofactor}·n points, G and Q live in the prime-order subgroup`} />
+          ) : null}
+          <Param name="G" value={`(${rung.gx}, ${rung.gy})`} />
+          <Param name="Q" value={`(${rung.qx}, ${rung.qy})`} hint="target: find k with k·G = Q" />
+          {rung.k ? <Param name="k" value={rung.k} hint="revealed by the solver" accent /> : null}
+        </Block>
 
-          <Block title="Parameters">
-            <Param name="p" value={rung.p} />
-            <Param name="n" value={rung.n} hint="prime group order, checked on-chain (n·G = O)" />
-            <Param name="b" value={String(rung.b)} />
-            {rung.cofactor > 1 ? (
-              <Param name="h" value={String(rung.cofactor)} hint={`cofactor: the curve has ${rung.cofactor}·n points, G and Q live in the prime-order subgroup`} />
+        <Block title="Where G and Q come from">
+          <p className="text-[13px] leading-relaxed text-ink-2">
+            The contract derives G and Q from a public seed. For each tag, it hashes the seed, rung ID, tag, and a counter until x³ + b is a square modulo p. It then takes the even y.
+          </p>
+          <pre className="mt-3 whitespace-pre-wrap break-all rounded-xl bg-sunken p-3 font-mono text-[11.5px] leading-relaxed text-ink-2">
+            SEED = keccak256(&quot;{SEED_PHRASE}&quot;)
+            {deployment?.seed ? (
+              <>
+                {"\n     = "}
+                <ExtLink href={hashscan.contract(deployment.address)} mono className="inline" title="Seed published by the ladder contract">{deployment.seed}</ExtLink>
+              </>
             ) : null}
-            <Param name="G" value={`(${rung.gx}, ${rung.gy})`} />
-            <Param name="Q" value={`(${rung.qx}, ${rung.qy})`} hint="target: find k with k·G = Q" />
-            {rung.k ? <Param name="k" value={rung.k} hint="revealed by the solver" accent /> : null}
-          </Block>
+          </pre>
+        </Block>
 
-          <Block title="Where G and Q come from">
-            <p className="text-[13px] leading-relaxed text-ink-2">
-              Both points are derived on-chain from a public seed, so the deployer could not choose the target point. The curve itself comes from a public, reproducible parameter list. For tag G or Q and
-              ctr = 0, 1, 2, …, the contract takes x = keccak256(SEED, rungId, tag, ctr) mod p until x³ + b is a square, then the even y.
-            </p>
-            <pre className="mt-3 whitespace-pre-wrap break-all rounded-xl bg-sunken p-3 font-mono text-[11.5px] leading-relaxed text-ink-2">
-              SEED = keccak256(&quot;{SEED_PHRASE}&quot;)
-              {deployment?.seed ? `\n     = ${deployment.seed}` : ""}
-            </pre>
-          </Block>
+        <Block title="Verify it yourself" right={<CopyButton text={snippet(rung)} />}>
+          <pre className="overflow-x-auto rounded-xl bg-ink p-4 font-mono text-[11.5px] leading-relaxed text-[#e7e7e4]">{snippet(rung)}</pre>
+        </Block>
 
-          <Block title="Verify it yourself" right={<CopyButton text={snippet(rung)} />}>
-            <pre className="overflow-x-auto rounded-xl bg-ink p-4 font-mono text-[11.5px] leading-relaxed text-[#e7e7e4]">{snippet(rung)}</pre>
-          </Block>
-
-          <Block title="On-chain record">
-            <ul className="space-y-2.5 text-[13px]">
-              {rung.addTx ? <TxRow label="Rung added" hash={rung.addTx} /> : null}
-              {h.funds.map((e) => (
-                <TxRow key={e.txHash + "f"} label={`Funded +${hbar(e.args.amount as bigint)} HBAR`} hash={e.txHash} ts={e.ts} />
-              ))}
-              {h.commits.map((e) => (
-                <TxRow key={e.txHash + "c"} label={`Commit by ${walletName(e.args.solver as string) ?? "solver"}`} hash={e.txHash} ts={e.ts} />
-              ))}
-              {h.solved ? (
-                <TxRow
-                  label={`Reveal: k checked, ${hbar(h.solved.args.bounty as bigint)} HBAR paid after ${duration(Number(h.solved.args.secondsOpen as bigint))}`}
-                  hash={h.solved.txHash}
-                  ts={h.solved.ts}
-                  accent
-                />
-              ) : null}
-              {deployment ? (
-                <li>
-                  <ExtLink href={hashscan.contract(deployment.address)}>Ladder contract on HashScan</ExtLink>
-                </li>
-              ) : null}
-            </ul>
-          </Block>
-        </div>
-      </motion.aside>
-    </>
+        <Block title="On-chain record">
+          <ul className="space-y-2.5 text-[13px]">
+            {rung.addTx ? <TxRow label="Rung added" hash={rung.addTx} /> : null}
+            {h.funds.map((e) => (
+              <TxRow key={e.txHash + "f"} label={`Funded +${hbar(e.args.amount as bigint)} HBAR`} hash={e.txHash} ts={e.ts} />
+            ))}
+            {h.commits.map((e) => (
+              <TxRow key={e.txHash + "c"} label={`Commit by ${walletName(e.args.solver as string) ?? "solver"}`} hash={e.txHash} ts={e.ts} />
+            ))}
+            {h.solved ? (
+              <TxRow
+                label={`Reveal: k checked, ${hbar(h.solved.args.bounty as bigint)} HBAR paid after ${duration(Number(h.solved.args.secondsOpen as bigint))}`}
+                hash={h.solved.txHash}
+                ts={h.solved.ts}
+                accent
+              />
+            ) : null}
+            {deployment ? (
+              <li>
+                <ExtLink href={hashscan.contract(deployment.address)}>Ladder contract on HashScan</ExtLink>
+              </li>
+            ) : null}
+          </ul>
+        </Block>
+      </div>
+    </motion.dialog>
   );
 }
 

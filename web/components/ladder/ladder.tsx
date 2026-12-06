@@ -2,7 +2,6 @@
 
 import { AnimatePresence } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
-import { deployment } from "@/lib/config";
 import { rungHistory, useLadder } from "../ladder-provider";
 import { Card, Empty } from "../ui/card";
 import { Pow } from "../ui/pow";
@@ -25,16 +24,17 @@ export function Ladder() {
   return (
     <Card raised className="overflow-hidden">
       <AxisHeader />
-      <RealCurveRow />
       {!deployed ? (
         <Empty>
           <div className="mx-auto max-w-sm">
-            <div className="font-medium text-ink">Ladder deploying…</div>
-            <div className="mt-1">Rungs appear here as soon as the contract is live on Hedera testnet.</div>
+            <div className="font-medium text-ink">Ladder deployment pending</div>
+            <div className="mt-1">Rungs will appear when the contract is live on Hedera testnet.</div>
           </div>
         </Empty>
       ) : rungs === undefined ? (
         <LoadingRows error={error} />
+      ) : rungs.length === 0 ? (
+        <Empty>No rungs yet.</Empty>
       ) : (
         sorted.map((r, i) => (
           <div key={r.rungId}>
@@ -43,6 +43,7 @@ export function Ladder() {
           </div>
         ))
       )}
+      <RealCurveRow />
       <Legend />
       <AnimatePresence>
         {selected ? <RungSheet key={selected.rungId} rung={selected} events={events} onClose={() => setOpenId(null)} /> : null}
@@ -53,51 +54,49 @@ export function Ladder() {
 
 function AxisHeader() {
   return (
-    <div className={`hidden border-b border-line bg-bg/60 px-5 py-2.5 text-[11.5px] font-medium text-ink-3 md:grid ${ROW_GRID.replace("md:grid ", "")}`}>
-      <span>Rung</span>
-      <span>Curve shape</span>
+    <div className={`hidden border-b border-line bg-sunken/55 px-5 py-3 text-[11px] font-medium text-ink-3 ${ROW_GRID}`}>
+      <span className="eyebrow">Rung</span>
+      <span className="eyebrow">Curve shape</span>
       <div className="flex items-center gap-3">
-        <div className="relative h-4 flex-1">
+        <div className="relative h-4 min-w-0 flex-1">
           {TICKS.map((t) => (
             <span key={t} className="tnum absolute -translate-x-1/2 font-mono" style={{ left: `${at(t)}%` }}>
               <Pow bits={t} digits={0} />
             </span>
           ))}
         </div>
-        <span className="w-14" />
+        <span className="w-[3.25rem] shrink-0 text-right text-[11px]">Work</span>
       </div>
-      <span className="text-right">Bounty</span>
-      <span>Status</span>
+      <span className="eyebrow text-right">Bounty</span>
+      <span className="eyebrow pl-1">Status</span>
     </div>
   );
 }
 
 function Legend() {
   return (
-    <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line bg-bg/60 px-5 py-3 text-[12px] text-ink-3">
-      <span>Bar: expected group operations to break it with generic Pollard rho, sqrt(pi·n/4), log scale.</span>
-      <span className="inline-flex items-center gap-2">
-        <span className="h-3 w-px bg-ink/30" />
-        One fast GPU for 30 days ≈ <Pow bits={ATTACKER_BITS} /> operations
+    <div className="flex flex-wrap items-center gap-x-6 gap-y-1.5 border-t border-line px-4 py-3 text-[12px] text-ink-3 sm:px-5">
+      <span>Bars show estimated Pollard rho operations on a log scale.</span>
+      <span className="flex flex-wrap items-center gap-x-1.5">
+        <span className="mr-0.5 h-3 w-px bg-ink/35" aria-hidden="true" />
+        GPU budget over 30 days ≈ <Pow bits={ATTACKER_BITS} /> operations
       </span>
-      <span>Click a rung for its full parameters.</span>
-      {deployment ? null : <span>Contract not deployed yet.</span>}
     </div>
   );
 }
 
 function LoadingRows({ error }: { error: string | null }) {
   return (
-    <div>
+    <div aria-busy="true" aria-label="Loading ladder rungs">
       {Array.from({ length: 6 }, (_, i) => (
-        <div key={i} className="flex items-center gap-5 border-b border-line px-5 py-4">
+        <div key={i} className="flex items-center gap-3 border-b border-line px-4 py-3 sm:gap-5 sm:px-5">
           <Skeleton className="h-6 w-14" />
-          <Skeleton className="h-6 w-32" />
+          <Skeleton className="hidden h-6 w-32 sm:inline-block" />
           <Skeleton className="h-2 flex-1" />
           <Skeleton className="h-5 w-20" />
         </div>
       ))}
-      {error ? <div className="px-5 py-3 text-[12px] text-ink-3">Still reading the chain ({error}). Retrying every 10 s.</div> : null}
+      {error ? <div className="break-words px-5 py-3 text-[12px] text-ink-3">Waiting for Hedera to respond. Retrying automatically.</div> : null}
     </div>
   );
 }

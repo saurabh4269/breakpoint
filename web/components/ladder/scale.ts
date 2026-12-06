@@ -10,4 +10,4 @@ export function at(bits: number): number {
   return Math.max(0, Math.min(100, ((bits - SCALE_MIN) / (SCALE_MAX - SCALE_MIN)) * 100));
 }
 
-export const ROW_GRID = "md:grid md:grid-cols-[96px_168px_minmax(0,1fr)_112px_212px] md:items-center md:gap-5";
+export const ROW_GRID = "lg:grid lg:grid-cols-[5rem_10rem_minmax(0,1fr)_7.5rem_12.5rem] lg:items-center lg:gap-x-5";

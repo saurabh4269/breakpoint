@@ -86,7 +86,7 @@ function FrontierChart({ deployed, error, rungs, frontier }: { deployed: boolean
             )}
           </div>
         </figcaption>
-        <a href="#ladder" aria-label="View the bounty ladder" className="group grid size-9 shrink-0 place-items-center rounded-lg border border-white/20 text-white/80 transition-colors hover:bg-white/10 hover:text-white">
+        <a href={frontier ? "#frontier" : "#ladder"} aria-label={frontier ? "Jump to the largest solved rung" : "View the bounty ladder"} className="group grid size-9 shrink-0 place-items-center rounded-lg border border-white/20 text-white/80 transition-colors hover:bg-white/10 hover:text-white">
           <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
         </a>
       </div>
