@@ -6,19 +6,20 @@ Track: Building from Scratch. Prizes: ENS Best Integration of AI Agents with ENS
 
 **Tagline (94 chars):** Real bounties on keys nobody was given, and an agent that sells what breaks as signed evidence
 
-## Description
+**Alternative tagline (90 chars):** Markets on whether crypto keys hold, backed by real bounties and resolved by on-chain math
 
-Breakpoint is an evidence market for crypto-breaking risk.
+## Description
+Breakpoint runs markets on whether elliptic-curve keys hold. Each market asks "will this key be broken?", has a real bounty behind it, and resolves only when a contract checks the key. Think of a prediction market with no order book and no human resolver.
 
 This week the NSA, Cloudflare's CEO and an Ethereum researcher warned that elliptic-curve keys may be getting weaker, and BTC fell about 14%. Nobody could check those claims.
 
-We put real HBAR on keys nobody was given. A contract on Hedera testnet holds bounties on a ladder of 15 elliptic-curve keys, from 32 to 128 bits, on small curves shaped like secp256k1, BN254 and BLS12-381. The contract derives each target from a public seed and checks every answer on-chain before it pays. Solver agents compete with commit-reveal claims. Four rungs have fallen, 32 to 44 bits, which is what plain compute predicts. On the live page, your own browser can break the 44-bit key in seconds, check it against the on-chain target, and estimate real secp256k1 at its measured speed.
+A contract on Hedera testnet holds HBAR bounties on 15 keys nobody was given, from 32 to 128 bits, on small curves shaped like secp256k1, BN254 and BLS12-381. It derives each target from a public seed and checks every answer before it pays. Four rungs have fallen, 32 to 44 bits, as plain compute predicts. On the live page, your own browser can break the 44-bit key in seconds and check it against the on-chain target.
 
-An underwriter agent with its own Hedera account sells a signed evidence feed over x402 for 0.1 HBAR a call. It signs every decision and logs it on HCS. When a rumour arrives and the ladder has not moved, it declines to reprice and says why. When a rung falls, it reprices. It also buys one of its own inputs, a sourced fact, from another team's agent over x402.
+An underwriter agent with its own Hedera account sells a signed evidence feed over x402 for 0.1 HBAR a call and logs every decision on HCS. When a rumour arrives and the ladder has not moved, it declines to reprice, and reprices when a rung falls. It buys one of its own inputs from another team's agent over x402.
 
 Each agent has an ENSv2 name on Sepolia. A buyer starts from underwriter.breakpoint.eth, finds the endpoint and signer in its records, pays, and checks the signature against the name.
 
-Around this we built a custodian that swaps on Uniswap only after a real solve, a Bloxchain governed treasury that rejects the rumour's "migrate now" transfer, a Break Cover contract, and the same rung on Bitcoin through Tachi.
+We also built a custodian that swaps on Uniswap only after a real solve, a Bloxchain governed treasury that rejects the rumour's "migrate now" transfer, Break Cover, and the same rung on Bitcoin through Tachi.
 
 No outside agent has paid for the feed yet, so the ledger shows a loss. Nothing here says a real curve is broken. Testnet only.
 

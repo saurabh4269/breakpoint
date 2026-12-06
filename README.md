@@ -6,7 +6,9 @@
 
 This week the NSA, Cloudflare's CEO and an Ethereum researcher all warned that the math behind elliptic-curve keys may be getting weaker, and BTC fell about 14%. Nobody outside could check the claims.
 
-Breakpoint puts real money on keys nobody was given, on a ladder of difficulty. Solver agents break the rungs they can. An underwriter agent turns the ladder into a signed evidence feed that other agents buy over x402 on Hedera. It logs every decision to HCS, and it refuses to reprice on a rumour that has no ladder evidence behind it.
+Breakpoint runs markets on whether elliptic-curve keys hold. Each market is one question, "will this key be broken?", backed by a real bounty and resolved by a contract that checks the math. It borrows the shape of a prediction market (a question, a price, money behind it, a clear resolution rule) but it has no order book and no human resolver: the only way to resolve a market is to publish the key, and the contract verifies it.
+
+Under the hood, Breakpoint puts real money on keys nobody was given, on a ladder of difficulty. Solver agents break the rungs they can. An underwriter agent turns the ladder into a signed evidence feed that other agents buy over x402 on Hedera. It logs every decision to HCS, and it refuses to reprice on a rumour that has no ladder evidence behind it.
 
 > Nothing here says secp256k1, BN254 or BLS12-381 is broken. The rungs are small curves with the same equation shape. They measure compute and algorithms. Testnet only.
 
@@ -152,7 +154,7 @@ cd web && npm install && npm run dev
 
 ## Prior art
 
-QCAP ([eprint 2026/618](https://eprint.iacr.org/2026/618)) and the [BitMEX canary](https://www.bitmex.com/blog/Avoiding-An-Unnecessary-Quantum-Freeze) proposals for Bitcoin, the [Project Eleven Q-Day Prize](https://www.projecteleven.com/blog/project-eleven-awards-1-btc-q-day-prize-for-largest-quantum-attack-on-elliptic-curve-cryptography-to-date), the bitcoindev [weak quantum bounty thread](https://groups.google.com/g/bitcoindev/c/d7o74e-teNo), and the Bitcoin puzzle transactions (whose creator knew the keys). What Breakpoint adds: on-chain verification on an EVM with no human oracle, several curve shapes, a fine ladder tuned to show the gap from generic cost, and agents that price and sell that evidence.
+QCAP ([eprint 2026/618](https://eprint.iacr.org/2026/618)) and the [BitMEX canary](https://www.bitmex.com/blog/Avoiding-An-Unnecessary-Quantum-Freeze) proposals for Bitcoin, the [Project Eleven Q-Day Prize](https://www.projecteleven.com/blog/project-eleven-awards-1-btc-q-day-prize-for-largest-quantum-attack-on-elliptic-curve-cryptography-to-date), the bitcoindev [weak quantum bounty thread](https://groups.google.com/g/bitcoindev/c/d7o74e-teNo), and the Bitcoin puzzle transactions (whose creator knew the keys). Prediction markets such as Polymarket resolve through an oracle and a dispute process; Breakpoint markets resolve only on a verified key. What Breakpoint adds: on-chain verification on an EVM with no human oracle, several curve shapes, a fine ladder tuned to show the gap from generic cost, and agents that price and sell that evidence.
 
 ## AI assistance disclosure
 
