@@ -29,8 +29,8 @@ export default function Home() {
         <Section
           id="markets"
           index="01 · Markets"
-          title="Toy curve markets"
-          lede="The underwriter models Break Cover prices and 30-day chances."
+          title="Will this key fall?"
+          lede="Each open key is a market on a toy curve. A bounty pays whoever proves the answer, and the contract resolves it by checking the math. Cover prices and 30-day chances are the underwriter's model."
           compact
         >
           <MarketsBoard />
