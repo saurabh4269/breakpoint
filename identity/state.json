@@ -1,0 +1,51 @@
+{
+  "registry": "0x1b3be7791bab8c121c0b5349cc7b831de842b278",
+  "deployTx": "0xd890f24310f8c1831dab4532aaa73a2bd028bf318cbbe9b70bcc7b2340b179e8",
+  "deployer": "0xfe2e267fb6CB69A9E26EF2022Cb67D9359D89A43",
+  "deployedAt": "2026-12-06T14:34:16.785Z",
+  "agents": {
+    "underwriter": {
+      "agentId": 0,
+      "owner": "0x8761123c85C1961A71A7C5cAFd7238109C8e1A34",
+      "ens": "underwriter.breakpoint.eth",
+      "hederaAccount": "0.0.11763262",
+      "agentURI": "https://breakpoint-ladder.vercel.app/agents/underwriter.json",
+      "registerTx": "0xaff0818569bb73341041e3417d1ed8688216d107709d30f69e3c8f09b6bb710e",
+      "ensip25": {
+        "key": "agent-registration[0x00010000020128141b3be7791bab8c121c0b5349cc7b831de842b278][0]",
+        "value": "1",
+        "tx": "0xee3ff08f389719d345fde62fbd407bdeed19b55536f606e9a3636a0c35627bfb",
+        "txUrl": "https://sepolia.etherscan.io/tx/0xee3ff08f389719d345fde62fbd407bdeed19b55536f606e9a3636a0c35627bfb"
+      }
+    },
+    "solver-1": {
+      "agentId": 1,
+      "owner": "0x071423F9ce2F535871C2E00E636c1febf5d77dC9",
+      "ens": "solver-1.breakpoint.eth",
+      "hederaAccount": "0.0.11763376",
+      "agentURI": "https://breakpoint-ladder.vercel.app/agents/solver-1.json",
+      "registerTx": "0x78270d68561743bad9f026fbd5ddefd02378ca28b8c17235f3832bb27c4be8cf",
+      "ensip25": {
+        "key": "agent-registration[0x00010000020128141b3be7791bab8c121c0b5349cc7b831de842b278][1]",
+        "value": "1",
+        "tx": "0xbad2b6d72a0d3867ef33f4988590856f3540dcce90b10386b51956935f0a583a",
+        "txUrl": "https://sepolia.etherscan.io/tx/0xbad2b6d72a0d3867ef33f4988590856f3540dcce90b10386b51956935f0a583a"
+      }
+    },
+    "solver-2": {
+      "agentId": 2,
+      "owner": "0xAbB14E822b900eC9b64B8B9E4eC0888d98cdE269",
+      "ens": "solver-2.breakpoint.eth",
+      "hederaAccount": "0.0.11763377",
+      "agentURI": "https://breakpoint-ladder.vercel.app/agents/solver-2.json",
+      "registerTx": "0x045bb5fb0aef4a43d4d7ee0b15f778aa20c4c91b60aa13338e3443846b4c2ab5",
+      "ensip25": {
+        "key": "agent-registration[0x00010000020128141b3be7791bab8c121c0b5349cc7b831de842b278][2]",
+        "value": "1",
+        "tx": "0xcad92893e06f566c8a41b72038d67721ae0fc5aedc44f0d4187e307e078e303b",
+        "txUrl": "https://sepolia.etherscan.io/tx/0xcad92893e06f566c8a41b72038d67721ae0fc5aedc44f0d4187e307e078e303b"
+      }
+    }
+  },
+  "registry7930": "0x00010000020128141b3be7791bab8c121c0b5349cc7b831de842b278"
+}
