@@ -6,7 +6,7 @@
 
 **Live demo:** https://breakpoint-ladder.vercel.app
 **Repo:** https://github.com/saurabh4269/breakpoint
-**Prizes:** Hedera Most Profitable Agent · ENS Best Integration of AI Agents with ENSv2 · (also fits Hedera Smartest DeFi Agent extras: live news, HCS audit trail, competing agents, x402)
+**Prizes:** Hedera Most Profitable Agent · Hedera Smartest DeFi Agent (Break Cover + custodian) · ENS Best Integration of AI Agents with ENSv2 · Uniswap Build with Uniswap · ParticleCS Bloxchain Best Governed Agentic App · Tachi Best Agentic App on Bitcoin. Uniswap and Bloxchain feedback forms: link https://github.com/saurabh4269/breakpoint/blob/main/FEEDBACK.md
 
 ## Description
 
@@ -33,7 +33,8 @@ Nothing here says a real curve is broken. The rungs measure compute and algorith
 
 ## Honest status
 - External revenue at submission: see https://breakpoint-ladder.vercel.app/api/ledger (our own demo buyer's payments are marked internal and not counted).
-- Break Cover is quotes only (no cover contract yet). No ERC-8004 / HCS-14 identity yet.
+- Break Cover is a live testnet contract; a payout has only been shown in the local test, because cover is sold only on upper rungs that have not fallen.
+- HCS-14 IDs are computed, not registered on-chain. The ERC-8004 reputation entries are our underwriter rating our solvers, labelled as such.
 - AI tools were used to build this (Claude Code, Codex for reviews). See README "AI assistance disclosure".
 
 ## Screenshots
