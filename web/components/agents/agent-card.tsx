@@ -19,7 +19,7 @@ export function AgentCard({ agent }: { agent: ResolvedAgent }) {
     <div className="flex flex-col rounded-2xl border border-line bg-surface p-5 transition-shadow hover:shadow-[var(--shadow-raised)]">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <a href={agent.ensAppUrl} target="_blank" rel="noreferrer" className="block truncate font-mono text-[14px] font-medium hover:underline">
+          <a href={agent.ensAppUrl} target="_blank" rel="noreferrer" className="block break-all font-mono text-[13px] font-medium hover:underline">
             {agent.name}
           </a>
           <div className="mt-0.5 text-[12.5px] text-ink-3">{ROLE[agent.role]}</div>
@@ -27,7 +27,7 @@ export function AgentCard({ agent }: { agent: ResolvedAgent }) {
         <RoleGlyph role={agent.role} />
       </div>
       {agent.records["agent-context"] ? (
-        <p className="mt-3 line-clamp-3 text-[13px] leading-relaxed text-ink-2">{agent.records["agent-context"]}</p>
+        <p className="mt-3 line-clamp-3 text-[13px] leading-relaxed text-ink-2">{plain(agent.records["agent-context"])}</p>
       ) : null}
       <dl className="mt-4 space-y-1.5 border-t border-line pt-3 text-[12px]">
         <Rec k="addr" v={agent.address ? short(agent.address, 8, 6) : null} />
@@ -74,4 +74,14 @@ function RoleGlyph({ role }: { role: ResolvedAgent["role"] }) {
       <span className="size-2 rounded-full" style={{ background: color }} />
     </span>
   );
+}
+
+/** The agent-context record is Markdown; show its prose without the heading. */
+function plain(md: string): string {
+  return md
+    .split("\n")
+    .filter((l) => !l.trim().startsWith("#"))
+    .join(" ")
+    .replace(/[*_`]/g, "")
+    .trim();
 }

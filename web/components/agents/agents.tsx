@@ -37,7 +37,7 @@ export function Agents() {
           <Empty>No agents listed on {fleet.parent.name} yet.</Empty>
         </Card>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 [&>*]:min-w-0">
           {(fleet?.members ?? []).map((a) => (
             <AgentCard key={a.name} agent={a} />
           ))}

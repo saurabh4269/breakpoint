@@ -34,7 +34,7 @@ export default function Home() {
           title="An agent that prices on evidence"
           lede="The underwriter reads the ladder, signs a pricing report, and posts it to a public Hedera topic. Anyone can check the signature. Your browser just did."
         >
-          <div className="grid gap-5 lg:grid-cols-[1.15fr_1fr]">
+          <div className="grid gap-5 lg:grid-cols-[1.15fr_1fr] [&>*]:min-w-0">
             <ReportCard />
             <QuotesCard />
           </div>
@@ -61,7 +61,7 @@ export default function Home() {
               <FlowDiagram />
             </div>
           </div>
-          <div className="grid gap-5 lg:grid-cols-2">
+          <div className="grid gap-5 lg:grid-cols-2 [&>*]:min-w-0">
             <PaymentRequired />
             <Ledger />
           </div>

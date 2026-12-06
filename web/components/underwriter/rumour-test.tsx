@@ -62,7 +62,7 @@ export function RumourTest() {
   }
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[1fr_1.1fr]">
+    <div className="grid gap-5 lg:grid-cols-[1fr_1.1fr] [&>*]:min-w-0">
       <Card raised className="p-5">
         <label htmlFor="headline" className="text-[13px] font-medium">
           Headline

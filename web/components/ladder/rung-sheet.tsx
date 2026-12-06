@@ -90,7 +90,7 @@ export function RungSheet({ rung, events, onClose }: { rung: LadderRung; events:
               Both points are derived on-chain from a public seed, so the deployer could not choose the target. For tag G or Q and
               ctr = 0, 1, 2, …, the contract takes x = keccak256(SEED, rungId, tag, ctr) mod p until x³ + b is a square, then the even y.
             </p>
-            <pre className="mt-3 overflow-x-auto rounded-xl bg-sunken p-3 font-mono text-[11.5px] leading-relaxed text-ink-2">
+            <pre className="mt-3 whitespace-pre-wrap break-all rounded-xl bg-sunken p-3 font-mono text-[11.5px] leading-relaxed text-ink-2">
               SEED = keccak256(&quot;{SEED_PHRASE}&quot;)
               {deployment?.seed ? `\n     = ${deployment.seed}` : ""}
             </pre>
