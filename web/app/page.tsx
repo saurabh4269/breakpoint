@@ -1,4 +1,5 @@
 import { Agents } from "@/components/agents/agents";
+import { IdentityPanel } from "@/components/identity/identity-panel";
 import { CustodianPanel } from "@/components/custodian/custodian-panel";
 import { GovernancePanel } from "@/components/governance/governance-panel";
 import { TachiPanel } from "@/components/tachi/tachi-panel";
@@ -95,6 +96,9 @@ export default function Home() {
           lede="Addresses, endpoints and Hedera accounts are read from ENS when this page loads. Nothing here is hard-coded."
         >
           <Agents />
+          <div className="mt-5">
+            <IdentityPanel />
+          </div>
         </Section>
         <Section
           id="under-the-hood"
